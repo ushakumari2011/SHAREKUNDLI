@@ -5,12 +5,13 @@ import json
 import os
 import time
 import io
-from datetime import datetime
+from datetime import datetime, timezone, timedelta
 from concurrent.futures import ThreadPoolExecutor
 
 STOCKS_FILE = "stocks_data.json"
 CACHE_FILE = "fundamentals_cache.json"
 NSE_CSV_URL = "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv"
+IST = timezone(timedelta(hours=5, minutes=30))
 
 def load_json(path, default):
     if os.path.exists(path):
@@ -126,7 +127,7 @@ def process_batch(batch_syms, name_map, cache, now_str):
 
 def update_once():
     start_t = time.time()
-    now_str = datetime.now().strftime("%d-%b-%Y %I:%M:%S %p")
+    now_str = datetime.now(IST).strftime("%d-%b-%Y %I:%M:%S %p")
     print(f"\n[{now_str}] NSE स्टॉक्स डेटा अपडेट शुरू हो रहा है...")
 
     name_map = get_nse_symbols()
@@ -151,6 +152,7 @@ def update_once():
 
     elapsed = round(time.time() - start_t, 1)
     print(f"✅ कुल {len(existing_map)} स्टॉक्स अपडेट हो गए ({elapsed} सेकंड लगे)।")
+
 if __name__ == "__main__":
     print("डेटा अपडेट शुरू हो रहा है...")
     update_once()
