@@ -1,0 +1,9186 @@
+{
+  "20MICRONS.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 609.43,
+    "pe": 9.59,
+    "roe": 13.12,
+    "roce": 15.09,
+    "debtToEquity": 0.3
+  },
+  "360ONE.NS": {
+    "sector": "Financial Services",
+    "marketCap": 54676.05,
+    "pe": 42.57,
+    "roe": 12.65,
+    "roce": 14.55,
+    "debtToEquity": 1.67
+  },
+  "3BBLACKBIO.NS": {
+    "sector": "Healthcare",
+    "marketCap": 1079.36,
+    "pe": 18.31,
+    "roe": 18.0,
+    "roce": 20.7,
+    "debtToEquity": 0.01
+  },
+  "3IINFOLTD.NS": {
+    "sector": "Technology",
+    "marketCap": 349.64,
+    "pe": 15.6,
+    "roe": 6.37,
+    "roce": 7.33,
+    "debtToEquity": 0.22
+  },
+  "3MINDIA.NS": {
+    "sector": "Industrials",
+    "marketCap": 31277.47,
+    "pe": 57.21,
+    "roe": 34.04,
+    "roce": 39.15,
+    "debtToEquity": 0.12
+  },
+  "3PLAND.NS": {
+    "sector": "Real Estate",
+    "marketCap": 54.07,
+    "pe": 23.29,
+    "roe": 1.5,
+    "roce": 1.72,
+    "debtToEquity": 0
+  },
+  "5PAISA.NS": {
+    "sector": "Financial Services",
+    "marketCap": 1615.17,
+    "pe": 28.78,
+    "roe": 4.74,
+    "roce": 5.45,
+    "debtToEquity": 0.28
+  },
+  "63MOONS.NS": {
+    "sector": "Technology",
+    "marketCap": 4468.93,
+    "pe": 0,
+    "roe": -2.64,
+    "roce": -3.04,
+    "debtToEquity": 0.0
+  },
+  "AAATECH.NS": {
+    "sector": "Technology",
+    "marketCap": 113.93,
+    "pe": 67.29,
+    "roe": 5.71,
+    "roce": 6.57,
+    "debtToEquity": 0
+  },
+  "AADHARHFC.NS": {
+    "sector": "Financial Services",
+    "marketCap": 18408.86,
+    "pe": 15.73,
+    "roe": 15.67,
+    "roce": 18.02,
+    "debtToEquity": 2.49
+  },
+  "AAKASH.NS": {
+    "sector": "Energy",
+    "marketCap": 71.28,
+    "pe": 24.28,
+    "roe": 4.67,
+    "roce": 5.37,
+    "debtToEquity": 0.61
+  },
+  "AAREYDRUGS.NS": {
+    "sector": "Healthcare",
+    "marketCap": 362.0,
+    "pe": 75.71,
+    "roe": 2.49,
+    "roce": 2.86,
+    "debtToEquity": 0.43
+  },
+  "AARNAV.NS": {
+    "sector": "",
+    "marketCap": 0,
+    "pe": 0,
+    "roe": 4.31,
+    "roce": 4.96,
+    "debtToEquity": 0.62
+  },
+  "AARON.NS": {
+    "sector": "Industrials",
+    "marketCap": 287.85,
+    "pe": 42.41,
+    "roe": 20.16,
+    "roce": 23.18,
+    "debtToEquity": 0.61
+  },
+  "AARTECH.NS": {
+    "sector": "Industrials",
+    "marketCap": 134.26,
+    "pe": 35.22,
+    "roe": 10.88,
+    "roce": 12.51,
+    "debtToEquity": 0.19
+  },
+  "AARTIDRUGS.NS": {
+    "sector": "Healthcare",
+    "marketCap": 5002.97,
+    "pe": 21.86,
+    "roe": 14.52,
+    "roce": 16.7,
+    "debtToEquity": 0.37
+  },
+  "AARTIIND.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 16087.58,
+    "pe": 27.13,
+    "roe": 9.9,
+    "roce": 11.38,
+    "debtToEquity": 0.83
+  },
+  "AARTIPHARM.NS": {
+    "sector": "Healthcare",
+    "marketCap": 10743.74,
+    "pe": 42.45,
+    "roe": 0,
+    "roce": 0.0,
+    "debtToEquity": 0.37
+  },
+  "AARTISURF.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 449.47,
+    "pe": 15.53,
+    "roe": 11.69,
+    "roce": 13.44,
+    "debtToEquity": 0.43
+  },
+  "AARVI.NS": {
+    "sector": "Industrials",
+    "marketCap": 176.87,
+    "pe": 9.8,
+    "roe": 12.88,
+    "roce": 14.81,
+    "debtToEquity": 0.2
+  },
+  "AASTHA.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 196.96,
+    "pe": 8.29,
+    "roe": 0,
+    "roce": 0.0,
+    "debtToEquity": 0.5
+  },
+  "AAVAS.NS": {
+    "sector": "Financial Services",
+    "marketCap": 8772.42,
+    "pe": 12.51,
+    "roe": 13.98,
+    "roce": 16.08,
+    "debtToEquity": 3.05
+  },
+  "ABANSENT.NS": {
+    "sector": "Financial Services",
+    "marketCap": 193.34,
+    "pe": 6.84,
+    "roe": 11.95,
+    "roce": 13.74,
+    "debtToEquity": 0.51
+  },
+  "ABB.NS": {
+    "sector": "Industrials",
+    "marketCap": 155604.31,
+    "pe": 98.09,
+    "roe": 0,
+    "roce": 0.0,
+    "debtToEquity": 0.02
+  },
+  "ABBOTINDIA.NS": {
+    "sector": "Healthcare",
+    "marketCap": 58106.22,
+    "pe": 35.14,
+    "roe": 39.92,
+    "roce": 45.91,
+    "debtToEquity": 0.04
+  },
+  "ABCAPITAL.NS": {
+    "sector": "Financial Services",
+    "marketCap": 113421.99,
+    "pe": 24.56,
+    "roe": 11.42,
+    "roce": 13.13,
+    "debtToEquity": 4.24
+  },
+  "ABCIND.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 332.68,
+    "pe": 20.66,
+    "roe": 10.27,
+    "roce": 11.81,
+    "debtToEquity": 0.56
+  },
+  "ABDL.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 22927.84,
+    "pe": 103.11,
+    "roe": 13.32,
+    "roce": 15.32,
+    "debtToEquity": 0.84
+  },
+  "ABFRL.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 4420.55,
+    "pe": 0,
+    "roe": -15.03,
+    "roce": -17.28,
+    "debtToEquity": 1.24
+  },
+  "ABINFRA.NS": {
+    "sector": "Industrials",
+    "marketCap": 940.3,
+    "pe": 39.78,
+    "roe": 13.32,
+    "roce": 15.32,
+    "debtToEquity": 0.98
+  },
+  "ABLBL.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 9452.31,
+    "pe": 47.45,
+    "roe": 14.99,
+    "roce": 17.24,
+    "debtToEquity": 2.46
+  },
+  "ABMKNO.NS": {
+    "sector": "Technology",
+    "marketCap": 322.52,
+    "pe": 37.07,
+    "roe": 3.86,
+    "roce": 4.44,
+    "debtToEquity": 0
+  },
+  "ABREL.NS": {
+    "sector": "Real Estate",
+    "marketCap": 13557.69,
+    "pe": 24.97,
+    "roe": -3.36,
+    "roce": 0,
+    "debtToEquity": 0.79
+  },
+  "ABSLAMC.NS": {
+    "sector": "Financial Services",
+    "marketCap": 25924.57,
+    "pe": 26.3,
+    "roe": 26.51,
+    "roce": 30.49,
+    "debtToEquity": 0.02
+  },
+  "ACC.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 22269.69,
+    "pe": 25.3,
+    "roe": 4.34,
+    "roce": 4.99,
+    "debtToEquity": 0.02
+  },
+  "ACCELYA.NS": {
+    "sector": "Technology",
+    "marketCap": 1425.76,
+    "pe": 14.95,
+    "roe": 37.82,
+    "roce": 43.49,
+    "debtToEquity": 0.06
+  },
+  "ACCURACY.NS": {
+    "sector": "Industrials",
+    "marketCap": 71.06,
+    "pe": 17.48,
+    "roe": 3.51,
+    "roce": 4.04,
+    "debtToEquity": 1.34
+  },
+  "ACE.NS": {
+    "sector": "Industrials",
+    "marketCap": 15822.3,
+    "pe": 30.96,
+    "roe": 25.2,
+    "roce": 28.98,
+    "debtToEquity": 0.07
+  },
+  "ACEINTEG.NS": {
+    "sector": "Industrials",
+    "marketCap": 15.33,
+    "pe": 0,
+    "roe": -6.22,
+    "roce": 0,
+    "debtToEquity": 0.03
+  },
+  "ACEVECTOR.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 978.45,
+    "pe": 0,
+    "roe": -17.11,
+    "roce": 0,
+    "debtToEquity": 0.14
+  },
+  "ACGL.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 1000.73,
+    "pe": 18.11,
+    "roe": 18.96,
+    "roce": 21.8,
+    "debtToEquity": 0.05
+  },
+  "ACI.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 6532.51,
+    "pe": 64.21,
+    "roe": 5.07,
+    "roce": 5.83,
+    "debtToEquity": 0.28
+  },
+  "ACL.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 351.36,
+    "pe": 0,
+    "roe": -129.23,
+    "roce": 0,
+    "debtToEquity": 72.41
+  },
+  "ACMESOLAR.NS": {
+    "sector": "Utilities",
+    "marketCap": 28416.57,
+    "pe": 34.78,
+    "roe": 11.5,
+    "roce": 13.22,
+    "debtToEquity": 3.3
+  },
+  "ACUTAAS.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 34795.23,
+    "pe": 79.56,
+    "roe": 26.11,
+    "roce": 30.03,
+    "debtToEquity": 0.01
+  },
+  "ADANIENSOL.NS": {
+    "sector": "Utilities",
+    "marketCap": 161919.18,
+    "pe": 42.89,
+    "roe": 13.7,
+    "roce": 15.75,
+    "debtToEquity": 1.7
+  },
+  "ADANIENT.NS": {
+    "sector": "Energy",
+    "marketCap": 335100.48,
+    "pe": 52.77,
+    "roe": 6.44,
+    "roce": 7.41,
+    "debtToEquity": 1.14
+  },
+  "ADANIGREEN.NS": {
+    "sector": "Utilities",
+    "marketCap": 190743.0,
+    "pe": 105.27,
+    "roe": 7.34,
+    "roce": 8.44,
+    "debtToEquity": 3.75
+  },
+  "ADANIPORTS.NS": {
+    "sector": "Industrials",
+    "marketCap": 431439.37,
+    "pe": 31.25,
+    "roe": 15.63,
+    "roce": 17.97,
+    "debtToEquity": 0.63
+  },
+  "ADANIPOWER.NS": {
+    "sector": "Utilities",
+    "marketCap": 363497.23,
+    "pe": 19.95,
+    "roe": 27.02,
+    "roce": 31.07,
+    "debtToEquity": 0.8
+  },
+  "ADDIND.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 77.07,
+    "pe": 46.96,
+    "roe": 2.08,
+    "roce": 2.39,
+    "debtToEquity": 0
+  },
+  "ADFFOODS.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 2433.15,
+    "pe": 26.91,
+    "roe": 15.98,
+    "roce": 18.38,
+    "debtToEquity": 0.12
+  },
+  "ADL.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 37.63,
+    "pe": 0,
+    "roe": -0.4,
+    "roce": 0,
+    "debtToEquity": 0.49
+  },
+  "ADOR.NS": {
+    "sector": "Industrials",
+    "marketCap": 2423.81,
+    "pe": 20.85,
+    "roe": 21.74,
+    "roce": 25.0,
+    "debtToEquity": 0.05
+  },
+  "ADROITIND.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 732.12,
+    "pe": 23.21,
+    "roe": 11.76,
+    "roce": 13.52,
+    "debtToEquity": 0.3
+  },
+  "ADSL.NS": {
+    "sector": "Technology",
+    "marketCap": 581.34,
+    "pe": 13.93,
+    "roe": 4.52,
+    "roce": 5.2,
+    "debtToEquity": 0.26
+  },
+  "ADVAIT.NS": {
+    "sector": "Industrials",
+    "marketCap": 2009.41,
+    "pe": 30.23,
+    "roe": 24.14,
+    "roce": 27.76,
+    "debtToEquity": 0.92
+  },
+  "ADVANCE.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 763.52,
+    "pe": 17.31,
+    "roe": 16.98,
+    "roce": 19.53,
+    "debtToEquity": 0.32
+  },
+  "ADVANIHOTR.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 445.46,
+    "pe": 21.81,
+    "roe": 7.0,
+    "roce": 8.05,
+    "debtToEquity": 0.0
+  },
+  "ADVENTHTL.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 648.93,
+    "pe": 50.12,
+    "roe": 4.21,
+    "roce": 4.84,
+    "debtToEquity": 0.82
+  },
+  "ADVENZYMES.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 3144.22,
+    "pe": 19.1,
+    "roe": 10.95,
+    "roce": 12.59,
+    "debtToEquity": 0.03
+  },
+  "ADVIKCA.NS": {
+    "sector": "Financial Services",
+    "marketCap": 49.29,
+    "pe": 0,
+    "roe": -20.11,
+    "roce": 0,
+    "debtToEquity": 1.95
+  },
+  "AEGISLOG.NS": {
+    "sector": "Energy",
+    "marketCap": 53121.2,
+    "pe": 37.32,
+    "roe": 17.27,
+    "roce": 19.86,
+    "debtToEquity": 0.51
+  },
+  "AEGISVOPAK.NS": {
+    "sector": "Energy",
+    "marketCap": 34591.5,
+    "pe": 121.95,
+    "roe": 7.04,
+    "roce": 8.1,
+    "debtToEquity": 0.9
+  },
+  "AEPL.NS": {
+    "sector": "Industrials",
+    "marketCap": 349.19,
+    "pe": 57.96,
+    "roe": 6.64,
+    "roce": 7.64,
+    "debtToEquity": 0
+  },
+  "AEQUS.NS": {
+    "sector": "Industrials",
+    "marketCap": 14750.59,
+    "pe": 373.62,
+    "roe": -18.39,
+    "roce": 0,
+    "debtToEquity": 0.6
+  },
+  "AEROENTER.NS": {
+    "sector": "Industrials",
+    "marketCap": 1460.95,
+    "pe": 9.0,
+    "roe": 20.24,
+    "roce": 23.28,
+    "debtToEquity": 0.04
+  },
+  "AEROFLEX.NS": {
+    "sector": "Industrials",
+    "marketCap": 6211.61,
+    "pe": 68.83,
+    "roe": 20.87,
+    "roce": 24.0,
+    "debtToEquity": 0.05
+  },
+  "AERONEU.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 308.41,
+    "pe": 0,
+    "roe": 0.5,
+    "roce": 0.57,
+    "debtToEquity": 0.2
+  },
+  "AEROPLANE.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 2858.85,
+    "pe": 21.57,
+    "roe": 13.34,
+    "roce": 15.34,
+    "debtToEquity": 0.68
+  },
+  "AETHER.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 25568.48,
+    "pe": 103.38,
+    "roe": 10.13,
+    "roce": 11.65,
+    "debtToEquity": 0.26
+  },
+  "AFCONS.NS": {
+    "sector": "Industrials",
+    "marketCap": 7950.03,
+    "pe": 103.92,
+    "roe": 1.47,
+    "roce": 1.69,
+    "debtToEquity": 0.89
+  },
+  "AFFLE.NS": {
+    "sector": "Communication Services",
+    "marketCap": 22384.04,
+    "pe": 44.45,
+    "roe": 13.28,
+    "roce": 15.27,
+    "debtToEquity": 0.0
+  },
+  "AFIL.NS": {
+    "sector": "Financial Services",
+    "marketCap": 428.69,
+    "pe": 9.2,
+    "roe": 10.52,
+    "roce": 12.1,
+    "debtToEquity": 1.24
+  },
+  "AFSL.NS": {
+    "sector": "Financial Services",
+    "marketCap": 1029.52,
+    "pe": 9.24,
+    "roe": 8.45,
+    "roce": 9.72,
+    "debtToEquity": 0.64
+  },
+  "AGARIND.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 569.97,
+    "pe": 12.95,
+    "roe": 6.48,
+    "roce": 7.45,
+    "debtToEquity": 0.33
+  },
+  "AGARWALEYE.NS": {
+    "sector": "Healthcare",
+    "marketCap": 18299.18,
+    "pe": 100.31,
+    "roe": 9.66,
+    "roce": 11.11,
+    "debtToEquity": 0.53
+  },
+  "AGI.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 4056.85,
+    "pe": 11.5,
+    "roe": 14.87,
+    "roce": 17.1,
+    "debtToEquity": 0.17
+  },
+  "AGIIL.NS": {
+    "sector": "Real Estate",
+    "marketCap": 4750.3,
+    "pe": 39.29,
+    "roe": 25.22,
+    "roce": 29.0,
+    "debtToEquity": 0.31
+  },
+  "AGL.NS": {
+    "sector": "Industrials",
+    "marketCap": 1191.13,
+    "pe": 0,
+    "roe": -13.78,
+    "roce": 0,
+    "debtToEquity": 1.04
+  },
+  "AGRITECH.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 51.6,
+    "pe": 0,
+    "roe": 0,
+    "roce": 0,
+    "debtToEquity": 0
+  },
+  "AGROPHOS.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 44.64,
+    "pe": 5.45,
+    "roe": 10.39,
+    "roce": 11.95,
+    "debtToEquity": 0.49
+  },
+  "AHCL.NS": {
+    "sector": "Healthcare",
+    "marketCap": 1396.82,
+    "pe": 50.54,
+    "roe": 16.35,
+    "roce": 18.8,
+    "debtToEquity": 0.24
+  },
+  "AHLADA.NS": {
+    "sector": "Industrials",
+    "marketCap": 51.8,
+    "pe": 286.36,
+    "roe": -0.41,
+    "roce": 0,
+    "debtToEquity": 0.34
+  },
+  "AHLEAST.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 245.11,
+    "pe": 7.53,
+    "roe": -17.67,
+    "roce": 0,
+    "debtToEquity": 2.24
+  },
+  "AHLUCONT.NS": {
+    "sector": "Industrials",
+    "marketCap": 3430.1,
+    "pe": 16.94,
+    "roe": 10.01,
+    "roce": 11.51,
+    "debtToEquity": 0.03
+  },
+  "AIAENG.NS": {
+    "sector": "Industrials",
+    "marketCap": 28996.5,
+    "pe": 23.92,
+    "roe": 15.64,
+    "roce": 17.99,
+    "debtToEquity": 0.01
+  },
+  "AIIL.NS": {
+    "sector": "Financial Services",
+    "marketCap": 45416.58,
+    "pe": 25.86,
+    "roe": 9.97,
+    "roce": 11.47,
+    "debtToEquity": 0.18
+  },
+  "AIRAN.NS": {
+    "sector": "Technology",
+    "marketCap": 174.78,
+    "pe": 12.26,
+    "roe": 8.9,
+    "roce": 10.23,
+    "debtToEquity": 0.01
+  },
+  "AIROLAM.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 150.06,
+    "pe": 28.58,
+    "roe": 8.24,
+    "roce": 9.48,
+    "debtToEquity": 0.99
+  },
+  "AJANTPHARM.NS": {
+    "sector": "Healthcare",
+    "marketCap": 41312.7,
+    "pe": 32.73,
+    "roe": 27.53,
+    "roce": 31.66,
+    "debtToEquity": 0.03
+  },
+  "AJAXENGG.NS": {
+    "sector": "Industrials",
+    "marketCap": 6968.22,
+    "pe": 29.25,
+    "roe": 17.39,
+    "roce": 20.0,
+    "debtToEquity": 0.0
+  },
+  "AJMERA.NS": {
+    "sector": "Real Estate",
+    "marketCap": 2747.46,
+    "pe": 18.44,
+    "roe": 12.07,
+    "roce": 13.88,
+    "debtToEquity": 0.41
+  },
+  "AJOONI.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 50.81,
+    "pe": 11.8,
+    "roe": 3.87,
+    "roce": 4.45,
+    "debtToEquity": 0.35
+  },
+  "AKASH.NS": {
+    "sector": "Industrials",
+    "marketCap": 38.41,
+    "pe": 19.14,
+    "roe": 2.32,
+    "roce": 2.67,
+    "debtToEquity": 1.01
+  },
+  "AKCAPIT.NS": {
+    "sector": "Financial Services",
+    "marketCap": 1329.9,
+    "pe": 11.57,
+    "roe": 10.73,
+    "roce": 12.34,
+    "debtToEquity": 2.57
+  },
+  "AKG.NS": {
+    "sector": "Industrials",
+    "marketCap": 25.74,
+    "pe": 115.71,
+    "roe": 0.41,
+    "roce": 0.47,
+    "debtToEquity": 0.16
+  },
+  "AKSHAR.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 37.8,
+    "pe": 0,
+    "roe": -3.94,
+    "roce": 0,
+    "debtToEquity": 0.05
+  },
+  "AKSHARCHEM.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 256.7,
+    "pe": 8.93,
+    "roe": 10.41,
+    "roce": 11.97,
+    "debtToEquity": 0.36
+  },
+  "AKUMS.NS": {
+    "sector": "Healthcare",
+    "marketCap": 13786.84,
+    "pe": 37.9,
+    "roe": 10.9,
+    "roce": 12.54,
+    "debtToEquity": 0.03
+  },
+  "ALANKIT.NS": {
+    "sector": "Technology",
+    "marketCap": 224.47,
+    "pe": 9.0,
+    "roe": 6.76,
+    "roce": 7.77,
+    "debtToEquity": 0.19
+  },
+  "ALBERTDAVD.NS": {
+    "sector": "Healthcare",
+    "marketCap": 472.3,
+    "pe": 16.43,
+    "roe": 7.05,
+    "roce": 8.11,
+    "debtToEquity": 0.08
+  },
+  "ALEMBICLTD.NS": {
+    "sector": "Real Estate",
+    "marketCap": 2701.34,
+    "pe": 7.61,
+    "roe": 13.62,
+    "roce": 15.66,
+    "debtToEquity": 0
+  },
+  "ALFREDHE.NS": {
+    "sector": "Industrials",
+    "marketCap": 200.84,
+    "pe": 6.99,
+    "roe": 4.92,
+    "roce": 5.66,
+    "debtToEquity": 0.0
+  },
+  "ALGOQUANT.NS": {
+    "sector": "Financial Services",
+    "marketCap": 2074.49,
+    "pe": 45.84,
+    "roe": 33.54,
+    "roce": 38.57,
+    "debtToEquity": 0.3
+  },
+  "ALICON.NS": {
+    "sector": "Industrials",
+    "marketCap": 1684.16,
+    "pe": 40.73,
+    "roe": 6.41,
+    "roce": 7.37,
+    "debtToEquity": 0.64
+  },
+  "ALIVUS.NS": {
+    "sector": "Healthcare",
+    "marketCap": 17103.62,
+    "pe": 25.54,
+    "roe": 20.15,
+    "roce": 23.17,
+    "debtToEquity": 0.01
+  },
+  "ALKEM.NS": {
+    "sector": "Healthcare",
+    "marketCap": 61217.28,
+    "pe": 29.61,
+    "roe": 14.19,
+    "roce": 16.32,
+    "debtToEquity": 0.15
+  },
+  "ALKYLAMINE.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 7599.09,
+    "pe": 30.79,
+    "roe": 15.07,
+    "roce": 17.33,
+    "debtToEquity": 0.01
+  },
+  "ALLCARGO.NS": {
+    "sector": "Industrials",
+    "marketCap": 1331.53,
+    "pe": 26.94,
+    "roe": 6.14,
+    "roce": 7.06,
+    "debtToEquity": 1.16
+  },
+  "ALLDIGI.NS": {
+    "sector": "Industrials",
+    "marketCap": 1247.56,
+    "pe": 13.21,
+    "roe": 37.71,
+    "roce": 43.37,
+    "debtToEquity": 0.61
+  },
+  "ALLTIME.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 1301.97,
+    "pe": 37.15,
+    "roe": 5.57,
+    "roce": 6.41,
+    "debtToEquity": 0.18
+  },
+  "ALOKINDS.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 3922.54,
+    "pe": 0,
+    "roe": 0,
+    "roce": 0,
+    "debtToEquity": 0
+  },
+  "ALPA.NS": {
+    "sector": "Healthcare",
+    "marketCap": 104.28,
+    "pe": 63.54,
+    "roe": 1.22,
+    "roce": 1.4,
+    "debtToEquity": 0.01
+  },
+  "ALPHAGEO.NS": {
+    "sector": "Energy",
+    "marketCap": 135.82,
+    "pe": 18.01,
+    "roe": 3.17,
+    "roce": 3.65,
+    "debtToEquity": 0
+  },
+  "ALPINETEX.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 145.95,
+    "pe": 6.8,
+    "roe": 33.85,
+    "roce": 38.93,
+    "debtToEquity": 0.64
+  },
+  "AMAGI.NS": {
+    "sector": "Technology",
+    "marketCap": 12243.82,
+    "pe": 70.49,
+    "roe": 12.5,
+    "roce": 14.37,
+    "debtToEquity": 0.01
+  },
+  "AMANTA.NS": {
+    "sector": "Healthcare",
+    "marketCap": 773.91,
+    "pe": 32.89,
+    "roe": 8.36,
+    "roce": 9.61,
+    "debtToEquity": 0.89
+  },
+  "AMARJOTHI.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 95.18,
+    "pe": 7.54,
+    "roe": 5.09,
+    "roce": 5.85,
+    "debtToEquity": 0.3
+  },
+  "AMBALALSA.NS": {
+    "sector": "Healthcare",
+    "marketCap": 328.07,
+    "pe": 23.65,
+    "roe": 9.52,
+    "roce": 10.95,
+    "debtToEquity": 0.32
+  },
+  "AMBER.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 24017.26,
+    "pe": 495.95,
+    "roe": 1.86,
+    "roce": 2.14,
+    "debtToEquity": 0.81
+  },
+  "AMBICAAGAR.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 38.01,
+    "pe": 11.23,
+    "roe": 3.1,
+    "roce": 3.56,
+    "debtToEquity": 0.88
+  },
+  "AMBIKCO.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 835.16,
+    "pe": 8.97,
+    "roe": 9.5,
+    "roce": 10.92,
+    "debtToEquity": 0
+  },
+  "AMBUJACEM.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 90981.58,
+    "pe": 32.49,
+    "roe": 4.45,
+    "roce": 5.12,
+    "debtToEquity": 0.01
+  },
+  "AMJLAND.NS": {
+    "sector": "Real Estate",
+    "marketCap": 134.03,
+    "pe": 9.11,
+    "roe": 6.03,
+    "roce": 6.93,
+    "debtToEquity": 0
+  },
+  "AMNPLST.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 800.43,
+    "pe": 19.66,
+    "roe": 14.13,
+    "roce": 16.25,
+    "debtToEquity": 0.07
+  },
+  "AMRUTANJAN.NS": {
+    "sector": "Healthcare",
+    "marketCap": 1546.88,
+    "pe": 27.7,
+    "roe": 15.78,
+    "roce": 18.15,
+    "debtToEquity": 0.0
+  },
+  "ANANDRATHI.NS": {
+    "sector": "Financial Services",
+    "marketCap": 40514.07,
+    "pe": 89.9,
+    "roe": 42.99,
+    "roce": 49.44,
+    "debtToEquity": 0.05
+  },
+  "ANANTRAJ.NS": {
+    "sector": "Real Estate",
+    "marketCap": 16136.88,
+    "pe": 26.63,
+    "roe": 11.43,
+    "roce": 13.14,
+    "debtToEquity": 0.13
+  },
+  "ANDHRAPAP.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 1213.19,
+    "pe": 22.94,
+    "roe": 2.68,
+    "roce": 3.08,
+    "debtToEquity": 0.15
+  },
+  "ANDHRSUGAR.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 1095.67,
+    "pe": 11.8,
+    "roe": 5.48,
+    "roce": 6.3,
+    "debtToEquity": 0.0
+  },
+  "ANDREWYU.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 1098.67,
+    "pe": 0,
+    "roe": -11.07,
+    "roce": 0,
+    "debtToEquity": 0.45
+  },
+  "ANGELONE.NS": {
+    "sector": "Financial Services",
+    "marketCap": 35488.31,
+    "pe": 31.37,
+    "roe": 18.42,
+    "roce": 21.18,
+    "debtToEquity": 1.14
+  },
+  "ANIKINDS.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 105.38,
+    "pe": 0,
+    "roe": -0.49,
+    "roce": 0,
+    "debtToEquity": 0.14
+  },
+  "ANNAPURNA.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 213.88,
+    "pe": 5.55,
+    "roe": 12.23,
+    "roce": 14.06,
+    "debtToEquity": 1.05
+  },
+  "ANNU.NS": {
+    "sector": "Industrials",
+    "marketCap": 253.92,
+    "pe": 7.69,
+    "roe": 23.82,
+    "roce": 27.39,
+    "debtToEquity": 0.11
+  },
+  "ANSALBU.NS": {
+    "sector": "Real Estate",
+    "marketCap": 58.04,
+    "pe": 0,
+    "roe": -56.72,
+    "roce": 0,
+    "debtToEquity": 0.89
+  },
+  "ANTELOPUS.NS": {
+    "sector": "Energy",
+    "marketCap": 2732.34,
+    "pe": 15.37,
+    "roe": 23.21,
+    "roce": 26.69,
+    "debtToEquity": 0.01
+  },
+  "ANTGRAPHIC.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 10.85,
+    "pe": 0,
+    "roe": 12.19,
+    "roce": 14.02,
+    "debtToEquity": 0
+  },
+  "ANTHEM.NS": {
+    "sector": "Healthcare",
+    "marketCap": 57615.15,
+    "pe": 94.45,
+    "roe": 20.35,
+    "roce": 23.4,
+    "debtToEquity": 0.01
+  },
+  "ANUHPHR.NS": {
+    "sector": "Healthcare",
+    "marketCap": 787.56,
+    "pe": 16.65,
+    "roe": 13.91,
+    "roce": 16.0,
+    "debtToEquity": 0.05
+  },
+  "ANUP.NS": {
+    "sector": "Industrials",
+    "marketCap": 3435.0,
+    "pe": 58.07,
+    "roe": 9.02,
+    "roce": 10.37,
+    "debtToEquity": 0.2
+  },
+  "ANURAS.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 16228.16,
+    "pe": 77.81,
+    "roe": 4.37,
+    "roce": 5.03,
+    "debtToEquity": 0.36
+  },
+  "AONESTEELS.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 4249.51,
+    "pe": 22.67,
+    "roe": 13.14,
+    "roce": 15.11,
+    "debtToEquity": 0.83
+  },
+  "APARINDS.NS": {
+    "sector": "Industrials",
+    "marketCap": 61677.95,
+    "pe": 43.4,
+    "roe": 20.6,
+    "roce": 23.69,
+    "debtToEquity": 0.12
+  },
+  "APCL.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 246.72,
+    "pe": 0,
+    "roe": -9.74,
+    "roce": 0,
+    "debtToEquity": 0.62
+  },
+  "APCOTEXIND.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 2685.31,
+    "pe": 15.73,
+    "roe": 26.41,
+    "roce": 30.37,
+    "debtToEquity": 0.2
+  },
+  "APEX.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 1004.22,
+    "pe": 24.11,
+    "roe": 7.91,
+    "roce": 9.1,
+    "debtToEquity": 0.04
+  },
+  "APLAPOLLO.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 44344.82,
+    "pe": 32.71,
+    "roe": 25.32,
+    "roce": 29.12,
+    "debtToEquity": 0.17
+  },
+  "APLLTD.NS": {
+    "sector": "Healthcare",
+    "marketCap": 20171.31,
+    "pe": 24.35,
+    "roe": 14.92,
+    "roce": 17.16,
+    "debtToEquity": 0.26
+  },
+  "APOLLO.NS": {
+    "sector": "Industrials",
+    "marketCap": 16116.27,
+    "pe": 113.53,
+    "roe": 10.12,
+    "roce": 11.64,
+    "debtToEquity": 0.44
+  },
+  "APOLLOHOSP.NS": {
+    "sector": "Healthcare",
+    "marketCap": 134582.44,
+    "pe": 59.85,
+    "roe": 22.53,
+    "roce": 25.91,
+    "debtToEquity": 0.73
+  },
+  "APOLLOPIPE.NS": {
+    "sector": "Industrials",
+    "marketCap": 2041.8,
+    "pe": 36.25,
+    "roe": -1.7,
+    "roce": 0,
+    "debtToEquity": 0.13
+  },
+  "APOLLOTYRE.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 28896.31,
+    "pe": 16.59,
+    "roe": 10.53,
+    "roce": 12.11,
+    "debtToEquity": 0.31
+  },
+  "APOLSINHOT.NS": {
+    "sector": "Industrials",
+    "marketCap": 310.51,
+    "pe": 37.21,
+    "roe": 5.05,
+    "roce": 5.81,
+    "debtToEquity": 0.6
+  },
+  "APOORVA.NS": {
+    "sector": "Financial Services",
+    "marketCap": 53.55,
+    "pe": 206.23,
+    "roe": 0.18,
+    "roce": 0.21,
+    "debtToEquity": 0.0
+  },
+  "APTECHT.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 424.93,
+    "pe": 15.62,
+    "roe": 11.39,
+    "roce": 13.1,
+    "debtToEquity": 0.1
+  },
+  "APTUS.NS": {
+    "sector": "Financial Services",
+    "marketCap": 8506.39,
+    "pe": 8.29,
+    "roe": 20.26,
+    "roce": 23.3,
+    "debtToEquity": 1.54
+  },
+  "ARCHIDPLY.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 152.54,
+    "pe": 9.13,
+    "roe": 13.5,
+    "roce": 15.52,
+    "debtToEquity": 1.35
+  },
+  "ARCHIES.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 35.4,
+    "pe": 0,
+    "roe": -5.79,
+    "roce": 0,
+    "debtToEquity": 0.42
+  },
+  "ARCL.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 169.95,
+    "pe": 18.88,
+    "roe": 0,
+    "roce": 0,
+    "debtToEquity": 0
+  },
+  "ARDEE.NS": {
+    "sector": "Industrials",
+    "marketCap": 1234.64,
+    "pe": 16.67,
+    "roe": 15.95,
+    "roce": 18.34,
+    "debtToEquity": 0.08
+  },
+  "ARE&M.NS": {
+    "sector": "Industrials",
+    "marketCap": 13108.28,
+    "pe": 16.43,
+    "roe": 9.92,
+    "roce": 11.41,
+    "debtToEquity": 0.08
+  },
+  "ARFIN.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 2004.93,
+    "pe": 91.41,
+    "roe": 12.97,
+    "roce": 14.92,
+    "debtToEquity": 0.62
+  },
+  "ARIHANT.NS": {
+    "sector": "Real Estate",
+    "marketCap": 919.35,
+    "pe": 12.36,
+    "roe": 18.78,
+    "roce": 21.6,
+    "debtToEquity": 1.63
+  },
+  "ARIHANTCAP.NS": {
+    "sector": "Financial Services",
+    "marketCap": 896.74,
+    "pe": 28.41,
+    "roe": 10.71,
+    "roce": 12.32,
+    "debtToEquity": 0.56
+  },
+  "ARIHANTSUP.NS": {
+    "sector": "Real Estate",
+    "marketCap": 777.2,
+    "pe": 23.22,
+    "roe": 9.0,
+    "roce": 10.35,
+    "debtToEquity": 1.92
+  },
+  "ARIS.NS": {
+    "sector": "Industrials",
+    "marketCap": 1655.83,
+    "pe": 22.44,
+    "roe": 11.47,
+    "roce": 13.19,
+    "debtToEquity": 0.33
+  },
+  "ARKADE.NS": {
+    "sector": "Real Estate",
+    "marketCap": 2332.86,
+    "pe": 0,
+    "roe": -2.7,
+    "roce": 0,
+    "debtToEquity": 0.06
+  },
+  "ARMANFIN.NS": {
+    "sector": "Financial Services",
+    "marketCap": 1697.42,
+    "pe": 10.63,
+    "roe": 16.78,
+    "roce": 19.3,
+    "debtToEquity": 2.07
+  },
+  "ARMEE.NS": {
+    "sector": "Technology",
+    "marketCap": 975.42,
+    "pe": 21.45,
+    "roe": 7.3,
+    "roce": 8.39,
+    "debtToEquity": 0.57
+  },
+  "AROGRANITE.NS": {
+    "sector": "Industrials",
+    "marketCap": 32.36,
+    "pe": 0,
+    "roe": -14.55,
+    "roce": 0,
+    "debtToEquity": 0.89
+  },
+  "ARROWGREEN.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 1022.81,
+    "pe": 13.99,
+    "roe": 29.59,
+    "roce": 34.03,
+    "debtToEquity": 0.01
+  },
+  "ARSSBL.NS": {
+    "sector": "Financial Services",
+    "marketCap": 2987.03,
+    "pe": 18.92,
+    "roe": 10.71,
+    "roce": 12.32,
+    "debtToEquity": 1.04
+  },
+  "ARTNIRMAN.NS": {
+    "sector": "Real Estate",
+    "marketCap": 96.48,
+    "pe": 75.8,
+    "roe": -0.2,
+    "roce": 0,
+    "debtToEquity": 2.87
+  },
+  "ARVIND.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 14196.44,
+    "pe": 29.99,
+    "roe": 11.09,
+    "roce": 12.75,
+    "debtToEquity": 0.63
+  },
+  "ARVINDFASN.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 4605.64,
+    "pe": 34.89,
+    "roe": 16.47,
+    "roce": 18.94,
+    "debtToEquity": 1.32
+  },
+  "ARVSMART.NS": {
+    "sector": "Real Estate",
+    "marketCap": 3055.32,
+    "pe": 16.05,
+    "roe": 23.53,
+    "roce": 27.06,
+    "debtToEquity": 1.16
+  },
+  "ARYAMAN.NS": {
+    "sector": "Financial Services",
+    "marketCap": 1016.68,
+    "pe": 18.1,
+    "roe": 23.09,
+    "roce": 26.55,
+    "debtToEquity": 0
+  },
+  "ASAHIINDIA.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 31154.65,
+    "pe": 56.82,
+    "roe": 13.88,
+    "roce": 15.96,
+    "debtToEquity": 0.54
+  },
+  "ASAHISONG.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 442.97,
+    "pe": 9.3,
+    "roe": 15.28,
+    "roce": 17.57,
+    "debtToEquity": 0.28
+  },
+  "ASAL.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 695.18,
+    "pe": 19.58,
+    "roe": 106.71,
+    "roce": 122.72,
+    "debtToEquity": 2.09
+  },
+  "ASALCBR.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 1001.35,
+    "pe": 12.73,
+    "roe": 11.65,
+    "roce": 13.4,
+    "debtToEquity": 0.08
+  },
+  "ASHAPURMIN.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 3837.28,
+    "pe": 10.6,
+    "roe": 23.21,
+    "roce": 26.69,
+    "debtToEquity": 0.79
+  },
+  "ASHIANA.NS": {
+    "sector": "Real Estate",
+    "marketCap": 3652.57,
+    "pe": 25.15,
+    "roe": 16.68,
+    "roce": 19.18,
+    "debtToEquity": 0.36
+  },
+  "ASHIKAG.NS": {
+    "sector": "Financial Services",
+    "marketCap": 3047.95,
+    "pe": 35.64,
+    "roe": 9.12,
+    "roce": 10.49,
+    "debtToEquity": 0.14
+  },
+  "ASHIMASYN.NS": {
+    "sector": "Real Estate",
+    "marketCap": 251.07,
+    "pe": 0,
+    "roe": -6.48,
+    "roce": 0,
+    "debtToEquity": 0.62
+  },
+  "ASHOKA.NS": {
+    "sector": "Industrials",
+    "marketCap": 2997.56,
+    "pe": 1.32,
+    "roe": 40.95,
+    "roce": 47.09,
+    "debtToEquity": 0.25
+  },
+  "ASHOKAMET.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 30.8,
+    "pe": 1.78,
+    "roe": 10.04,
+    "roce": 11.55,
+    "debtToEquity": 0.11
+  },
+  "ASHOKLEY.NS": {
+    "sector": "Industrials",
+    "marketCap": 89458.8,
+    "pe": 25.13,
+    "roe": 22.61,
+    "roce": 26.0,
+    "debtToEquity": 3.77
+  },
+  "ASIANENE.NS": {
+    "sector": "Energy",
+    "marketCap": 1528.49,
+    "pe": 18.64,
+    "roe": 15.01,
+    "roce": 17.26,
+    "debtToEquity": 0.26
+  },
+  "ASIANHOTNR.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 1387.71,
+    "pe": 0,
+    "roe": -5.28,
+    "roce": 0,
+    "debtToEquity": 0.38
+  },
+  "ASIANPAINT.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 250791.85,
+    "pe": 51.85,
+    "roe": 23.02,
+    "roce": 26.47,
+    "debtToEquity": 0.21
+  },
+  "ASIANTILES.NS": {
+    "sector": "Industrials",
+    "marketCap": 1152.7,
+    "pe": 149.54,
+    "roe": -0.03,
+    "roce": 0,
+    "debtToEquity": 0.27
+  },
+  "ASIANTNE.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 22.07,
+    "pe": 38.48,
+    "roe": 0.81,
+    "roce": 0.93,
+    "debtToEquity": 0.22
+  },
+  "ASKAUTOLTD.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 12404.21,
+    "pe": 36.69,
+    "roe": 25.81,
+    "roce": 29.68,
+    "debtToEquity": 0.51
+  },
+  "ASMS.NS": {
+    "sector": "Technology",
+    "marketCap": 145.28,
+    "pe": 25.11,
+    "roe": 17.79,
+    "roce": 20.46,
+    "debtToEquity": 0.21
+  },
+  "ASPINWALL.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 175.2,
+    "pe": 10.6,
+    "roe": 8.57,
+    "roce": 9.86,
+    "debtToEquity": 0.58
+  },
+  "ASSAMENT.NS": {
+    "sector": "Financial Services",
+    "marketCap": 115.85,
+    "pe": 86.42,
+    "roe": 1.94,
+    "roce": 2.23,
+    "debtToEquity": 0.03
+  },
+  "ASTAR.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 976.82,
+    "pe": 27.71,
+    "roe": 2.21,
+    "roce": 2.54,
+    "debtToEquity": 0.29
+  },
+  "ASTEC.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 1187.31,
+    "pe": 48.44,
+    "roe": -21.23,
+    "roce": 0,
+    "debtToEquity": 0.99
+  },
+  "ASTERDM.NS": {
+    "sector": "Healthcare",
+    "marketCap": 69092.3,
+    "pe": 100.96,
+    "roe": 8.05,
+    "roce": 9.26,
+    "debtToEquity": 0.64
+  },
+  "ASTRAL.NS": {
+    "sector": "Industrials",
+    "marketCap": 32807.56,
+    "pe": 57.77,
+    "roe": 14.17,
+    "roce": 16.3,
+    "debtToEquity": 0.08
+  },
+  "ASTRAMICRO.NS": {
+    "sector": "Technology",
+    "marketCap": 17301.35,
+    "pe": 78.68,
+    "roe": 17.17,
+    "roce": 19.75,
+    "debtToEquity": 0.36
+  },
+  "ASTRAZEN.NS": {
+    "sector": "Healthcare",
+    "marketCap": 15246.25,
+    "pe": 85.79,
+    "roe": 21.18,
+    "roce": 24.36,
+    "debtToEquity": 0.11
+  },
+  "ATALREAL.NS": {
+    "sector": "Industrials",
+    "marketCap": 168.0,
+    "pe": 15.41,
+    "roe": 8.75,
+    "roce": 10.06,
+    "debtToEquity": 0.2
+  },
+  "ATAM.NS": {
+    "sector": "Industrials",
+    "marketCap": 55.14,
+    "pe": 22.69,
+    "roe": 4.15,
+    "roce": 4.77,
+    "debtToEquity": 0.43
+  },
+  "ATGL.NS": {
+    "sector": "Utilities",
+    "marketCap": 59180.78,
+    "pe": 92.3,
+    "roe": 13.26,
+    "roce": 15.25,
+    "debtToEquity": 0.53
+  },
+  "ATHERENERG.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 80348.77,
+    "pe": 851.37,
+    "roe": -6.7,
+    "roce": 0,
+    "debtToEquity": 0.22
+  },
+  "ATL.NS": {
+    "sector": "Industrials",
+    "marketCap": 703.67,
+    "pe": 13.62,
+    "roe": 14.73,
+    "roce": 16.94,
+    "debtToEquity": 1.97
+  },
+  "ATLANTAELE.NS": {
+    "sector": "Industrials",
+    "marketCap": 10062.69,
+    "pe": 27.42,
+    "roe": 25.09,
+    "roce": 28.85,
+    "debtToEquity": 0.07
+  },
+  "ATLASCYCLE.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 55.99,
+    "pe": 0,
+    "roe": -2.06,
+    "roce": 0,
+    "debtToEquity": 0.02
+  },
+  "ATUL.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 14813.15,
+    "pe": 19.28,
+    "roe": 12.44,
+    "roce": 14.31,
+    "debtToEquity": 0.03
+  },
+  "ATULAUTO.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 1078.41,
+    "pe": 24.11,
+    "roe": 10.03,
+    "roce": 11.53,
+    "debtToEquity": 0.22
+  },
+  "AUBANK.NS": {
+    "sector": "Financial Services",
+    "marketCap": 71576.71,
+    "pe": 22.91,
+    "roe": 15.72,
+    "roce": 18.08,
+    "debtToEquity": 0
+  },
+  "AURIONPRO.NS": {
+    "sector": "Technology",
+    "marketCap": 3641.74,
+    "pe": 17.71,
+    "roe": 11.74,
+    "roce": 13.5,
+    "debtToEquity": 0.09
+  },
+  "AUROPHARMA.NS": {
+    "sector": "Healthcare",
+    "marketCap": 109390.85,
+    "pe": 27.4,
+    "roe": 10.71,
+    "roce": 12.32,
+    "debtToEquity": 0.22
+  },
+  "AURUM.NS": {
+    "sector": "Real Estate",
+    "marketCap": 2132.97,
+    "pe": 61.19,
+    "roe": 1.35,
+    "roce": 1.55,
+    "debtToEquity": 0.21
+  },
+  "AURUS.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 12.09,
+    "pe": 6.72,
+    "roe": 10.26,
+    "roce": 11.8,
+    "debtToEquity": 0.45
+  },
+  "AUSOMENT.NS": {
+    "sector": "Financial Services",
+    "marketCap": 186.51,
+    "pe": 6.98,
+    "roe": 15.63,
+    "roce": 17.97,
+    "debtToEquity": 0.14
+  },
+  "AUSTENG.NS": {
+    "sector": "Industrials",
+    "marketCap": 48.43,
+    "pe": 12.27,
+    "roe": 5.55,
+    "roce": 6.38,
+    "debtToEquity": 0.01
+  },
+  "AUTOAXLES.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 2662.58,
+    "pe": 13.42,
+    "roe": 18.35,
+    "roce": 21.1,
+    "debtToEquity": 0.01
+  },
+  "AUTOIND.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 333.78,
+    "pe": 7.62,
+    "roe": 23.16,
+    "roce": 26.63,
+    "debtToEquity": 1.92
+  },
+  "AVADHSUGAR.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 1920.37,
+    "pe": 23.25,
+    "roe": 7.57,
+    "roce": 8.71,
+    "debtToEquity": 0.37
+  },
+  "AVALON.NS": {
+    "sector": "Technology",
+    "marketCap": 14185.14,
+    "pe": 95.77,
+    "roe": 20.51,
+    "roce": 23.59,
+    "debtToEquity": 0.43
+  },
+  "AVANCE.NS": {
+    "sector": "Technology",
+    "marketCap": 128.82,
+    "pe": 16.25,
+    "roe": 2.31,
+    "roce": 2.66,
+    "debtToEquity": 0.39
+  },
+  "AVANTEL.NS": {
+    "sector": "Technology",
+    "marketCap": 4015.87,
+    "pe": 206.99,
+    "roe": 5.86,
+    "roce": 6.74,
+    "debtToEquity": 0.31
+  },
+  "AVANTIFEED.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 9795.38,
+    "pe": 21.28,
+    "roe": 13.74,
+    "roce": 15.8,
+    "debtToEquity": 0.0
+  },
+  "AVG.NS": {
+    "sector": "Industrials",
+    "marketCap": 284.49,
+    "pe": 8.36,
+    "roe": 10.03,
+    "roce": 11.53,
+    "debtToEquity": 0.77
+  },
+  "AVL.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 6467.88,
+    "pe": 47.29,
+    "roe": 20.6,
+    "roce": 23.69,
+    "debtToEquity": 0.75
+  },
+  "AVONMORE.NS": {
+    "sector": "Financial Services",
+    "marketCap": 304.2,
+    "pe": 16.58,
+    "roe": 7.02,
+    "roce": 8.07,
+    "debtToEquity": 0.07
+  },
+  "AVROIND.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 6.71,
+    "pe": 21.74,
+    "roe": 4.88,
+    "roce": 5.61,
+    "debtToEquity": 0.2
+  },
+  "AVTNPL.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 1599.9,
+    "pe": 15.77,
+    "roe": 17.73,
+    "roce": 20.39,
+    "debtToEquity": 0.14
+  },
+  "AWFIS.NS": {
+    "sector": "Industrials",
+    "marketCap": 1959.81,
+    "pe": 19.2,
+    "roe": 18.0,
+    "roce": 20.7,
+    "debtToEquity": 2.51
+  },
+  "AWHCL.NS": {
+    "sector": "Industrials",
+    "marketCap": 902.22,
+    "pe": 21.0,
+    "roe": 5.65,
+    "roce": 6.5,
+    "debtToEquity": 0.52
+  },
+  "AWL.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 20940.36,
+    "pe": 18.19,
+    "roe": 11.08,
+    "roce": 12.74,
+    "debtToEquity": 0.27
+  },
+  "AXISBANK.NS": {
+    "sector": "Financial Services",
+    "marketCap": 457268.58,
+    "pe": 15.41,
+    "roe": 13.88,
+    "roce": 15.96,
+    "debtToEquity": 0
+  },
+  "AXISCADES.NS": {
+    "sector": "Industrials",
+    "marketCap": 8039.77,
+    "pe": 0,
+    "roe": 2.44,
+    "roce": 2.81,
+    "debtToEquity": 0.92
+  },
+  "AXITA.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 273.99,
+    "pe": 29.83,
+    "roe": 13.37,
+    "roce": 15.38,
+    "debtToEquity": 0.13
+  },
+  "AXTEL.NS": {
+    "sector": "Industrials",
+    "marketCap": 573.09,
+    "pe": 23.13,
+    "roe": 19.46,
+    "roce": 22.38,
+    "debtToEquity": 0
+  },
+  "AYE.NS": {
+    "sector": "Financial Services",
+    "marketCap": 3205.25,
+    "pe": 17.92,
+    "roe": 13.1,
+    "roce": 15.06,
+    "debtToEquity": 2.19
+  },
+  "AYMSYNTEX.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 1469.11,
+    "pe": 43.24,
+    "roe": 5.74,
+    "roce": 6.6,
+    "debtToEquity": 0.34
+  },
+  "AZAD.NS": {
+    "sector": "Industrials",
+    "marketCap": 17482.28,
+    "pe": 127.51,
+    "roe": 8.95,
+    "roce": 10.29,
+    "debtToEquity": 0.36
+  },
+  "AZADIND.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 436.09,
+    "pe": 0,
+    "roe": -0.6,
+    "roce": 0,
+    "debtToEquity": 0.01
+  },
+  "BAGFILMS.NS": {
+    "sector": "Communication Services",
+    "marketCap": 82.81,
+    "pe": 15.2,
+    "roe": 3.11,
+    "roce": 3.58,
+    "debtToEquity": 0.51
+  },
+  "BAHETI.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 749.77,
+    "pe": 27.52,
+    "roe": 40.71,
+    "roce": 46.82,
+    "debtToEquity": 2.75
+  },
+  "BAIDFIN.NS": {
+    "sector": "Financial Services",
+    "marketCap": 159.17,
+    "pe": 9.35,
+    "roe": 7.25,
+    "roce": 8.34,
+    "debtToEquity": 1.07
+  },
+  "BAJAJ-AUTO.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 286933.73,
+    "pe": 22.29,
+    "roe": 35.56,
+    "roce": 40.89,
+    "debtToEquity": 0.7
+  },
+  "BAJAJCON.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 4793.69,
+    "pe": 19.34,
+    "roe": 32.48,
+    "roce": 37.35,
+    "debtToEquity": 0.02
+  },
+  "BAJAJELEC.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 3189.33,
+    "pe": 18.75,
+    "roe": -1.61,
+    "roce": 0,
+    "debtToEquity": 0.98
+  },
+  "BAJAJFINSV.NS": {
+    "sector": "Financial Services",
+    "marketCap": 298445.65,
+    "pe": 28.24,
+    "roe": 15.22,
+    "roce": 17.5,
+    "debtToEquity": 2.82
+  },
+  "BAJAJHCARE.NS": {
+    "sector": "Healthcare",
+    "marketCap": 1150.07,
+    "pe": 46.7,
+    "roe": 4.78,
+    "roce": 5.5,
+    "debtToEquity": 0.51
+  },
+  "BAJAJHFL.NS": {
+    "sector": "Financial Services",
+    "marketCap": 64133.31,
+    "pe": 22.85,
+    "roe": 12.42,
+    "roce": 14.28,
+    "debtToEquity": 4.92
+  },
+  "BAJAJHIND.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 4230.72,
+    "pe": 9.18,
+    "roe": 3.14,
+    "roce": 3.61,
+    "debtToEquity": 0.99
+  },
+  "BAJAJHLDNG.NS": {
+    "sector": "Financial Services",
+    "marketCap": 135499.85,
+    "pe": 14.58,
+    "roe": 11.58,
+    "roce": 13.32,
+    "debtToEquity": 0
+  },
+  "BAJAJINDEF.NS": {
+    "sector": "Industrials",
+    "marketCap": 667.2,
+    "pe": 32.99,
+    "roe": 7.54,
+    "roce": 8.67,
+    "debtToEquity": 0.01
+  },
+  "BAJAJST.NS": {
+    "sector": "Industrials",
+    "marketCap": 602.68,
+    "pe": 37.1,
+    "roe": 3.71,
+    "roce": 4.27,
+    "debtToEquity": 0.15
+  },
+  "BAJEL.NS": {
+    "sector": "Utilities",
+    "marketCap": 1691.72,
+    "pe": 69.63,
+    "roe": 3.47,
+    "roce": 3.99,
+    "debtToEquity": 0.55
+  },
+  "BAJFINANCE.NS": {
+    "sector": "Financial Services",
+    "marketCap": 694650.3,
+    "pe": 31.73,
+    "roe": 19.03,
+    "roce": 21.88,
+    "debtToEquity": 3.42
+  },
+  "BALAJEE.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 167.79,
+    "pe": 16.07,
+    "roe": 3.38,
+    "roce": 3.89,
+    "debtToEquity": 0.75
+  },
+  "BALAJITELE.NS": {
+    "sector": "Communication Services",
+    "marketCap": 1132.35,
+    "pe": 73.14,
+    "roe": 2.44,
+    "roce": 2.81,
+    "debtToEquity": 0.01
+  },
+  "BALAMINES.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 5895.04,
+    "pe": 24.8,
+    "roe": 11.17,
+    "roce": 12.85,
+    "debtToEquity": 0.07
+  },
+  "BALKRISIND.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 45564.86,
+    "pe": 31.98,
+    "roe": 12.89,
+    "roce": 14.82,
+    "debtToEquity": 0.52
+  },
+  "BALMLAWRIE.NS": {
+    "sector": "Industrials",
+    "marketCap": 2932.54,
+    "pe": 9.71,
+    "roe": 14.49,
+    "roce": 16.66,
+    "debtToEquity": 0.16
+  },
+  "BALRAMCHIN.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 14636.09,
+    "pe": 33.92,
+    "roe": 9.68,
+    "roce": 11.13,
+    "debtToEquity": 0.33
+  },
+  "BALUFORGE.NS": {
+    "sector": "Industrials",
+    "marketCap": 6232.26,
+    "pe": 20.79,
+    "roe": 18.7,
+    "roce": 21.5,
+    "debtToEquity": 0.12
+  },
+  "BANARBEADS.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 67.95,
+    "pe": 23.9,
+    "roe": 4.92,
+    "roce": 5.66,
+    "debtToEquity": 0.36
+  },
+  "BANARISUG.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 3908.5,
+    "pe": 35.53,
+    "roe": 5.86,
+    "roce": 6.74,
+    "debtToEquity": 0.01
+  },
+  "BANCOINDIA.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 11415.81,
+    "pe": 22.05,
+    "roe": 29.8,
+    "roce": 34.27,
+    "debtToEquity": 0.28
+  },
+  "BANDHANBNK.NS": {
+    "sector": "Financial Services",
+    "marketCap": 25377.4,
+    "pe": 13.73,
+    "roe": 7.26,
+    "roce": 8.35,
+    "debtToEquity": 0
+  },
+  "BANG.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 37.48,
+    "pe": 10.67,
+    "roe": 3.8,
+    "roce": 4.37,
+    "debtToEquity": 0.66
+  },
+  "BANKBARODA.NS": {
+    "sector": "Financial Services",
+    "marketCap": 155528.72,
+    "pe": 7.87,
+    "roe": 11.88,
+    "roce": 13.66,
+    "debtToEquity": 0
+  },
+  "BANKINDIA.NS": {
+    "sector": "Financial Services",
+    "marketCap": 81538.28,
+    "pe": 6.52,
+    "roe": 14.07,
+    "roce": 16.18,
+    "debtToEquity": 0
+  },
+  "BANSALWIRE.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 4001.57,
+    "pe": 40.9,
+    "roe": 10.99,
+    "roce": 12.64,
+    "debtToEquity": 0.22
+  },
+  "BANSWRAS.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 370.22,
+    "pe": 9.78,
+    "roe": 6.55,
+    "roce": 7.53,
+    "debtToEquity": 0.87
+  },
+  "BASF.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 12790.04,
+    "pe": 22.1,
+    "roe": 14.3,
+    "roce": 16.45,
+    "debtToEquity": 0.04
+  },
+  "BASML.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 176.79,
+    "pe": 6.89,
+    "roe": 5.35,
+    "roce": 6.15,
+    "debtToEquity": 0.8
+  },
+  "BATAINDIA.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 7796.48,
+    "pe": 51.85,
+    "roe": 10.88,
+    "roce": 12.51,
+    "debtToEquity": 1.12
+  },
+  "BATLIBOI.NS": {
+    "sector": "Industrials",
+    "marketCap": 396.09,
+    "pe": 41.11,
+    "roe": 4.29,
+    "roce": 4.93,
+    "debtToEquity": 0.45
+  },
+  "BAYERCROP.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 15021.0,
+    "pe": 20.15,
+    "roe": 23.64,
+    "roce": 27.19,
+    "debtToEquity": 0.02
+  },
+  "BBL.NS": {
+    "sector": "Industrials",
+    "marketCap": 2792.55,
+    "pe": 21.54,
+    "roe": 5.75,
+    "roce": 6.61,
+    "debtToEquity": 0.17
+  },
+  "BBOX.NS": {
+    "sector": "Technology",
+    "marketCap": 19111.45,
+    "pe": 73.91,
+    "roe": 20.94,
+    "roce": 24.08,
+    "debtToEquity": 1.1
+  },
+  "BBTC.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 9122.68,
+    "pe": 7.04,
+    "roe": 29.28,
+    "roce": 33.67,
+    "debtToEquity": 0.28
+  },
+  "BBTCL.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 401.49,
+    "pe": 4.26,
+    "roe": 29.29,
+    "roce": 33.68,
+    "debtToEquity": 1.41
+  },
+  "BCG.NS": {
+    "sector": "Communication Services",
+    "marketCap": 1651.15,
+    "pe": 1.58,
+    "roe": 10.11,
+    "roce": 11.63,
+    "debtToEquity": 0
+  },
+  "BCLIND.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 810.52,
+    "pe": 6.93,
+    "roe": 13.72,
+    "roce": 15.78,
+    "debtToEquity": 0.53
+  },
+  "BCONCEPTS.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 132.87,
+    "pe": 0,
+    "roe": -0.35,
+    "roce": 0,
+    "debtToEquity": 2.1
+  },
+  "BCPL.NS": {
+    "sector": "Industrials",
+    "marketCap": 106.68,
+    "pe": 15.01,
+    "roe": 8.14,
+    "roce": 9.36,
+    "debtToEquity": 0.58
+  },
+  "BDL.NS": {
+    "sector": "Industrials",
+    "marketCap": 41890.77,
+    "pe": 85.73,
+    "roe": 11.17,
+    "roce": 12.85,
+    "debtToEquity": 0.0
+  },
+  "BEARDSELL.NS": {
+    "sector": "Industrials",
+    "marketCap": 118.55,
+    "pe": 8.71,
+    "roe": 14.72,
+    "roce": 16.93,
+    "debtToEquity": 0.31
+  },
+  "BECTORFOOD.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 6709.59,
+    "pe": 42.44,
+    "roe": 12.4,
+    "roce": 14.26,
+    "debtToEquity": 0.15
+  },
+  "BEDMUTHA.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 332.61,
+    "pe": 18.51,
+    "roe": 11.96,
+    "roce": 13.75,
+    "debtToEquity": 1.37
+  },
+  "BEEKAY.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 721.31,
+    "pe": 16.87,
+    "roe": 4.11,
+    "roce": 4.73,
+    "debtToEquity": 0.34
+  },
+  "BEL.NS": {
+    "sector": "Industrials",
+    "marketCap": 307741.69,
+    "pe": 48.11,
+    "roe": 26.75,
+    "roce": 30.76,
+    "debtToEquity": 0.0
+  },
+  "BELDING.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 1052.83,
+    "pe": 0,
+    "roe": -2.97,
+    "roce": 0,
+    "debtToEquity": 0.06
+  },
+  "BELLACASA.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 252.58,
+    "pe": 16.1,
+    "roe": 9.39,
+    "roce": 10.8,
+    "debtToEquity": 0.51
+  },
+  "BELRISE.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 22684.55,
+    "pe": 38.39,
+    "roe": 8.93,
+    "roce": 10.27,
+    "debtToEquity": 0.2
+  },
+  "BEML.NS": {
+    "sector": "Industrials",
+    "marketCap": 19606.23,
+    "pe": 33.35,
+    "roe": 5.77,
+    "roce": 6.64,
+    "debtToEquity": 0.22
+  },
+  "BENARAS.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 1328.21,
+    "pe": 29.93,
+    "roe": 21.8,
+    "roce": 25.07,
+    "debtToEquity": 0.02
+  },
+  "BENGALASM.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 6495.66,
+    "pe": 9.79,
+    "roe": 6.31,
+    "roce": 7.26,
+    "debtToEquity": 0.06
+  },
+  "BEPL.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 2747.65,
+    "pe": 12.38,
+    "roe": 20.17,
+    "roce": 23.2,
+    "debtToEquity": 0
+  },
+  "BERGEPAINT.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 51228.33,
+    "pe": 41.72,
+    "roe": 18.36,
+    "roce": 21.11,
+    "debtToEquity": 0.15
+  },
+  "BESTAGRO.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 489.09,
+    "pe": 8.11,
+    "roe": 5.75,
+    "roce": 6.61,
+    "debtToEquity": 0.54
+  },
+  "BETA.NS": {
+    "sector": "Healthcare",
+    "marketCap": 1725.7,
+    "pe": 35.25,
+    "roe": 18.62,
+    "roce": 21.41,
+    "debtToEquity": 0.6
+  },
+  "BFINVEST.NS": {
+    "sector": "Financial Services",
+    "marketCap": 1584.11,
+    "pe": 4.0,
+    "roe": 4.77,
+    "roce": 5.49,
+    "debtToEquity": 0.0
+  },
+  "BFUTILITIE.NS": {
+    "sector": "Industrials",
+    "marketCap": 1679.41,
+    "pe": 12.22,
+    "roe": 35.82,
+    "roce": 41.19,
+    "debtToEquity": 0
+  },
+  "BHAGCHEM.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 2362.96,
+    "pe": 85.96,
+    "roe": 3.9,
+    "roce": 4.48,
+    "debtToEquity": 0.52
+  },
+  "BHAGERIA.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 1484.34,
+    "pe": 13.13,
+    "roe": 17.97,
+    "roce": 20.67,
+    "debtToEquity": 0.23
+  },
+  "BHANDARI.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 86.24,
+    "pe": 11.77,
+    "roe": 4.04,
+    "roce": 4.65,
+    "debtToEquity": 0.58
+  },
+  "BHARATFORG.NS": {
+    "sector": "Industrials",
+    "marketCap": 92945.16,
+    "pe": 133.19,
+    "roe": 6.68,
+    "roce": 7.68,
+    "debtToEquity": 0.68
+  },
+  "BHARATGEAR.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 149.76,
+    "pe": 12.58,
+    "roe": 11.44,
+    "roce": 13.16,
+    "debtToEquity": 0.56
+  },
+  "BHARATRAS.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 1394.34,
+    "pe": 5.41,
+    "roe": 10.81,
+    "roce": 12.43,
+    "debtToEquity": 0.04
+  },
+  "BHARATSE.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 1352.15,
+    "pe": 26.23,
+    "roe": 22.65,
+    "roce": 26.05,
+    "debtToEquity": 0.49
+  },
+  "BHARATWIRE.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 998.52,
+    "pe": 19.1,
+    "roe": 7.95,
+    "roce": 9.14,
+    "debtToEquity": 0.08
+  },
+  "BHARTIARTL.NS": {
+    "sector": "Communication Services",
+    "marketCap": 1262864.25,
+    "pe": 39.91,
+    "roe": 21.39,
+    "roce": 24.6,
+    "debtToEquity": 1.0
+  },
+  "BHARTIHEXA.NS": {
+    "sector": "Communication Services",
+    "marketCap": 75245.0,
+    "pe": 38.22,
+    "roe": 29.04,
+    "roce": 33.4,
+    "debtToEquity": 0.82
+  },
+  "BHEL.NS": {
+    "sector": "Industrials",
+    "marketCap": 151034.5,
+    "pe": 52.45,
+    "roe": 11.25,
+    "roce": 12.94,
+    "debtToEquity": 0.22
+  },
+  "BI.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 298.2,
+    "pe": 12.77,
+    "roe": 5.46,
+    "roce": 6.28,
+    "debtToEquity": 9.29
+  },
+  "BIGBLOC.NS": {
+    "sector": "Industrials",
+    "marketCap": 429.26,
+    "pe": 433.14,
+    "roe": -2.7,
+    "roce": 0,
+    "debtToEquity": 1.42
+  },
+  "BIKAJI.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 12501.72,
+    "pe": 50.16,
+    "roe": 14.53,
+    "roce": 16.71,
+    "debtToEquity": 0.25
+  },
+  "BIL.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 1506.53,
+    "pe": 39.79,
+    "roe": 7.51,
+    "roce": 8.64,
+    "debtToEquity": 1.16
+  },
+  "BIMETAL.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 234.66,
+    "pe": 19.85,
+    "roe": 5.14,
+    "roce": 5.91,
+    "debtToEquity": 0.05
+  },
+  "BIOCON.NS": {
+    "sector": "Healthcare",
+    "marketCap": 66623.83,
+    "pe": 136.51,
+    "roe": 0.97,
+    "roce": 1.12,
+    "debtToEquity": 0.42
+  },
+  "BIOFILCHEM.NS": {
+    "sector": "Healthcare",
+    "marketCap": 45.7,
+    "pe": 147.79,
+    "roe": 2.39,
+    "roce": 2.75,
+    "debtToEquity": 0.1
+  },
+  "BIRLACABLE.NS": {
+    "sector": "Technology",
+    "marketCap": 778.5,
+    "pe": 9.34,
+    "roe": 24.93,
+    "roce": 28.67,
+    "debtToEquity": 0.27
+  },
+  "BIRLACORPN.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 6382.2,
+    "pe": 12.75,
+    "roe": 6.78,
+    "roce": 7.8,
+    "debtToEquity": 0.4
+  },
+  "BIRLAMONEY.NS": {
+    "sector": "Financial Services",
+    "marketCap": 616.23,
+    "pe": 11.35,
+    "roe": 18.61,
+    "roce": 21.4,
+    "debtToEquity": 7.45
+  },
+  "BIRLANU.NS": {
+    "sector": "Industrials",
+    "marketCap": 916.67,
+    "pe": 9.62,
+    "roe": -11.05,
+    "roce": 0,
+    "debtToEquity": 1.09
+  },
+  "BLACKBUCK.NS": {
+    "sector": "Technology",
+    "marketCap": 9586.87,
+    "pe": 52.09,
+    "roe": 12.8,
+    "roce": 14.72,
+    "debtToEquity": 0.03
+  },
+  "BLACKROSE.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 550.95,
+    "pe": 15.86,
+    "roe": 21.08,
+    "roce": 24.24,
+    "debtToEquity": 0.01
+  },
+  "BLAL.NS": {
+    "sector": "Financial Services",
+    "marketCap": 678.06,
+    "pe": 0,
+    "roe": 314.62,
+    "roce": 361.81,
+    "debtToEquity": 11.55
+  },
+  "BLBLIMITED.NS": {
+    "sector": "Financial Services",
+    "marketCap": 73.01,
+    "pe": 3.51,
+    "roe": 16.32,
+    "roce": 18.77,
+    "debtToEquity": 0.04
+  },
+  "BLIL.NS": {
+    "sector": "Industrials",
+    "marketCap": 1439.05,
+    "pe": 9.87,
+    "roe": 13.81,
+    "roce": 15.88,
+    "debtToEquity": 0.15
+  },
+  "BLKASHYAP.NS": {
+    "sector": "Industrials",
+    "marketCap": 1199.79,
+    "pe": 40.93,
+    "roe": 5.45,
+    "roce": 6.27,
+    "debtToEquity": 0.54
+  },
+  "BLS.NS": {
+    "sector": "Industrials",
+    "marketCap": 9752.84,
+    "pe": 13.63,
+    "roe": 27.17,
+    "roce": 31.25,
+    "debtToEquity": 0.14
+  },
+  "BLSE.NS": {
+    "sector": "Industrials",
+    "marketCap": 2944.28,
+    "pe": 67.31,
+    "roe": 12.61,
+    "roce": 14.5,
+    "debtToEquity": 0.01
+  },
+  "BLUECLOUDS.NS": {
+    "sector": "Technology",
+    "marketCap": 1415.08,
+    "pe": 17.83,
+    "roe": 7.85,
+    "roce": 9.03,
+    "debtToEquity": 0.21
+  },
+  "BLUECOAST.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 41.37,
+    "pe": 0,
+    "roe": 0,
+    "roce": 0,
+    "debtToEquity": 0
+  },
+  "BLUEDART.NS": {
+    "sector": "Industrials",
+    "marketCap": 10729.77,
+    "pe": 34.66,
+    "roe": 17.47,
+    "roce": 20.09,
+    "debtToEquity": 0.58
+  },
+  "BLUEJET.NS": {
+    "sector": "Healthcare",
+    "marketCap": 8648.12,
+    "pe": 31.1,
+    "roe": 16.05,
+    "roce": 18.46,
+    "debtToEquity": 0.02
+  },
+  "BLUESTARCO.NS": {
+    "sector": "Industrials",
+    "marketCap": 36081.57,
+    "pe": 67.55,
+    "roe": 16.18,
+    "roce": 18.61,
+    "debtToEquity": 0.22
+  },
+  "BLUESTONE.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 10813.93,
+    "pe": 100.96,
+    "roe": 5.79,
+    "roce": 6.66,
+    "debtToEquity": 1.29
+  },
+  "BLUSPRING.NS": {
+    "sector": "Industrials",
+    "marketCap": 2325.96,
+    "pe": 60.52,
+    "roe": -1.05,
+    "roce": 0,
+    "debtToEquity": 0.77
+  },
+  "BMWVENTLTD.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 520.38,
+    "pe": 11.52,
+    "roe": 9.74,
+    "roce": 11.2,
+    "debtToEquity": 0.66
+  },
+  "BNAGROCHEM.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 1142.97,
+    "pe": 146.12,
+    "roe": 1.64,
+    "roce": 1.89,
+    "debtToEquity": 0.11
+  },
+  "BOHRAIND.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 25.49,
+    "pe": 0,
+    "roe": -3.95,
+    "roce": 0,
+    "debtToEquity": 0.02
+  },
+  "BOMDYEING.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 2047.17,
+    "pe": 65.64,
+    "roe": 1.35,
+    "roce": 1.55,
+    "debtToEquity": 0.0
+  },
+  "BONDADA.NS": {
+    "sector": "Industrials",
+    "marketCap": 2794.58,
+    "pe": 12.65,
+    "roe": 31.48,
+    "roce": 36.2,
+    "debtToEquity": 0.76
+  },
+  "BONFIG.NS": {
+    "sector": "Industrials",
+    "marketCap": 14536.78,
+    "pe": 47.38,
+    "roe": 29.59,
+    "roce": 34.03,
+    "debtToEquity": 0.0
+  },
+  "BONLON.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 58.61,
+    "pe": 20.17,
+    "roe": 2.9,
+    "roce": 3.33,
+    "debtToEquity": 0.38
+  },
+  "BORANA.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 661.98,
+    "pe": 9.66,
+    "roe": 24.42,
+    "roce": 28.08,
+    "debtToEquity": 0.25
+  },
+  "BOROLTD.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 3799.9,
+    "pe": 48.0,
+    "roe": 8.89,
+    "roce": 10.22,
+    "debtToEquity": 0.21
+  },
+  "BORORENEW.NS": {
+    "sector": "Technology",
+    "marketCap": 5983.02,
+    "pe": 13.49,
+    "roe": 29.95,
+    "roce": 34.44,
+    "debtToEquity": 0.07
+  },
+  "BOROSCI.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 940.75,
+    "pe": 20.62,
+    "roe": 10.65,
+    "roce": 12.25,
+    "debtToEquity": 0.01
+  },
+  "BOSCH-HCIL.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 4498.19,
+    "pe": 1503.91,
+    "roe": 0.62,
+    "roce": 0.71,
+    "debtToEquity": 0.59
+  },
+  "BOSCHLTD.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 167832.81,
+    "pe": 60.88,
+    "roe": 23.29,
+    "roce": 26.78,
+    "debtToEquity": 0.03
+  },
+  "BPCL.NS": {
+    "sector": "Energy",
+    "marketCap": 132324.42,
+    "pe": 8.25,
+    "roe": 16.17,
+    "roce": 18.6,
+    "debtToEquity": 0.62
+  },
+  "BPL.NS": {
+    "sector": "Technology",
+    "marketCap": 188.31,
+    "pe": 0,
+    "roe": -5.26,
+    "roce": 0,
+    "debtToEquity": 0.87
+  },
+  "BPLPHARMA.NS": {
+    "sector": "Healthcare",
+    "marketCap": 1899.83,
+    "pe": 0,
+    "roe": -2.95,
+    "roce": 0,
+    "debtToEquity": 0.5
+  },
+  "BRAHMINFRA.NS": {
+    "sector": "Industrials",
+    "marketCap": 402.31,
+    "pe": 6.54,
+    "roe": 18.91,
+    "roce": 21.75,
+    "debtToEquity": 0.46
+  },
+  "BRIGADE.NS": {
+    "sector": "Real Estate",
+    "marketCap": 19349.58,
+    "pe": 26.67,
+    "roe": 11.08,
+    "roce": 12.74,
+    "debtToEquity": 0.83
+  },
+  "BRIGHOTEL.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 1964.93,
+    "pe": 24.99,
+    "roe": 8.81,
+    "roce": 10.13,
+    "debtToEquity": 0.37
+  },
+  "BRIGHTBR.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 126.27,
+    "pe": 25.46,
+    "roe": 5.98,
+    "roce": 6.88,
+    "debtToEquity": 1.4
+  },
+  "BRITANNIA.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 119446.58,
+    "pe": 44.73,
+    "roe": 66.66,
+    "roce": 76.66,
+    "debtToEquity": 0.61
+  },
+  "BRNL.NS": {
+    "sector": "Industrials",
+    "marketCap": 117.7,
+    "pe": 0,
+    "roe": -19.06,
+    "roce": 0,
+    "debtToEquity": 0.81
+  },
+  "BROOKS.NS": {
+    "sector": "Healthcare",
+    "marketCap": 182.46,
+    "pe": 2.5,
+    "roe": 47.9,
+    "roce": 55.08,
+    "debtToEquity": 0.04
+  },
+  "BSE.NS": {
+    "sector": "Financial Services",
+    "marketCap": 165903.73,
+    "pe": 53.71,
+    "roe": 38.67,
+    "roce": 44.47,
+    "debtToEquity": 0.0
+  },
+  "BSHSL.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 808.12,
+    "pe": 27.7,
+    "roe": 21.53,
+    "roce": 24.76,
+    "debtToEquity": 0.16
+  },
+  "BSL.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 125.64,
+    "pe": 24.86,
+    "roe": 4.11,
+    "roce": 4.73,
+    "debtToEquity": 3.64
+  },
+  "BSOFT.NS": {
+    "sector": "Technology",
+    "marketCap": 8097.76,
+    "pe": 13.25,
+    "roe": 15.29,
+    "roce": 17.58,
+    "debtToEquity": 0.04
+  },
+  "BTML.NS": {
+    "sector": "Communication Services",
+    "marketCap": 113.56,
+    "pe": 13.02,
+    "roe": 10.42,
+    "roce": 11.98,
+    "debtToEquity": 0.51
+  },
+  "BTTL.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 215.11,
+    "pe": 0,
+    "roe": -10.19,
+    "roce": 0,
+    "debtToEquity": 0.03
+  },
+  "BUILDPRO.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 2028.46,
+    "pe": 24.53,
+    "roe": 27.13,
+    "roce": 31.2,
+    "debtToEquity": 0.13
+  },
+  "BUTTERFLY.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 1020.92,
+    "pe": 19.91,
+    "roe": 12.92,
+    "roce": 14.86,
+    "debtToEquity": 0.02
+  },
+  "BVCL.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 81.31,
+    "pe": 20.38,
+    "roe": 3.1,
+    "roce": 3.56,
+    "debtToEquity": 0.27
+  },
+  "BYKE.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 140.21,
+    "pe": 0.86,
+    "roe": 2.96,
+    "roce": 3.4,
+    "debtToEquity": 0.47
+  },
+  "CALSOFT.NS": {
+    "sector": "Technology",
+    "marketCap": 147.46,
+    "pe": 9.66,
+    "roe": 40.09,
+    "roce": 46.1,
+    "debtToEquity": 0.12
+  },
+  "CAMLINFINE.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 1443.62,
+    "pe": 9.28,
+    "roe": -9.64,
+    "roce": 0,
+    "debtToEquity": 0.74
+  },
+  "CAMPUS.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 6281.59,
+    "pe": 39.44,
+    "roe": 18.54,
+    "roce": 21.32,
+    "debtToEquity": 0.3
+  },
+  "CAMS.NS": {
+    "sector": "Technology",
+    "marketCap": 18106.85,
+    "pe": 35.47,
+    "roe": 38.2,
+    "roce": 43.93,
+    "debtToEquity": 0.04
+  },
+  "CANBK.NS": {
+    "sector": "Financial Services",
+    "marketCap": 123360.86,
+    "pe": 6.05,
+    "roe": 15.12,
+    "roce": 17.39,
+    "debtToEquity": 0
+  },
+  "CANFINHOME.NS": {
+    "sector": "Financial Services",
+    "marketCap": 10175.67,
+    "pe": 8.83,
+    "roe": 19.41,
+    "roce": 22.32,
+    "debtToEquity": 6.09
+  },
+  "CANHLIFE.NS": {
+    "sector": "Financial Services",
+    "marketCap": 11929.57,
+    "pe": 90.73,
+    "roe": 8.4,
+    "roce": 9.66,
+    "debtToEquity": 0.15
+  },
+  "CANTABIL.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 2306.57,
+    "pe": 23.79,
+    "roe": 21.61,
+    "roce": 24.85,
+    "debtToEquity": 0.8
+  },
+  "CAPACITE.NS": {
+    "sector": "Industrials",
+    "marketCap": 1416.53,
+    "pe": 7.81,
+    "roe": 9.56,
+    "roce": 10.99,
+    "debtToEquity": 0.28
+  },
+  "CAPILLARY.NS": {
+    "sector": "Technology",
+    "marketCap": 4033.52,
+    "pe": 63.4,
+    "roe": 7.7,
+    "roce": 8.85,
+    "debtToEquity": 0.05
+  },
+  "CAPITALSFB.NS": {
+    "sector": "Financial Services",
+    "marketCap": 1253.05,
+    "pe": 7.91,
+    "roe": 11.08,
+    "roce": 12.74,
+    "debtToEquity": 0
+  },
+  "CAPLIPOINT.NS": {
+    "sector": "Healthcare",
+    "marketCap": 15780.03,
+    "pe": 22.96,
+    "roe": 19.58,
+    "roce": 22.52,
+    "debtToEquity": 0.0
+  },
+  "CARBORUNIV.NS": {
+    "sector": "Industrials",
+    "marketCap": 20744.65,
+    "pe": 136.97,
+    "roe": 3.17,
+    "roce": 3.65,
+    "debtToEquity": 0.12
+  },
+  "CARERATING.NS": {
+    "sector": "Financial Services",
+    "marketCap": 4993.1,
+    "pe": 25.89,
+    "roe": 20.71,
+    "roce": 23.82,
+    "debtToEquity": 0.02
+  },
+  "CARRARO.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 3589.04,
+    "pe": 26.35,
+    "roe": 25.12,
+    "roce": 28.89,
+    "debtToEquity": 0.34
+  },
+  "CARTRADE.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 12487.82,
+    "pe": 55.78,
+    "roe": 9.75,
+    "roce": 11.21,
+    "debtToEquity": 0.05
+  },
+  "CARYSIL.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 2477.07,
+    "pe": 22.95,
+    "roe": 17.73,
+    "roce": 20.39,
+    "debtToEquity": 0.4
+  },
+  "CASTROLIND.NS": {
+    "sector": "Energy",
+    "marketCap": 19138.53,
+    "pe": 18.95,
+    "roe": 53.04,
+    "roce": 61.0,
+    "debtToEquity": 0.03
+  },
+  "CCAVENUE.NS": {
+    "sector": "Technology",
+    "marketCap": 4109.83,
+    "pe": 2.37,
+    "roe": 6.86,
+    "roce": 7.89,
+    "debtToEquity": 0.09
+  },
+  "CCCL.NS": {
+    "sector": "Industrials",
+    "marketCap": 427.55,
+    "pe": 0,
+    "roe": -6.2,
+    "roce": 0,
+    "debtToEquity": 0.03
+  },
+  "CCHHL.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 183.08,
+    "pe": 0,
+    "roe": -5.61,
+    "roce": 0,
+    "debtToEquity": 0.08
+  },
+  "CCL.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 13052.4,
+    "pe": 28.5,
+    "roe": 19.44,
+    "roce": 22.36,
+    "debtToEquity": 0.46
+  },
+  "CDSL.NS": {
+    "sector": "Financial Services",
+    "marketCap": 29076.08,
+    "pe": 57.58,
+    "roe": 26.43,
+    "roce": 30.39,
+    "debtToEquity": 0.0
+  },
+  "CEATLTD.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 14977.87,
+    "pe": 29.05,
+    "roe": 10.79,
+    "roce": 12.41,
+    "debtToEquity": 0.82
+  },
+  "CEIGALL.NS": {
+    "sector": "Industrials",
+    "marketCap": 6793.12,
+    "pe": 19.0,
+    "roe": 16.86,
+    "roce": 19.39,
+    "debtToEquity": 0.76
+  },
+  "CEINSYS.NS": {
+    "sector": "Industrials",
+    "marketCap": 1292.69,
+    "pe": 8.89,
+    "roe": 23.33,
+    "roce": 26.83,
+    "debtToEquity": 0.12
+  },
+  "CELEBRITY.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 38.41,
+    "pe": 0,
+    "roe": -100.61,
+    "roce": 0,
+    "debtToEquity": 6.67
+  },
+  "CELLO.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 7933.31,
+    "pe": 25.56,
+    "roe": 11.73,
+    "roce": 13.49,
+    "debtToEquity": 0.01
+  },
+  "CEMPRO.NS": {
+    "sector": "Industrials",
+    "marketCap": 23062.09,
+    "pe": 34.01,
+    "roe": 26.73,
+    "roce": 30.74,
+    "debtToEquity": 0.35
+  },
+  "CENTENKA.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 1021.51,
+    "pe": 7.13,
+    "roe": 9.59,
+    "roce": 11.03,
+    "debtToEquity": 0.01
+  },
+  "CENTEXT.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 129.2,
+    "pe": 10.22,
+    "roe": 14.84,
+    "roce": 17.07,
+    "debtToEquity": 0.9
+  },
+  "CENTRALBK.NS": {
+    "sector": "Financial Services",
+    "marketCap": 32222.99,
+    "pe": 6.62,
+    "roe": 12.01,
+    "roce": 13.81,
+    "debtToEquity": 0
+  },
+  "CENTRUM.NS": {
+    "sector": "Financial Services",
+    "marketCap": 937.13,
+    "pe": 0,
+    "roe": -33.93,
+    "roce": 0,
+    "debtToEquity": 16.13
+  },
+  "CENTUM.NS": {
+    "sector": "Technology",
+    "marketCap": 6371.43,
+    "pe": 184.06,
+    "roe": 23.99,
+    "roce": 27.59,
+    "debtToEquity": 0.29
+  },
+  "CENTURYPLY.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 13515.89,
+    "pe": 41.9,
+    "roe": 12.55,
+    "roce": 14.43,
+    "debtToEquity": 0.75
+  },
+  "CERA.NS": {
+    "sector": "Industrials",
+    "marketCap": 6323.05,
+    "pe": 31.63,
+    "roe": 14.26,
+    "roce": 16.4,
+    "debtToEquity": 0.03
+  },
+  "CESC.NS": {
+    "sector": "Utilities",
+    "marketCap": 16545.77,
+    "pe": 10.68,
+    "roe": 12.23,
+    "roce": 14.06,
+    "debtToEquity": 1.71
+  },
+  "CEWATER.NS": {
+    "sector": "Utilities",
+    "marketCap": 430.32,
+    "pe": 0,
+    "roe": -1.53,
+    "roce": 0,
+    "debtToEquity": 0.42
+  },
+  "CGCL.NS": {
+    "sector": "Financial Services",
+    "marketCap": 23789.26,
+    "pe": 18.22,
+    "roe": 17.91,
+    "roce": 20.6,
+    "debtToEquity": 3.83
+  },
+  "CGPOWER.NS": {
+    "sector": "Industrials",
+    "marketCap": 123695.24,
+    "pe": 90.03,
+    "roe": 16.37,
+    "roce": 18.83,
+    "debtToEquity": 0.02
+  },
+  "CGVAK.NS": {
+    "sector": "Technology",
+    "marketCap": 70.98,
+    "pe": 8.46,
+    "roe": 10.0,
+    "roce": 11.5,
+    "debtToEquity": 0.02
+  },
+  "CHALET.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 19223.3,
+    "pe": 32.07,
+    "roe": 15.94,
+    "roce": 18.33,
+    "debtToEquity": 0.7
+  },
+  "CHAMBLFERT.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 13954.72,
+    "pe": 7.3,
+    "roe": 18.06,
+    "roce": 20.77,
+    "debtToEquity": 0.16
+  },
+  "CHEMBOND.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 279.35,
+    "pe": 18.5,
+    "roe": 8.76,
+    "roce": 10.07,
+    "debtToEquity": 0.02
+  },
+  "CHEMBONDCH.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 623.11,
+    "pe": 18.23,
+    "roe": 16.96,
+    "roce": 19.5,
+    "debtToEquity": 0.01
+  },
+  "CHEMCON.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 656.61,
+    "pe": 22.18,
+    "roe": 6.05,
+    "roce": 6.96,
+    "debtToEquity": 0.06
+  },
+  "CHEMCRUX.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 120.22,
+    "pe": 27.33,
+    "roe": 5.89,
+    "roce": 6.77,
+    "debtToEquity": 0.43
+  },
+  "CHEMFAB.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 461.97,
+    "pe": 0,
+    "roe": -0.09,
+    "roce": 0,
+    "debtToEquity": 0.38
+  },
+  "CHEMPLASTS.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 5212.87,
+    "pe": 89.11,
+    "roe": -19.6,
+    "roce": 0,
+    "debtToEquity": 1.11
+  },
+  "CHENNPETRO.NS": {
+    "sector": "Energy",
+    "marketCap": 17494.11,
+    "pe": 3.07,
+    "roe": 50.87,
+    "roce": 58.5,
+    "debtToEquity": 0.16
+  },
+  "CHEVIOT.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 609.42,
+    "pe": 9.46,
+    "roe": 8.92,
+    "roce": 10.26,
+    "debtToEquity": 0.01
+  },
+  "CHOICEIN.NS": {
+    "sector": "Financial Services",
+    "marketCap": 17179.46,
+    "pe": 64.71,
+    "roe": 15.79,
+    "roce": 18.16,
+    "debtToEquity": 0.62
+  },
+  "CHOLAFIN.NS": {
+    "sector": "Financial Services",
+    "marketCap": 152913.29,
+    "pe": 24.43,
+    "roe": 20.58,
+    "roce": 23.67,
+    "debtToEquity": 6.72
+  },
+  "CHOLAHLDNG.NS": {
+    "sector": "Financial Services",
+    "marketCap": 26701.95,
+    "pe": 9.71,
+    "roe": 18.76,
+    "roce": 21.57,
+    "debtToEquity": 6.1
+  },
+  "CIEINDIA.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 14889.97,
+    "pe": 15.76,
+    "roe": 11.96,
+    "roce": 13.75,
+    "debtToEquity": 0.07
+  },
+  "CIFL.NS": {
+    "sector": "Financial Services",
+    "marketCap": 748.09,
+    "pe": 0,
+    "roe": -2.9,
+    "roce": 0,
+    "debtToEquity": 1.33
+  },
+  "CINELINE.NS": {
+    "sector": "Communication Services",
+    "marketCap": 299.59,
+    "pe": 19.52,
+    "roe": 9.3,
+    "roce": 10.7,
+    "debtToEquity": 0.55
+  },
+  "CINEVISTA.NS": {
+    "sector": "Communication Services",
+    "marketCap": 76.16,
+    "pe": 0,
+    "roe": 8.72,
+    "roce": 10.03,
+    "debtToEquity": 0.15
+  },
+  "CIPLA.NS": {
+    "sector": "Healthcare",
+    "marketCap": 120860.64,
+    "pe": 41.74,
+    "roe": 8.33,
+    "roce": 9.58,
+    "debtToEquity": 0.02
+  },
+  "CLEAN.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 7026.44,
+    "pe": 30.17,
+    "roe": 14.71,
+    "roce": 16.92,
+    "debtToEquity": 0.0
+  },
+  "CLEANMAX.NS": {
+    "sector": "Utilities",
+    "marketCap": 14946.49,
+    "pe": 82.15,
+    "roe": 3.99,
+    "roce": 4.59,
+    "debtToEquity": 2.98
+  },
+  "CLEDUCATE.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 254.69,
+    "pe": 0,
+    "roe": -7.22,
+    "roce": 0,
+    "debtToEquity": 1.01
+  },
+  "CLSEL.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 1305.05,
+    "pe": 8.02,
+    "roe": 19.28,
+    "roce": 22.17,
+    "debtToEquity": 0.08
+  },
+  "CMLL.NS": {
+    "sector": "Energy",
+    "marketCap": 3842.46,
+    "pe": 24.16,
+    "roe": 13.09,
+    "roce": 15.05,
+    "debtToEquity": 1.12
+  },
+  "CMSINFO.NS": {
+    "sector": "Industrials",
+    "marketCap": 3326.28,
+    "pe": 11.32,
+    "roe": 12.75,
+    "roce": 14.66,
+    "debtToEquity": 0.11
+  },
+  "CNL.NS": {
+    "sector": "Technology",
+    "marketCap": 1941.36,
+    "pe": 27.26,
+    "roe": 20.91,
+    "roce": 24.05,
+    "debtToEquity": 0.45
+  },
+  "COALINDIA.NS": {
+    "sector": "Energy",
+    "marketCap": 240069.09,
+    "pe": 7.2,
+    "roe": 28.33,
+    "roce": 32.58,
+    "debtToEquity": 0.12
+  },
+  "COASTCORP.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 211.58,
+    "pe": 8.06,
+    "roe": 9.59,
+    "roce": 11.03,
+    "debtToEquity": 1.68
+  },
+  "COCHINSHIP.NS": {
+    "sector": "Industrials",
+    "marketCap": 29583.44,
+    "pe": 46.99,
+    "roe": 10.65,
+    "roce": 12.25,
+    "debtToEquity": 0.39
+  },
+  "COCKERILL.NS": {
+    "sector": "Industrials",
+    "marketCap": 4290.97,
+    "pe": 0,
+    "roe": 0,
+    "roce": 0,
+    "debtToEquity": 0
+  },
+  "COFFEEDAY.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 591.29,
+    "pe": 2.65,
+    "roe": 7.9,
+    "roce": 9.08,
+    "debtToEquity": 0.24
+  },
+  "COFORGE.NS": {
+    "sector": "Technology",
+    "marketCap": 100541.81,
+    "pe": 44.52,
+    "roe": 13.35,
+    "roce": 15.35,
+    "debtToEquity": 0.27
+  },
+  "COHANCE.NS": {
+    "sector": "Healthcare",
+    "marketCap": 21930.03,
+    "pe": 481.64,
+    "roe": -0.14,
+    "roce": 0,
+    "debtToEquity": 0.11
+  },
+  "COLPAL.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 46955.6,
+    "pe": 34.48,
+    "roe": 85.11,
+    "roce": 97.88,
+    "debtToEquity": 0.03
+  },
+  "COMPEAU.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 221.96,
+    "pe": 8.97,
+    "roe": 5.68,
+    "roce": 6.53,
+    "debtToEquity": 1.34
+  },
+  "COMPUSOFT.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 99.46,
+    "pe": 33.97,
+    "roe": 2.05,
+    "roce": 2.36,
+    "debtToEquity": 0.46
+  },
+  "COMSYN.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 1037.24,
+    "pe": 33.3,
+    "roe": 16.49,
+    "roce": 18.96,
+    "debtToEquity": 0.81
+  },
+  "CONCOR.NS": {
+    "sector": "Industrials",
+    "marketCap": 30811.25,
+    "pe": 25.24,
+    "roe": 9.26,
+    "roce": 10.65,
+    "debtToEquity": 0.08
+  },
+  "CONCORDBIO.NS": {
+    "sector": "Healthcare",
+    "marketCap": 12447.24,
+    "pe": 44.4,
+    "roe": 14.33,
+    "roce": 16.48,
+    "debtToEquity": 0.0
+  },
+  "CONFIPET.NS": {
+    "sector": "Energy",
+    "marketCap": 2072.52,
+    "pe": 11.3,
+    "roe": 11.81,
+    "roce": 13.58,
+    "debtToEquity": 0.78
+  },
+  "CONSOFINVT.NS": {
+    "sector": "Financial Services",
+    "marketCap": 1034.44,
+    "pe": 19.0,
+    "roe": 4.91,
+    "roce": 5.65,
+    "debtToEquity": 0
+  },
+  "CONTROLPR.NS": {
+    "sector": "Industrials",
+    "marketCap": 990.44,
+    "pe": 29.68,
+    "roe": 7.31,
+    "roce": 8.41,
+    "debtToEquity": 0.01
+  },
+  "CORALFINAC.NS": {
+    "sector": "Real Estate",
+    "marketCap": 101.64,
+    "pe": 7.1,
+    "roe": 6.42,
+    "roce": 7.38,
+    "debtToEquity": 0
+  },
+  "CORDELIA.NS": {
+    "sector": "Industrials",
+    "marketCap": 6451.8,
+    "pe": 57.13,
+    "roe": 14.06,
+    "roce": 16.17,
+    "debtToEquity": 0.61
+  },
+  "COROMANDEL.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 58721.38,
+    "pe": 37.66,
+    "roe": 11.3,
+    "roce": 12.99,
+    "debtToEquity": 0.12
+  },
+  "COSMOFIRST.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 2126.49,
+    "pe": 9.66,
+    "roe": 13.23,
+    "roce": 15.21,
+    "debtToEquity": 0.91
+  },
+  "COUNCODOS.NS": {
+    "sector": "Real Estate",
+    "marketCap": 47.57,
+    "pe": 102.17,
+    "roe": 2.02,
+    "roce": 2.32,
+    "debtToEquity": 0
+  },
+  "CPEDU.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 325.65,
+    "pe": 11.78,
+    "roe": 0,
+    "roce": 0,
+    "debtToEquity": 0
+  },
+  "CPPLUS.NS": {
+    "sector": "Industrials",
+    "marketCap": 52864.35,
+    "pe": 85.71,
+    "roe": 22.56,
+    "roce": 25.94,
+    "debtToEquity": 0.11
+  },
+  "CRAFTSMAN.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 35585.72,
+    "pe": 63.48,
+    "roe": 12.35,
+    "roce": 14.2,
+    "debtToEquity": 0.71
+  },
+  "CRAMC.NS": {
+    "sector": "Financial Services",
+    "marketCap": 4393.56,
+    "pe": 19.14,
+    "roe": 30.23,
+    "roce": 34.76,
+    "debtToEquity": 0.03
+  },
+  "CRAVATEX.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 81.19,
+    "pe": 10.14,
+    "roe": 6.83,
+    "roce": 7.85,
+    "debtToEquity": 0.01
+  },
+  "CREATIVEYE.NS": {
+    "sector": "Communication Services",
+    "marketCap": 11.17,
+    "pe": 0,
+    "roe": -27.68,
+    "roce": 0,
+    "debtToEquity": 0.51
+  },
+  "CREDITACC.NS": {
+    "sector": "Financial Services",
+    "marketCap": 15409.56,
+    "pe": 9.75,
+    "roe": 19.73,
+    "roce": 22.69,
+    "debtToEquity": 2.83
+  },
+  "CREST.NS": {
+    "sector": "Financial Services",
+    "marketCap": 946.26,
+    "pe": 23.67,
+    "roe": 2.96,
+    "roce": 3.4,
+    "debtToEquity": 0.15
+  },
+  "CRISIL.NS": {
+    "sector": "Financial Services",
+    "marketCap": 28332.76,
+    "pe": 31.63,
+    "roe": 27.38,
+    "roce": 31.49,
+    "debtToEquity": 0.1
+  },
+  "CRIZAC.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 2681.61,
+    "pe": 12.84,
+    "roe": 32.55,
+    "roce": 37.43,
+    "debtToEquity": 0.0
+  },
+  "CROMPTON.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 13053.44,
+    "pe": 18.42,
+    "roe": -4.42,
+    "roce": 0,
+    "debtToEquity": 0.06
+  },
+  "CROWN.NS": {
+    "sector": "Industrials",
+    "marketCap": 101.17,
+    "pe": 12.7,
+    "roe": 10.98,
+    "roce": 12.63,
+    "debtToEquity": 0.82
+  },
+  "CSBBANK.NS": {
+    "sector": "Financial Services",
+    "marketCap": 4866.39,
+    "pe": 7.23,
+    "roe": 13.87,
+    "roce": 15.95,
+    "debtToEquity": 0
+  },
+  "CSLFINANCE.NS": {
+    "sector": "Financial Services",
+    "marketCap": 511.52,
+    "pe": 5.86,
+    "roe": 14.26,
+    "roce": 16.4,
+    "debtToEquity": 1.49
+  },
+  "CSM.NS": {
+    "sector": "Technology",
+    "marketCap": 385.32,
+    "pe": 0,
+    "roe": -0.27,
+    "roce": 0,
+    "debtToEquity": 0.22
+  },
+  "CTE.NS": {
+    "sector": "Technology",
+    "marketCap": 71.23,
+    "pe": 5.21,
+    "roe": 17.57,
+    "roce": 20.21,
+    "debtToEquity": 0.77
+  },
+  "CUB.NS": {
+    "sector": "Financial Services",
+    "marketCap": 20330.95,
+    "pe": 12.89,
+    "roe": 14.11,
+    "roce": 16.23,
+    "debtToEquity": 0
+  },
+  "CUMMINSIND.NS": {
+    "sector": "Industrials",
+    "marketCap": 117837.73,
+    "pe": 52.33,
+    "roe": 27.81,
+    "roce": 31.98,
+    "debtToEquity": 0.0
+  },
+  "CUPID.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 62553.62,
+    "pe": 372.16,
+    "roe": 35.9,
+    "roce": 41.28,
+    "debtToEquity": 0.2
+  },
+  "CURAA.NS": {
+    "sector": "Technology",
+    "marketCap": 62.13,
+    "pe": 0,
+    "roe": -27.81,
+    "roce": 0,
+    "debtToEquity": 1.02
+  },
+  "CYBERTECH.NS": {
+    "sector": "Technology",
+    "marketCap": 412.26,
+    "pe": 13.21,
+    "roe": 15.94,
+    "roce": 18.33,
+    "debtToEquity": 0.02
+  },
+  "CYIENT.NS": {
+    "sector": "Industrials",
+    "marketCap": 14996.02,
+    "pe": 41.14,
+    "roe": 6.94,
+    "roce": 7.98,
+    "debtToEquity": 0.49
+  },
+  "CYIENTDLM.NS": {
+    "sector": "Industrials",
+    "marketCap": 6953.19,
+    "pe": 82.87,
+    "roe": 8.18,
+    "roce": 9.41,
+    "debtToEquity": 0.19
+  },
+  "DABUR.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 71184.36,
+    "pe": 35.7,
+    "roe": 17.23,
+    "roce": 19.81,
+    "debtToEquity": 0.12
+  },
+  "DALBHARAT.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 26193.22,
+    "pe": 53.62,
+    "roe": 2.84,
+    "roce": 3.27,
+    "debtToEquity": 0.57
+  },
+  "DALMIASUG.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 4358.18,
+    "pe": 17.55,
+    "roe": 7.59,
+    "roce": 8.73,
+    "debtToEquity": 0.17
+  },
+  "DAMCAPITAL.NS": {
+    "sector": "Financial Services",
+    "marketCap": 1065.38,
+    "pe": 30.2,
+    "roe": 10.48,
+    "roce": 12.05,
+    "debtToEquity": 0.24
+  },
+  "DAMODARIND.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 58.62,
+    "pe": 10.1,
+    "roe": 3.89,
+    "roce": 4.47,
+    "debtToEquity": 1.11
+  },
+  "DANGEE.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 42.5,
+    "pe": 0,
+    "roe": -10.04,
+    "roce": 0,
+    "debtToEquity": 1.54
+  },
+  "DATAMATICS.NS": {
+    "sector": "Technology",
+    "marketCap": 4170.55,
+    "pe": 18.42,
+    "roe": 14.62,
+    "roce": 16.81,
+    "debtToEquity": 0.19
+  },
+  "DATAPATTNS.NS": {
+    "sector": "Industrials",
+    "marketCap": 26273.28,
+    "pe": 114.69,
+    "roe": 14.75,
+    "roce": 16.96,
+    "debtToEquity": 0.0
+  },
+  "DAVANGERE.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 315.44,
+    "pe": 37.2,
+    "roe": 1.66,
+    "roce": 1.91,
+    "debtToEquity": 1.8
+  },
+  "DBCORP.NS": {
+    "sector": "Communication Services",
+    "marketCap": 2489.2,
+    "pe": 7.61,
+    "roe": 13.59,
+    "roce": 15.63,
+    "debtToEquity": 0.09
+  },
+  "DBEIL.NS": {
+    "sector": "Industrials",
+    "marketCap": 263.65,
+    "pe": 8.84,
+    "roe": 6.72,
+    "roce": 7.73,
+    "debtToEquity": 0.39
+  },
+  "DBL.NS": {
+    "sector": "Industrials",
+    "marketCap": 6261.44,
+    "pe": 5.48,
+    "roe": 17.21,
+    "roce": 19.79,
+    "debtToEquity": 1.35
+  },
+  "DBOL.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 1026.98,
+    "pe": 13.39,
+    "roe": 6.22,
+    "roce": 7.15,
+    "debtToEquity": 0.2
+  },
+  "DBREALTY.NS": {
+    "sector": "Real Estate",
+    "marketCap": 4604.49,
+    "pe": 176.85,
+    "roe": 0.26,
+    "roce": 0.3,
+    "debtToEquity": 0.24
+  },
+  "DBSTOCKBRO.NS": {
+    "sector": "Financial Services",
+    "marketCap": 103.74,
+    "pe": 42.34,
+    "roe": 3.23,
+    "roce": 3.71,
+    "debtToEquity": 0.04
+  },
+  "DCAL.NS": {
+    "sector": "Healthcare",
+    "marketCap": 1806.77,
+    "pe": 9.22,
+    "roe": -1.78,
+    "roce": 0,
+    "debtToEquity": 0.51
+  },
+  "DCBBANK.NS": {
+    "sector": "Financial Services",
+    "marketCap": 7036.12,
+    "pe": 8.42,
+    "roe": 13.01,
+    "roce": 14.96,
+    "debtToEquity": 0
+  },
+  "DCM.NS": {
+    "sector": "Industrials",
+    "marketCap": 142.1,
+    "pe": 0,
+    "roe": 0.01,
+    "roce": 0.01,
+    "debtToEquity": 0.02
+  },
+  "DCMFINSERV.NS": {
+    "sector": "Financial Services",
+    "marketCap": 9.51,
+    "pe": 0,
+    "roe": 0,
+    "roce": 0,
+    "debtToEquity": 0
+  },
+  "DCMSHRIRAM.NS": {
+    "sector": "Industrials",
+    "marketCap": 13577.41,
+    "pe": 10.46,
+    "roe": 17.57,
+    "roce": 20.21,
+    "debtToEquity": 0.24
+  },
+  "DCMSIL.NS": {
+    "sector": "Industrials",
+    "marketCap": 504.29,
+    "pe": 0,
+    "roe": -4.51,
+    "roce": 0,
+    "debtToEquity": 0.17
+  },
+  "DCW.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 1562.51,
+    "pe": 23.37,
+    "roe": 6.24,
+    "roce": 7.18,
+    "debtToEquity": 0.3
+  },
+  "DCXINDIA.NS": {
+    "sector": "Industrials",
+    "marketCap": 1743.09,
+    "pe": 32.6,
+    "roe": -0.78,
+    "roce": 0,
+    "debtToEquity": 0.0
+  },
+  "DDEVPLSTIK.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 2374.48,
+    "pe": 10.88,
+    "roe": 21.49,
+    "roce": 24.71,
+    "debtToEquity": 0.07
+  },
+  "DECCANCE.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 705.91,
+    "pe": -91.63,
+    "roe": -2.42,
+    "roce": 0,
+    "debtToEquity": 0.8
+  },
+  "DECNGOLD.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 3244.82,
+    "pe": 0,
+    "roe": -5.96,
+    "roce": 0,
+    "debtToEquity": 0.1
+  },
+  "DEEDEV.NS": {
+    "sector": "Industrials",
+    "marketCap": 4185.88,
+    "pe": 45.72,
+    "roe": 8.31,
+    "roce": 9.56,
+    "debtToEquity": 0.54
+  },
+  "DEEPA.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 1757.83,
+    "pe": 13.94,
+    "roe": 21.35,
+    "roce": 24.55,
+    "debtToEquity": 0.12
+  },
+  "DEEPAKFERT.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 18446.81,
+    "pe": 15.82,
+    "roe": 15.17,
+    "roce": 17.45,
+    "debtToEquity": 0.67
+  },
+  "DEEPAKNTR.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 21911.54,
+    "pe": 20.53,
+    "roe": 17.6,
+    "roce": 20.24,
+    "debtToEquity": 0.27
+  },
+  "DEEPINDS.NS": {
+    "sector": "Energy",
+    "marketCap": 3931.2,
+    "pe": 18.24,
+    "roe": 10.9,
+    "roce": 12.54,
+    "debtToEquity": 0.1
+  },
+  "DELHIVERY.NS": {
+    "sector": "Industrials",
+    "marketCap": 35026.1,
+    "pe": 192.98,
+    "roe": 1.91,
+    "roce": 2.2,
+    "debtToEquity": 0.15
+  },
+  "DELPHIFX.NS": {
+    "sector": "Financial Services",
+    "marketCap": 149.86,
+    "pe": 0,
+    "roe": -3.98,
+    "roce": 0,
+    "debtToEquity": 1.35
+  },
+  "DELTACORP.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 2131.73,
+    "pe": 0,
+    "roe": -13.73,
+    "roce": 0,
+    "debtToEquity": 0.04
+  },
+  "DELTAMAGNT.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 53.51,
+    "pe": 0,
+    "roe": -33.33,
+    "roce": 0,
+    "debtToEquity": 64.74
+  },
+  "DEN.NS": {
+    "sector": "Communication Services",
+    "marketCap": 1131.37,
+    "pe": 7.56,
+    "roe": 3.88,
+    "roce": 4.46,
+    "debtToEquity": 0.0
+  },
+  "DENORA.NS": {
+    "sector": "Industrials",
+    "marketCap": 337.52,
+    "pe": 59.92,
+    "roe": 4.43,
+    "roce": 5.09,
+    "debtToEquity": 0
+  },
+  "DENTA.NS": {
+    "sector": "Industrials",
+    "marketCap": 603.37,
+    "pe": 12.64,
+    "roe": 10.46,
+    "roce": 12.03,
+    "debtToEquity": 0.01
+  },
+  "DEVIT.NS": {
+    "sector": "Technology",
+    "marketCap": 99.04,
+    "pe": 17.21,
+    "roe": 5.06,
+    "roce": 5.82,
+    "debtToEquity": 0.17
+  },
+  "DEVX.NS": {
+    "sector": "Real Estate",
+    "marketCap": 406.95,
+    "pe": 26.13,
+    "roe": 6.99,
+    "roce": 8.04,
+    "debtToEquity": 2.51
+  },
+  "DEVYANI.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 15817.38,
+    "pe": 120.03,
+    "roe": -0.15,
+    "roce": 0,
+    "debtToEquity": 1.82
+  },
+  "DGCONTENT.NS": {
+    "sector": "Communication Services",
+    "marketCap": 120.87,
+    "pe": 0,
+    "roe": -9.05,
+    "roce": 0,
+    "debtToEquity": 1.27
+  },
+  "DHABRIYA.NS": {
+    "sector": "Industrials",
+    "marketCap": 525.9,
+    "pe": 15.44,
+    "roe": 26.02,
+    "roce": 29.92,
+    "debtToEquity": 0.68
+  },
+  "DHAMPURSUG.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 1256.94,
+    "pe": 13.87,
+    "roe": 7.8,
+    "roce": 8.97,
+    "debtToEquity": 0.35
+  },
+  "DHANBANK.NS": {
+    "sector": "Financial Services",
+    "marketCap": 1632.47,
+    "pe": 11.62,
+    "roe": 9.51,
+    "roce": 10.94,
+    "debtToEquity": 0
+  },
+  "DHANUKA.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 4012.94,
+    "pe": 14.38,
+    "roe": 17.22,
+    "roce": 19.8,
+    "debtToEquity": 0.02
+  },
+  "DHARMAJ.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 852.0,
+    "pe": 15.21,
+    "roe": 11.86,
+    "roce": 13.64,
+    "debtToEquity": 0.24
+  },
+  "DHATRE.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 40.1,
+    "pe": 0,
+    "roe": -5.46,
+    "roce": 0,
+    "debtToEquity": 0
+  },
+  "DHOOTTRANS.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 36540.75,
+    "pe": 84.4,
+    "roe": 10.3,
+    "roce": 11.85,
+    "debtToEquity": 0.09
+  },
+  "DHRUV.NS": {
+    "sector": "Industrials",
+    "marketCap": 33.12,
+    "pe": 0,
+    "roe": -46.52,
+    "roce": 0,
+    "debtToEquity": 0.46
+  },
+  "DHUNINV.NS": {
+    "sector": "Financial Services",
+    "marketCap": 588.99,
+    "pe": 3.23,
+    "roe": 7.9,
+    "roce": 9.08,
+    "debtToEquity": 0.28
+  },
+  "DIACABS.NS": {
+    "sector": "Industrials",
+    "marketCap": 24948.53,
+    "pe": 81.79,
+    "roe": 1151.78,
+    "roce": 1324.55,
+    "debtToEquity": 2.59
+  },
+  "DIAMINESQ.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 256.85,
+    "pe": 0,
+    "roe": -5.23,
+    "roce": 0,
+    "debtToEquity": 0
+  },
+  "DIAMONDYD.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 2415.25,
+    "pe": 586.74,
+    "roe": 0.59,
+    "roce": 0.68,
+    "debtToEquity": 0.11
+  },
+  "DICIND.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 440.68,
+    "pe": 17.66,
+    "roe": 5.64,
+    "roce": 6.49,
+    "debtToEquity": 0.01
+  },
+  "DIFFNKG.NS": {
+    "sector": "Industrials",
+    "marketCap": 1657.32,
+    "pe": 28.15,
+    "roe": 14.06,
+    "roce": 16.17,
+    "debtToEquity": 0.07
+  },
+  "DIGIDRIVE.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 62.51,
+    "pe": 5.91,
+    "roe": 3.82,
+    "roce": 4.39,
+    "debtToEquity": 0.0
+  },
+  "DIGISPICE.NS": {
+    "sector": "Financial Services",
+    "marketCap": 371.8,
+    "pe": 15.53,
+    "roe": 10.12,
+    "roce": 11.64,
+    "debtToEquity": 0.41
+  },
+  "DIGITIDE.NS": {
+    "sector": "Industrials",
+    "marketCap": 861.64,
+    "pe": 0,
+    "roe": 0.52,
+    "roce": 0.6,
+    "debtToEquity": 0.55
+  },
+  "DISHTV.NS": {
+    "sector": "Communication Services",
+    "marketCap": 353.52,
+    "pe": -1.07,
+    "roe": 0,
+    "roce": 0,
+    "debtToEquity": 0
+  },
+  "DIVGIITTS.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 2237.29,
+    "pe": 28.35,
+    "roe": 12.19,
+    "roce": 14.02,
+    "debtToEquity": 0.0
+  },
+  "DIVISLAB.NS": {
+    "sector": "Healthcare",
+    "marketCap": 337702.58,
+    "pe": 100.38,
+    "roe": 20.13,
+    "roce": 23.15,
+    "debtToEquity": 0.0
+  },
+  "DIXON.NS": {
+    "sector": "Technology",
+    "marketCap": 75979.98,
+    "pe": 43.35,
+    "roe": 30.62,
+    "roce": 35.21,
+    "debtToEquity": 0.18
+  },
+  "DJML.NS": {
+    "sector": "Industrials",
+    "marketCap": 267.21,
+    "pe": 20.54,
+    "roe": 12.46,
+    "roce": 14.33,
+    "debtToEquity": 0.41
+  },
+  "DLF.NS": {
+    "sector": "Real Estate",
+    "marketCap": 197727.89,
+    "pe": 44.18,
+    "roe": 10.31,
+    "roce": 11.86,
+    "debtToEquity": 0.01
+  },
+  "DLINKINDIA.NS": {
+    "sector": "Technology",
+    "marketCap": 1437.06,
+    "pe": 13.05,
+    "roe": 23.53,
+    "roce": 27.06,
+    "debtToEquity": 0.03
+  },
+  "DMART.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 230599.92,
+    "pe": 74.33,
+    "roe": 12.72,
+    "roce": 14.63,
+    "debtToEquity": 0.16
+  },
+  "DMCC.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 568.43,
+    "pe": 15.17,
+    "roe": 15.0,
+    "roce": 17.25,
+    "debtToEquity": 0.41
+  },
+  "DNAMEDIA.NS": {
+    "sector": "Communication Services",
+    "marketCap": 24.95,
+    "pe": 0,
+    "roe": 0,
+    "roce": 0,
+    "debtToEquity": 0
+  },
+  "DODLA.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 6474.38,
+    "pe": 30.1,
+    "roe": 13.26,
+    "roce": 15.25,
+    "debtToEquity": 0.04
+  },
+  "DOLATALGO.NS": {
+    "sector": "Financial Services",
+    "marketCap": 1179.73,
+    "pe": 7.02,
+    "roe": 14.99,
+    "roce": 17.24,
+    "debtToEquity": 0.09
+  },
+  "DOLLAR.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 1428.11,
+    "pe": 12.67,
+    "roe": 11.79,
+    "roce": 13.56,
+    "debtToEquity": 0.3
+  },
+  "DOLPHIN.NS": {
+    "sector": "Energy",
+    "marketCap": 2295.26,
+    "pe": 31.54,
+    "roe": 21.74,
+    "roce": 25.0,
+    "debtToEquity": 0.42
+  },
+  "DOMS.NS": {
+    "sector": "Industrials",
+    "marketCap": 14076.66,
+    "pe": 73.26,
+    "roe": 15.93,
+    "roce": 18.32,
+    "debtToEquity": 0.19
+  },
+  "DONEAR.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 449.9,
+    "pe": 7.78,
+    "roe": 20.42,
+    "roce": 23.48,
+    "debtToEquity": 1.58
+  },
+  "DPWIRES.NS": {
+    "sector": "Industrials",
+    "marketCap": 291.64,
+    "pe": 13.24,
+    "roe": 8.34,
+    "roce": 9.59,
+    "debtToEquity": 0.14
+  },
+  "DRCSYSTEMS.NS": {
+    "sector": "Technology",
+    "marketCap": 154.31,
+    "pe": 7.14,
+    "roe": 20.42,
+    "roce": 23.48,
+    "debtToEquity": 0.0
+  },
+  "DREAMFOLKS.NS": {
+    "sector": "Industrials",
+    "marketCap": 320.68,
+    "pe": 4.76,
+    "roe": -14.48,
+    "roce": 0,
+    "debtToEquity": 0.09
+  },
+  "DREDGECORP.NS": {
+    "sector": "Industrials",
+    "marketCap": 2250.78,
+    "pe": 24.01,
+    "roe": 6.71,
+    "roce": 7.72,
+    "debtToEquity": 0.98
+  },
+  "DRREDDY.NS": {
+    "sector": "Healthcare",
+    "marketCap": 114032.43,
+    "pe": 41.57,
+    "roe": 7.34,
+    "roce": 8.44,
+    "debtToEquity": 0.19
+  },
+  "DSFCL.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 203.65,
+    "pe": 0,
+    "roe": -1.33,
+    "roce": 0,
+    "debtToEquity": 0.07
+  },
+  "DSSL.NS": {
+    "sector": "Technology",
+    "marketCap": 1531.35,
+    "pe": 16.63,
+    "roe": 28.92,
+    "roce": 33.26,
+    "debtToEquity": 0.57
+  },
+  "DTIL.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 161.8,
+    "pe": 0,
+    "roe": -2.76,
+    "roce": 0,
+    "debtToEquity": 0.46
+  },
+  "DUCON.NS": {
+    "sector": "Industrials",
+    "marketCap": 73.58,
+    "pe": 7.53,
+    "roe": 4.98,
+    "roce": 5.73,
+    "debtToEquity": 0.49
+  },
+  "DVL.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 999.26,
+    "pe": 3.29,
+    "roe": 8.85,
+    "roce": 10.18,
+    "debtToEquity": 0.3
+  },
+  "DWARKESH.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 925.21,
+    "pe": 27.28,
+    "roe": 4.41,
+    "roce": 5.07,
+    "debtToEquity": 0.15
+  },
+  "DYCL.NS": {
+    "sector": "Industrials",
+    "marketCap": 1606.89,
+    "pe": 17.38,
+    "roe": 20.54,
+    "roce": 23.62,
+    "debtToEquity": 0.08
+  },
+  "DYNAMATECH.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 9700.9,
+    "pe": 157.83,
+    "roe": 7.67,
+    "roce": 8.82,
+    "debtToEquity": 0.82
+  },
+  "DYNPRO.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 282.15,
+    "pe": 12.58,
+    "roe": 9.18,
+    "roce": 10.56,
+    "debtToEquity": 0.32
+  },
+  "E2E.NS": {
+    "sector": "Technology",
+    "marketCap": 9498.38,
+    "pe": 80.07,
+    "roe": 6.94,
+    "roce": 7.98,
+    "debtToEquity": 0.28
+  },
+  "EASEMYTRIP.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 2323.05,
+    "pe": 0,
+    "roe": -2.51,
+    "roce": 0,
+    "debtToEquity": 0.05
+  },
+  "EASTWEST.NS": {
+    "sector": "Industrials",
+    "marketCap": 27.56,
+    "pe": 0,
+    "roe": -2.01,
+    "roce": 0,
+    "debtToEquity": 1.12
+  },
+  "EBGNG.NS": {
+    "sector": "Technology",
+    "marketCap": 5481.67,
+    "pe": 33.11,
+    "roe": 21.82,
+    "roce": 25.09,
+    "debtToEquity": 0.78
+  },
+  "EBIX.NS": {
+    "sector": "Technology",
+    "marketCap": 361.51,
+    "pe": 0,
+    "roe": 0,
+    "roce": 0,
+    "debtToEquity": 32.91
+  },
+  "ECLERX.NS": {
+    "sector": "Technology",
+    "marketCap": 14370.67,
+    "pe": 20.34,
+    "roe": 26.2,
+    "roce": 30.13,
+    "debtToEquity": 0.18
+  },
+  "ECOSMOBLTY.NS": {
+    "sector": "Industrials",
+    "marketCap": 661.38,
+    "pe": 10.68,
+    "roe": 22.14,
+    "roce": 25.46,
+    "debtToEquity": 0.03
+  },
+  "EDELWEISS.NS": {
+    "sector": "Financial Services",
+    "marketCap": 11402.98,
+    "pe": 15.46,
+    "roe": 13.23,
+    "roce": 15.21,
+    "debtToEquity": 3.16
+  },
+  "EFCIL.NS": {
+    "sector": "Real Estate",
+    "marketCap": 2620.57,
+    "pe": 9.02,
+    "roe": 30.93,
+    "roce": 35.57,
+    "debtToEquity": 1.24
+  },
+  "EICHERMOT.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 227901.96,
+    "pe": 38.17,
+    "roe": 24.89,
+    "roce": 28.62,
+    "debtToEquity": 0.02
+  },
+  "EIDPARRY.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 11620.51,
+    "pe": 40.63,
+    "roe": 6.52,
+    "roce": 7.5,
+    "debtToEquity": 0.16
+  },
+  "EIEL.NS": {
+    "sector": "Industrials",
+    "marketCap": 3009.99,
+    "pe": 17.53,
+    "roe": 14.72,
+    "roce": 16.93,
+    "debtToEquity": 0.53
+  },
+  "EIFFL.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 579.65,
+    "pe": 107.22,
+    "roe": 7.2,
+    "roce": 8.28,
+    "debtToEquity": 0.94
+  },
+  "EIHAHOTELS.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 1806.76,
+    "pe": 20.32,
+    "roe": 15.93,
+    "roce": 18.32,
+    "debtToEquity": 0.01
+  },
+  "EIHOTEL.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 22710.1,
+    "pe": 30.93,
+    "roe": 14.72,
+    "roce": 16.93,
+    "debtToEquity": 0.05
+  },
+  "EIMCOELECO.NS": {
+    "sector": "Industrials",
+    "marketCap": 1650.68,
+    "pe": 40.03,
+    "roe": 8.98,
+    "roce": 10.33,
+    "debtToEquity": 0.01
+  },
+  "EKC.NS": {
+    "sector": "Industrials",
+    "marketCap": 1096.83,
+    "pe": 8.31,
+    "roe": 9.61,
+    "roce": 11.05,
+    "debtToEquity": 0.21
+  },
+  "EKI.NS": {
+    "sector": "Industrials",
+    "marketCap": 196.83,
+    "pe": 0,
+    "roe": -9.36,
+    "roce": 0,
+    "debtToEquity": 0.0
+  },
+  "ELANTAS.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 8817.96,
+    "pe": 48.03,
+    "roe": 16.93,
+    "roce": 19.47,
+    "debtToEquity": 0
+  },
+  "ELDEHSG.NS": {
+    "sector": "Real Estate",
+    "marketCap": 756.4,
+    "pe": 18.45,
+    "roe": 10.1,
+    "roce": 11.61,
+    "debtToEquity": 0.29
+  },
+  "ELECON.NS": {
+    "sector": "Industrials",
+    "marketCap": 9825.35,
+    "pe": 39.34,
+    "roe": 10.29,
+    "roce": 11.83,
+    "debtToEquity": 0.14
+  },
+  "ELECTCAST.NS": {
+    "sector": "Industrials",
+    "marketCap": 3839.54,
+    "pe": 41.13,
+    "roe": 1.57,
+    "roce": 1.81,
+    "debtToEquity": 0.28
+  },
+  "ELECTHERM.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 762.78,
+    "pe": 0,
+    "roe": 0,
+    "roce": 0,
+    "debtToEquity": 0
+  },
+  "ELEVATE.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 5117.44,
+    "pe": 34.94,
+    "roe": 1.21,
+    "roce": 1.39,
+    "debtToEquity": 1.07
+  },
+  "ELGIEQUIP.NS": {
+    "sector": "Industrials",
+    "marketCap": 17749.67,
+    "pe": 39.1,
+    "roe": 20.63,
+    "roce": 23.72,
+    "debtToEquity": 0.2
+  },
+  "ELGIRUBCO.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 248.65,
+    "pe": 0,
+    "roe": -116.48,
+    "roce": 0,
+    "debtToEquity": 1.92
+  },
+  "ELIN.NS": {
+    "sector": "Industrials",
+    "marketCap": 433.32,
+    "pe": 0,
+    "roe": -2.87,
+    "roce": 0,
+    "debtToEquity": 0.08
+  },
+  "ELITECON.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 492.34,
+    "pe": 1.87,
+    "roe": 221.1,
+    "roce": 254.26,
+    "debtToEquity": 0
+  },
+  "ELLEN.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 3820.06,
+    "pe": 31.96,
+    "roe": 12.15,
+    "roce": 13.97,
+    "debtToEquity": 0.14
+  },
+  "EMAMILTD.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 17502.77,
+    "pe": 24.63,
+    "roe": 25.53,
+    "roce": 29.36,
+    "debtToEquity": 0.08
+  },
+  "EMAMIPAP.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 671.66,
+    "pe": 5.66,
+    "roe": 24.09,
+    "roce": 27.7,
+    "debtToEquity": 1.83
+  },
+  "EMAMIREAL.NS": {
+    "sector": "Real Estate",
+    "marketCap": 407.11,
+    "pe": 0,
+    "roe": 0,
+    "roce": 0,
+    "debtToEquity": 0
+  },
+  "EMBDL.NS": {
+    "sector": "Real Estate",
+    "marketCap": 7082.89,
+    "pe": 0,
+    "roe": -10.74,
+    "roce": 0,
+    "debtToEquity": 0.67
+  },
+  "EMCURE.NS": {
+    "sector": "Healthcare",
+    "marketCap": 41242.42,
+    "pe": 37.72,
+    "roe": 21.37,
+    "roce": 24.58,
+    "debtToEquity": 0.33
+  },
+  "EMIL.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 5134.86,
+    "pe": 22.32,
+    "roe": 13.77,
+    "roce": 15.84,
+    "debtToEquity": 1.06
+  },
+  "EMKAY.NS": {
+    "sector": "Financial Services",
+    "marketCap": 669.5,
+    "pe": 14.08,
+    "roe": 13.39,
+    "roce": 15.4,
+    "debtToEquity": 0.38
+  },
+  "EMMBI.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 135.34,
+    "pe": 16.43,
+    "roe": 4.12,
+    "roce": 4.74,
+    "debtToEquity": 1.02
+  },
+  "EMMVEE.NS": {
+    "sector": "Technology",
+    "marketCap": 18056.36,
+    "pe": 12.8,
+    "roe": 53.05,
+    "roce": 61.01,
+    "debtToEquity": 0.25
+  },
+  "EMPIND.NS": {
+    "sector": "Industrials",
+    "marketCap": 561.96,
+    "pe": 9.15,
+    "roe": 18.08,
+    "roce": 20.79,
+    "debtToEquity": 0.5
+  },
+  "EMPOWER.NS": {
+    "sector": "Technology",
+    "marketCap": 105.91,
+    "pe": 7.0,
+    "roe": 4.78,
+    "roce": 5.5,
+    "debtToEquity": 0.17
+  },
+  "EMSLIMITED.NS": {
+    "sector": "Industrials",
+    "marketCap": 1622.33,
+    "pe": 25.63,
+    "roe": 5.97,
+    "roce": 6.87,
+    "debtToEquity": 0.16
+  },
+  "EMUDHRA.NS": {
+    "sector": "Technology",
+    "marketCap": 4583.61,
+    "pe": 37.7,
+    "roe": 13.81,
+    "roce": 15.88,
+    "debtToEquity": 0.02
+  },
+  "ENDURANCE.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 38792.0,
+    "pe": 38.15,
+    "roe": 15.09,
+    "roce": 17.35,
+    "debtToEquity": 0.19
+  },
+  "ENERGYDEV.NS": {
+    "sector": "Utilities",
+    "marketCap": 62.94,
+    "pe": 0,
+    "roe": -279.06,
+    "roce": 0,
+    "debtToEquity": 0
+  },
+  "ENGINERSIN.NS": {
+    "sector": "Industrials",
+    "marketCap": 17260.32,
+    "pe": 18.73,
+    "roe": 29.68,
+    "roce": 34.13,
+    "debtToEquity": 0.0
+  },
+  "ENIL.NS": {
+    "sector": "Communication Services",
+    "marketCap": 346.8,
+    "pe": 7.28,
+    "roe": -1.19,
+    "roce": 0,
+    "debtToEquity": 0.21
+  },
+  "ENKEIWHEL.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 700.84,
+    "pe": 33.18,
+    "roe": 8.46,
+    "roce": 9.73,
+    "debtToEquity": 1.23
+  },
+  "ENRIN.NS": {
+    "sector": "Industrials",
+    "marketCap": 121401.48,
+    "pe": 66.99,
+    "roe": 34.4,
+    "roce": 39.56,
+    "debtToEquity": 0.05
+  },
+  "ENTERO.NS": {
+    "sector": "Healthcare",
+    "marketCap": 7705.56,
+    "pe": 57.33,
+    "roe": 10.45,
+    "roce": 12.02,
+    "debtToEquity": 0.48
+  },
+  "EPACK.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 1404.1,
+    "pe": 18.94,
+    "roe": -1.12,
+    "roce": 0,
+    "debtToEquity": 0.89
+  },
+  "EPACKPEB.NS": {
+    "sector": "Industrials",
+    "marketCap": 2122.21,
+    "pe": 20.61,
+    "roe": 12.88,
+    "roce": 14.81,
+    "debtToEquity": 0.18
+  },
+  "EPIGRAL.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 4216.2,
+    "pe": 14.96,
+    "roe": 12.76,
+    "roce": 14.67,
+    "debtToEquity": 0.24
+  },
+  "EPL.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 7095.8,
+    "pe": 18.41,
+    "roe": 13.76,
+    "roce": 15.82,
+    "debtToEquity": 0.34
+  },
+  "EQUITASBNK.NS": {
+    "sector": "Financial Services",
+    "marketCap": 5656.6,
+    "pe": 8.04,
+    "roe": 11.35,
+    "roce": 13.05,
+    "debtToEquity": 1.05
+  },
+  "ERIS.NS": {
+    "sector": "Healthcare",
+    "marketCap": 17253.53,
+    "pe": 24.19,
+    "roe": 18.79,
+    "roce": 21.61,
+    "debtToEquity": 0.59
+  },
+  "ESABINDIA.NS": {
+    "sector": "Industrials",
+    "marketCap": 7942.8,
+    "pe": 41.44,
+    "roe": 41.96,
+    "roce": 48.25,
+    "debtToEquity": 0.01
+  },
+  "ESAFSFB.NS": {
+    "sector": "Financial Services",
+    "marketCap": 2129.32,
+    "pe": 7.87,
+    "roe": 14.33,
+    "roce": 16.48,
+    "debtToEquity": 0
+  },
+  "ESCORTS.NS": {
+    "sector": "Industrials",
+    "marketCap": 28324.79,
+    "pe": 21.54,
+    "roe": 10.73,
+    "roce": 12.34,
+    "debtToEquity": 0.01
+  },
+  "ESDS.NS": {
+    "sector": "Technology",
+    "marketCap": 11593.07,
+    "pe": 86.29,
+    "roe": 10.4,
+    "roce": 11.96,
+    "debtToEquity": 0.09
+  },
+  "ESFL.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 275.84,
+    "pe": 0,
+    "roe": -7.18,
+    "roce": 0,
+    "debtToEquity": 0.41
+  },
+  "ESSARSHPNG.NS": {
+    "sector": "Industrials",
+    "marketCap": 318.27,
+    "pe": 4.12,
+    "roe": 0,
+    "roce": 0,
+    "debtToEquity": 0
+  },
+  "ESSENTIA.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 152.71,
+    "pe": 0,
+    "roe": -0.6,
+    "roce": 0,
+    "debtToEquity": 0.16
+  },
+  "ESTER.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 871.18,
+    "pe": 39.59,
+    "roe": 2.61,
+    "roce": 3.0,
+    "debtToEquity": 0.84
+  },
+  "ETERNAL.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 375881.2,
+    "pe": 769.81,
+    "roe": 1.59,
+    "roce": 1.83,
+    "debtToEquity": 0.18
+  },
+  "ETHOSLTD.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 7358.37,
+    "pe": 67.17,
+    "roe": 6.73,
+    "roce": 7.74,
+    "debtToEquity": 0.27
+  },
+  "EUREKAFORB.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 7665.3,
+    "pe": 40.02,
+    "roe": 4.15,
+    "roce": 4.77,
+    "debtToEquity": 0.02
+  },
+  "EUROBOND.NS": {
+    "sector": "Industrials",
+    "marketCap": 310.22,
+    "pe": 12.84,
+    "roe": 15.19,
+    "roce": 17.47,
+    "debtToEquity": 1.09
+  },
+  "EUROPRATIK.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 2065.46,
+    "pe": 22.99,
+    "roe": 28.63,
+    "roce": 32.92,
+    "debtToEquity": 0.07
+  },
+  "EVEREADY.NS": {
+    "sector": "Industrials",
+    "marketCap": 2249.67,
+    "pe": 10.32,
+    "roe": 37.96,
+    "roce": 43.65,
+    "debtToEquity": 0.27
+  },
+  "EVERESTIND.NS": {
+    "sector": "Industrials",
+    "marketCap": 570.81,
+    "pe": 30.0,
+    "roe": 3.23,
+    "roce": 3.71,
+    "debtToEquity": 0.33
+  },
+  "EVONILE.NS": {
+    "sector": "Healthcare",
+    "marketCap": 4962.07,
+    "pe": 0,
+    "roe": -0.52,
+    "roce": 0,
+    "debtToEquity": 1.03
+  },
+  "EXCELINDUS.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 1197.92,
+    "pe": 15.15,
+    "roe": 4.08,
+    "roce": 4.69,
+    "debtToEquity": 0.01
+  },
+  "EXCELSOFT.NS": {
+    "sector": "Technology",
+    "marketCap": 860.48,
+    "pe": 18.69,
+    "roe": 9.03,
+    "roce": 10.38,
+    "debtToEquity": 0.01
+  },
+  "EXICOM.NS": {
+    "sector": "Industrials",
+    "marketCap": 1937.53,
+    "pe": 0,
+    "roe": -37.7,
+    "roce": 0,
+    "debtToEquity": 1.18
+  },
+  "EXIDEIND.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 33009.75,
+    "pe": 31.55,
+    "roe": 7.34,
+    "roce": 8.44,
+    "debtToEquity": 0.12
+  },
+  "EXPLEOSOL.NS": {
+    "sector": "Technology",
+    "marketCap": 1206.19,
+    "pe": 8.88,
+    "roe": 19.42,
+    "roce": 22.33,
+    "debtToEquity": 0.03
+  },
+  "EXXARO.NS": {
+    "sector": "Industrials",
+    "marketCap": 260.39,
+    "pe": 48.5,
+    "roe": 2.11,
+    "roce": 2.43,
+    "debtToEquity": 0.39
+  },
+  "FABTECH.NS": {
+    "sector": "Healthcare",
+    "marketCap": 604.26,
+    "pe": 15.96,
+    "roe": 10.01,
+    "roce": 11.51,
+    "debtToEquity": 0.17
+  },
+  "FACT.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 50400.44,
+    "pe": 0,
+    "roe": -6.47,
+    "roce": 0,
+    "debtToEquity": 3.18
+  },
+  "FAIRCHEMOR.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 808.47,
+    "pe": 34.14,
+    "roe": 8.26,
+    "roce": 9.5,
+    "debtToEquity": 0.25
+  },
+  "FAZE3Q.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 1622.74,
+    "pe": 31.46,
+    "roe": 11.27,
+    "roce": 12.96,
+    "debtToEquity": 0.78
+  },
+  "FCL.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 5303.14,
+    "pe": 31.85,
+    "roe": 18.15,
+    "roce": 20.87,
+    "debtToEquity": 0.01
+  },
+  "FCSSOFT.NS": {
+    "sector": "Technology",
+    "marketCap": 222.24,
+    "pe": 43.33,
+    "roe": 1.05,
+    "roce": 1.21,
+    "debtToEquity": 0
+  },
+  "FDC.NS": {
+    "sector": "Healthcare",
+    "marketCap": 5621.83,
+    "pe": 17.95,
+    "roe": 12.28,
+    "roce": 14.12,
+    "debtToEquity": 0.0
+  },
+  "FEDDERSHOL.NS": {
+    "sector": "Financial Services",
+    "marketCap": 1059.45,
+    "pe": 11.95,
+    "roe": 12.38,
+    "roce": 14.24,
+    "debtToEquity": 0.11
+  },
+  "FEDERALBNK.NS": {
+    "sector": "Financial Services",
+    "marketCap": 85468.59,
+    "pe": 16.89,
+    "roe": 13.27,
+    "roce": 15.26,
+    "debtToEquity": 0
+  },
+  "FEDFINA.NS": {
+    "sector": "Financial Services",
+    "marketCap": 4783.62,
+    "pe": 11.08,
+    "roe": 14.76,
+    "roce": 16.97,
+    "debtToEquity": 4.68
+  },
+  "FERMENTA.NS": {
+    "sector": "Healthcare",
+    "marketCap": 1236.86,
+    "pe": 24.79,
+    "roe": 12.44,
+    "roce": 14.31,
+    "debtToEquity": 0.26
+  },
+  "FIBERWEB.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 73.56,
+    "pe": 18.65,
+    "roe": 2.13,
+    "roce": 2.45,
+    "debtToEquity": 0.09
+  },
+  "FIEMIND.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 5546.08,
+    "pe": 18.54,
+    "roe": 24.23,
+    "roce": 27.86,
+    "debtToEquity": 0.05
+  },
+  "FILATEX.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 5140.65,
+    "pe": 26.22,
+    "roe": 13.05,
+    "roce": 15.01,
+    "debtToEquity": 0.26
+  },
+  "FILATFASH.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 141.68,
+    "pe": 0,
+    "roe": 0.04,
+    "roce": 0.05,
+    "debtToEquity": 0
+  },
+  "FINCABLES.NS": {
+    "sector": "Industrials",
+    "marketCap": 18265.55,
+    "pe": 20.06,
+    "roe": 14.94,
+    "roce": 17.18,
+    "debtToEquity": 0.0
+  },
+  "FINEORG.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 20303.04,
+    "pe": 42.15,
+    "roe": 17.69,
+    "roce": 20.34,
+    "debtToEquity": 0.06
+  },
+  "FINKURVE.NS": {
+    "sector": "Financial Services",
+    "marketCap": 839.96,
+    "pe": 25.81,
+    "roe": 9.54,
+    "roce": 10.97,
+    "debtToEquity": 2.57
+  },
+  "FINOPB.NS": {
+    "sector": "Financial Services",
+    "marketCap": 983.72,
+    "pe": 5.81,
+    "roe": -1.96,
+    "roce": 0,
+    "debtToEquity": 0
+  },
+  "FINPIPE.NS": {
+    "sector": "Industrials",
+    "marketCap": 8701.53,
+    "pe": 14.33,
+    "roe": 9.01,
+    "roce": 10.36,
+    "debtToEquity": 0.02
+  },
+  "FIRSTCRY.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 7809.75,
+    "pe": 48.83,
+    "roe": -2.69,
+    "roce": 0,
+    "debtToEquity": 0.33
+  },
+  "FISCHER.NS": {
+    "sector": "Healthcare",
+    "marketCap": 1604.88,
+    "pe": 91.88,
+    "roe": 4.03,
+    "roce": 4.63,
+    "debtToEquity": 0.18
+  },
+  "FIVESTAR.NS": {
+    "sector": "Financial Services",
+    "marketCap": 10505.34,
+    "pe": 9.37,
+    "roe": 15.19,
+    "roce": 17.47,
+    "debtToEquity": 1.01
+  },
+  "FLAIR.NS": {
+    "sector": "Industrials",
+    "marketCap": 2463.62,
+    "pe": 20.19,
+    "roe": 11.46,
+    "roce": 13.18,
+    "debtToEquity": 0.05
+  },
+  "FLUOROCHEM.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 62258.58,
+    "pe": 92.17,
+    "roe": 8.3,
+    "roce": 9.54,
+    "debtToEquity": 0.26
+  },
+  "FMGOETZE.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 2330.99,
+    "pe": 14.99,
+    "roe": 13.16,
+    "roce": 15.13,
+    "debtToEquity": 0.0
+  },
+  "FMNL.NS": {
+    "sector": "Real Estate",
+    "marketCap": 48.4,
+    "pe": 8.73,
+    "roe": 6.73,
+    "roce": 7.74,
+    "debtToEquity": 1.3
+  },
+  "FOCUS.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 430.12,
+    "pe": 58.59,
+    "roe": 4.12,
+    "roce": 4.74,
+    "debtToEquity": 0.2
+  },
+  "FOODSIN.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 366.04,
+    "pe": 20.07,
+    "roe": 3.39,
+    "roce": 3.9,
+    "debtToEquity": 0.99
+  },
+  "FORCEMOT.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 32439.96,
+    "pe": 27.15,
+    "roe": 29.33,
+    "roce": 33.73,
+    "debtToEquity": 0
+  },
+  "FORTIS.NS": {
+    "sector": "Healthcare",
+    "marketCap": 65575.66,
+    "pe": 63.12,
+    "roe": 10.38,
+    "roce": 11.94,
+    "debtToEquity": 0.29
+  },
+  "FOSECOIND.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 4542.14,
+    "pe": 39.13,
+    "roe": 11.48,
+    "roce": 13.2,
+    "debtToEquity": 0.0
+  },
+  "FRACTAL.NS": {
+    "sector": "Technology",
+    "marketCap": 14849.16,
+    "pe": 40.05,
+    "roe": 13.59,
+    "roce": 15.63,
+    "debtToEquity": 0.04
+  },
+  "FREDUN.NS": {
+    "sector": "Healthcare",
+    "marketCap": 2983.02,
+    "pe": 53.27,
+    "roe": 19.74,
+    "roce": 22.7,
+    "debtToEquity": 0.76
+  },
+  "FRONTSP.NS": {
+    "sector": "Industrials",
+    "marketCap": 1742.67,
+    "pe": 26.77,
+    "roe": 34.33,
+    "roce": 39.48,
+    "debtToEquity": 0.02
+  },
+  "FSL.NS": {
+    "sector": "Technology",
+    "marketCap": 20434.81,
+    "pe": 28.73,
+    "roe": 15.66,
+    "roce": 18.01,
+    "debtToEquity": 0.6
+  },
+  "FUSION.NS": {
+    "sector": "Financial Services",
+    "marketCap": 2376.19,
+    "pe": 8.56,
+    "roe": 12.23,
+    "roce": 14.06,
+    "debtToEquity": 2.27
+  },
+  "FUSIONCX.NS": {
+    "sector": "Industrials",
+    "marketCap": 4165.52,
+    "pe": 16.21,
+    "roe": 27.22,
+    "roce": 31.3,
+    "debtToEquity": 0.63
+  },
+  "GABRIEL.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 27995.85,
+    "pe": 69.9,
+    "roe": 15.18,
+    "roce": 17.46,
+    "debtToEquity": 0.59
+  },
+  "GAEL.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 6091.6,
+    "pe": 11.94,
+    "roe": 15.26,
+    "roce": 17.55,
+    "debtToEquity": 0.13
+  },
+  "GAIL.NS": {
+    "sector": "Utilities",
+    "marketCap": 132632.5,
+    "pe": 10.51,
+    "roe": 13.6,
+    "roce": 15.64,
+    "debtToEquity": 0.25
+  },
+  "GALAPREC.NS": {
+    "sector": "Industrials",
+    "marketCap": 1569.73,
+    "pe": 40.81,
+    "roe": 13.49,
+    "roce": 15.51,
+    "debtToEquity": 0.11
+  },
+  "GALAXYSURF.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 8075.88,
+    "pe": 19.9,
+    "roe": 14.79,
+    "roce": 17.01,
+    "debtToEquity": 0.1
+  },
+  "GALLANTT.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 13508.11,
+    "pe": 33.17,
+    "roe": 12.31,
+    "roce": 14.16,
+    "debtToEquity": 0.17
+  },
+  "GANDHAR.NS": {
+    "sector": "Energy",
+    "marketCap": 2416.39,
+    "pe": 5.49,
+    "roe": 29.77,
+    "roce": 34.24,
+    "debtToEquity": 0.13
+  },
+  "GANDHITUBE.NS": {
+    "sector": "Industrials",
+    "marketCap": 970.81,
+    "pe": 13.47,
+    "roe": 27.8,
+    "roce": 31.97,
+    "debtToEquity": 0.0
+  },
+  "GANECOS.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 2277.65,
+    "pe": 26.97,
+    "roe": 6.58,
+    "roce": 7.57,
+    "debtToEquity": 0.37
+  },
+  "GANESHBE.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 658.92,
+    "pe": 9.85,
+    "roe": 10.56,
+    "roce": 12.14,
+    "debtToEquity": 0.09
+  },
+  "GANESHCP.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 686.94,
+    "pe": 12.85,
+    "roe": 13.94,
+    "roce": 16.03,
+    "debtToEquity": 0.05
+  },
+  "GANESHHOU.NS": {
+    "sector": "Real Estate",
+    "marketCap": 5198.77,
+    "pe": 23.01,
+    "roe": 9.64,
+    "roce": 11.09,
+    "debtToEquity": 0.3
+  },
+  "GANGAFORGE.NS": {
+    "sector": "Industrials",
+    "marketCap": 36.73,
+    "pe": 0,
+    "roe": -3.7,
+    "roce": 0,
+    "debtToEquity": 0.71
+  },
+  "GANGESSECU.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 116.11,
+    "pe": 29.16,
+    "roe": 0.61,
+    "roce": 0.7,
+    "debtToEquity": 0
+  },
+  "GARFIBRES.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 6815.37,
+    "pe": 29.09,
+    "roe": 17.51,
+    "roce": 20.14,
+    "debtToEquity": 0.04
+  },
+  "GARUDA.NS": {
+    "sector": "Industrials",
+    "marketCap": 1345.85,
+    "pe": 9.25,
+    "roe": 32.35,
+    "roce": 37.2,
+    "debtToEquity": 0.1
+  },
+  "GATECH.NS": {
+    "sector": "Financial Services",
+    "marketCap": 89.37,
+    "pe": 10.0,
+    "roe": 4.67,
+    "roce": 5.37,
+    "debtToEquity": 0
+  },
+  "GATECHDVR.NS": {
+    "sector": "Financial Services",
+    "marketCap": 73.28,
+    "pe": 8.2,
+    "roe": 4.67,
+    "roce": 5.37,
+    "debtToEquity": 0
+  },
+  "GATEWAY.NS": {
+    "sector": "Industrials",
+    "marketCap": 2875.95,
+    "pe": 12.19,
+    "roe": 9.41,
+    "roce": 10.82,
+    "debtToEquity": 0.23
+  },
+  "GAUDIUMIVF.NS": {
+    "sector": "Healthcare",
+    "marketCap": 687.18,
+    "pe": 27.93,
+    "roe": 14.24,
+    "roce": 16.38,
+    "debtToEquity": 0.14
+  },
+  "GAYAHWS.NS": {
+    "sector": "Industrials",
+    "marketCap": 39.06,
+    "pe": 0.36,
+    "roe": 0,
+    "roce": 0,
+    "debtToEquity": 0
+  },
+  "GAYAPROJ.NS": {
+    "sector": "Industrials",
+    "marketCap": 764.24,
+    "pe": 0.15,
+    "roe": 141.58,
+    "roce": 162.82,
+    "debtToEquity": 0.11
+  },
+  "GCSL.NS": {
+    "sector": "Financial Services",
+    "marketCap": 2209.85,
+    "pe": 76.58,
+    "roe": 14.0,
+    "roce": 16.1,
+    "debtToEquity": 0.04
+  },
+  "GEECEE.NS": {
+    "sector": "Real Estate",
+    "marketCap": 748.64,
+    "pe": 10.78,
+    "roe": 5.32,
+    "roce": 6.12,
+    "debtToEquity": 0
+  },
+  "GEEKAYWIRE.NS": {
+    "sector": "Industrials",
+    "marketCap": 276.25,
+    "pe": 11.44,
+    "roe": 17.42,
+    "roce": 20.03,
+    "debtToEquity": 0.89
+  },
+  "GEMAROMA.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 691.2,
+    "pe": 0,
+    "roe": -4.24,
+    "roce": 0,
+    "debtToEquity": 0.6
+  },
+  "GENCON.NS": {
+    "sector": "Industrials",
+    "marketCap": 134.49,
+    "pe": 30.26,
+    "roe": 2.93,
+    "roce": 3.37,
+    "debtToEquity": 0.3
+  },
+  "GENESYS.NS": {
+    "sector": "Technology",
+    "marketCap": 1079.6,
+    "pe": 36.45,
+    "roe": 3.35,
+    "roce": 3.85,
+    "debtToEquity": 0.21
+  },
+  "GENUSPAPER.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 248.64,
+    "pe": 14.43,
+    "roe": 3.59,
+    "roce": 4.13,
+    "debtToEquity": 0.9
+  },
+  "GENUSPOWER.NS": {
+    "sector": "Industrials",
+    "marketCap": 6850.59,
+    "pe": 10.71,
+    "roe": 29.86,
+    "roce": 34.34,
+    "debtToEquity": 0.97
+  },
+  "GEOJITFSL.NS": {
+    "sector": "Financial Services",
+    "marketCap": 2262.28,
+    "pe": 33.91,
+    "roe": 5.31,
+    "roce": 6.11,
+    "debtToEquity": 0.13
+  },
+  "GERMAN.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 797.35,
+    "pe": 9.74,
+    "roe": 11.08,
+    "roce": 12.74,
+    "debtToEquity": 0.5
+  },
+  "GESHIP.NS": {
+    "sector": "Industrials",
+    "marketCap": 21013.83,
+    "pe": 5.1,
+    "roe": 25.97,
+    "roce": 29.87,
+    "debtToEquity": 0.04
+  },
+  "GFLLIMITED.NS": {
+    "sector": "Financial Services",
+    "marketCap": 798.06,
+    "pe": 10.68,
+    "roe": 2.36,
+    "roce": 2.71,
+    "debtToEquity": 0
+  },
+  "GHCL.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 4332.9,
+    "pe": 8.04,
+    "roe": 14.7,
+    "roce": 16.9,
+    "debtToEquity": 0.02
+  },
+  "GHCLTEXTIL.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 1522.87,
+    "pe": 13.12,
+    "roe": 7.65,
+    "roce": 8.8,
+    "debtToEquity": 0.04
+  },
+  "GICHSGFIN.NS": {
+    "sector": "Financial Services",
+    "marketCap": 671.68,
+    "pe": 4.08,
+    "roe": 7.94,
+    "roce": 9.13,
+    "debtToEquity": 4.28
+  },
+  "GICRE.NS": {
+    "sector": "Financial Services",
+    "marketCap": 59026.79,
+    "pe": 6.58,
+    "roe": 9.38,
+    "roce": 10.79,
+    "debtToEquity": 0
+  },
+  "GILLANDERS.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 190.07,
+    "pe": 11.54,
+    "roe": 6.26,
+    "roce": 7.2,
+    "debtToEquity": 0.59
+  },
+  "GILLETTE.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 24057.66,
+    "pe": 35.39,
+    "roe": 61.14,
+    "roce": 70.31,
+    "debtToEquity": 0.0
+  },
+  "GINNIFILA.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 313.05,
+    "pe": 9.37,
+    "roe": 14.59,
+    "roce": 16.78,
+    "debtToEquity": 0.15
+  },
+  "GIPCL.NS": {
+    "sector": "Utilities",
+    "marketCap": 2343.92,
+    "pe": 4.49,
+    "roe": 13.86,
+    "roce": 15.94,
+    "debtToEquity": 1.05
+  },
+  "GKB.NS": {
+    "sector": "Healthcare",
+    "marketCap": 25.76,
+    "pe": 11.18,
+    "roe": 8.48,
+    "roce": 9.75,
+    "debtToEquity": 0.18
+  },
+  "GKENERGY.NS": {
+    "sector": "Utilities",
+    "marketCap": 1814.0,
+    "pe": 7.69,
+    "roe": 25.97,
+    "roce": 29.87,
+    "debtToEquity": 0.35
+  },
+  "GKSL.NS": {
+    "sector": "Healthcare",
+    "marketCap": 1027.41,
+    "pe": 51.3,
+    "roe": 13.41,
+    "roce": 15.42,
+    "debtToEquity": 0.11
+  },
+  "GKWLIMITED.NS": {
+    "sector": "Industrials",
+    "marketCap": 984.47,
+    "pe": 69.24,
+    "roe": 0.54,
+    "roce": 0.62,
+    "debtToEquity": 0.0
+  },
+  "GLAND.NS": {
+    "sector": "Healthcare",
+    "marketCap": 54793.1,
+    "pe": 44.3,
+    "roe": 12.21,
+    "roce": 14.04,
+    "debtToEquity": 0.02
+  },
+  "GLASSWALL.NS": {
+    "sector": "Industrials",
+    "marketCap": 2377.33,
+    "pe": 26.2,
+    "roe": 23.92,
+    "roce": 27.51,
+    "debtToEquity": 0
+  },
+  "GLAXO.NS": {
+    "sector": "Healthcare",
+    "marketCap": 48870.25,
+    "pe": 42.62,
+    "roe": 63.9,
+    "roce": 73.48,
+    "debtToEquity": 0.02
+  },
+  "GLENMARK.NS": {
+    "sector": "Healthcare",
+    "marketCap": 85220.56,
+    "pe": 58.74,
+    "roe": 13.96,
+    "roce": 16.05,
+    "debtToEquity": 0.13
+  },
+  "GLFL.NS": {
+    "sector": "Financial Services",
+    "marketCap": 14.35,
+    "pe": 529.0,
+    "roe": 0,
+    "roce": 0,
+    "debtToEquity": 0
+  },
+  "GLOBALE.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 10.49,
+    "pe": 0,
+    "roe": -5.59,
+    "roce": 0,
+    "debtToEquity": 0.54
+  },
+  "GLOBALVECT.NS": {
+    "sector": "Industrials",
+    "marketCap": 173.47,
+    "pe": 0,
+    "roe": 0,
+    "roce": 0,
+    "debtToEquity": 0
+  },
+  "GLOBE.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 88.73,
+    "pe": 8.57,
+    "roe": 6.57,
+    "roce": 7.56,
+    "debtToEquity": 1.36
+  },
+  "GLOBECIVIL.NS": {
+    "sector": "Industrials",
+    "marketCap": 213.56,
+    "pe": 9.19,
+    "roe": 10.81,
+    "roce": 12.43,
+    "debtToEquity": 0.64
+  },
+  "GLOBUSSPR.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 2206.07,
+    "pe": 22.26,
+    "roe": 7.88,
+    "roce": 9.06,
+    "debtToEquity": 0.28
+  },
+  "GLOSTERLTD.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 575.89,
+    "pe": 80.22,
+    "roe": 0.67,
+    "roce": 0.77,
+    "debtToEquity": 1.01
+  },
+  "GLOTTIS.NS": {
+    "sector": "Industrials",
+    "marketCap": 461.83,
+    "pe": 19.3,
+    "roe": 9.84,
+    "roce": 11.32,
+    "debtToEquity": 0.34
+  },
+  "GMBREW.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 1966.09,
+    "pe": 11.31,
+    "roe": 16.33,
+    "roce": 18.78,
+    "debtToEquity": 0.01
+  },
+  "GMDCLTD.NS": {
+    "sector": "Energy",
+    "marketCap": 13898.19,
+    "pe": 21.01,
+    "roe": 9.57,
+    "roce": 11.01,
+    "debtToEquity": 0.05
+  },
+  "GMMPFAUDLR.NS": {
+    "sector": "Industrials",
+    "marketCap": 6802.03,
+    "pe": 100.73,
+    "roe": 4.84,
+    "roce": 5.57,
+    "debtToEquity": 0.82
+  },
+  "GMRAIRPORT.NS": {
+    "sector": "Industrials",
+    "marketCap": 102686.52,
+    "pe": 234.93,
+    "roe": 0,
+    "roce": 0,
+    "debtToEquity": 0
+  },
+  "GMRP&UI.NS": {
+    "sector": "Energy",
+    "marketCap": 6937.0,
+    "pe": 7.53,
+    "roe": -8.57,
+    "roce": 0,
+    "debtToEquity": 5.6
+  },
+  "GNA.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 2264.17,
+    "pe": 15.6,
+    "roe": 14.4,
+    "roce": 16.56,
+    "debtToEquity": 0.22
+  },
+  "GNFC.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 6448.49,
+    "pe": 6.13,
+    "roe": 11.71,
+    "roce": 13.47,
+    "debtToEquity": 0.01
+  },
+  "GNRL.NS": {
+    "sector": "Energy",
+    "marketCap": 1682.83,
+    "pe": 78.36,
+    "roe": 9.29,
+    "roce": 10.68,
+    "debtToEquity": 0.18
+  },
+  "GOACARBON.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 330.99,
+    "pe": 0,
+    "roe": -15.12,
+    "roce": 0,
+    "debtToEquity": 2.79
+  },
+  "GOCLCORP.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 1544.43,
+    "pe": 5.43,
+    "roe": 9.64,
+    "roce": 11.09,
+    "debtToEquity": 0
+  },
+  "GOCOLORS.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 1327.0,
+    "pe": 32.98,
+    "roe": 5.57,
+    "roce": 6.41,
+    "debtToEquity": 0.74
+  },
+  "GODAVARIB.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 905.35,
+    "pe": 34.55,
+    "roe": 3.6,
+    "roce": 4.14,
+    "debtToEquity": 0.73
+  },
+  "GODFRYPHLP.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 27148.81,
+    "pe": 21.68,
+    "roe": 20.98,
+    "roce": 24.13,
+    "debtToEquity": 0.04
+  },
+  "GODIGIT.NS": {
+    "sector": "Financial Services",
+    "marketCap": 22522.69,
+    "pe": 27.89,
+    "roe": 8.21,
+    "roce": 9.44,
+    "debtToEquity": 0.04
+  },
+  "GODREJAGRO.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 11080.97,
+    "pe": 23.6,
+    "roe": 21.41,
+    "roce": 24.62,
+    "debtToEquity": 0.82
+  },
+  "GODREJCP.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 91758.51,
+    "pe": 46.72,
+    "roe": 15.96,
+    "roce": 18.35,
+    "debtToEquity": 0.4
+  },
+  "GODREJIND.NS": {
+    "sector": "Industrials",
+    "marketCap": 35517.58,
+    "pe": 23.8,
+    "roe": 10.36,
+    "roce": 11.91,
+    "debtToEquity": 2.51
+  },
+  "GODREJPROP.NS": {
+    "sector": "Real Estate",
+    "marketCap": 55735.94,
+    "pe": 41.3,
+    "roe": 7.0,
+    "roce": 8.05,
+    "debtToEquity": 1.02
+  },
+  "GOKEX.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 6504.13,
+    "pe": 49.18,
+    "roe": 6.12,
+    "roce": 7.04,
+    "debtToEquity": 0.48
+  },
+  "GOKUL.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 363.91,
+    "pe": 15.32,
+    "roe": 6.54,
+    "roce": 7.52,
+    "debtToEquity": 0.93
+  },
+  "GOKULAGRO.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 5866.03,
+    "pe": 12.61,
+    "roe": 32.01,
+    "roce": 36.81,
+    "debtToEquity": 0.36
+  },
+  "GOLDIAM.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 4197.53,
+    "pe": 15.58,
+    "roe": 20.16,
+    "roce": 23.18,
+    "debtToEquity": 0.04
+  },
+  "GOLDTECH.NS": {
+    "sector": "Technology",
+    "marketCap": 268.88,
+    "pe": 0,
+    "roe": -2.65,
+    "roce": 0,
+    "debtToEquity": 0.46
+  },
+  "GOODLUCK.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 5103.94,
+    "pe": 23.4,
+    "roe": 13.11,
+    "roce": 15.08,
+    "debtToEquity": 0.72
+  },
+  "GOODYEAR.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 1555.61,
+    "pe": 26.8,
+    "roe": 10.14,
+    "roce": 11.66,
+    "debtToEquity": 0.04
+  },
+  "GOPAL.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 3329.85,
+    "pe": 32.38,
+    "roe": 21.44,
+    "roce": 24.66,
+    "debtToEquity": 0.27
+  },
+  "GPIL.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 13875.0,
+    "pe": 18.53,
+    "roe": 12.83,
+    "roce": 14.75,
+    "debtToEquity": 0.12
+  },
+  "GPPL.NS": {
+    "sector": "Industrials",
+    "marketCap": 8190.2,
+    "pe": 14.66,
+    "roe": 22.74,
+    "roce": 26.15,
+    "debtToEquity": 0.01
+  },
+  "GPTHEALTH.NS": {
+    "sector": "Healthcare",
+    "marketCap": 1102.49,
+    "pe": 21.16,
+    "roe": 19.32,
+    "roce": 22.22,
+    "debtToEquity": 0.32
+  },
+  "GPTINFRA.NS": {
+    "sector": "Industrials",
+    "marketCap": 1446.12,
+    "pe": 15.24,
+    "roe": 15.95,
+    "roce": 18.34,
+    "debtToEquity": 0.52
+  },
+  "GRANDOAK.NS": {
+    "sector": "Financial Services",
+    "marketCap": 1534.86,
+    "pe": 0,
+    "roe": -1.05,
+    "roce": 0,
+    "debtToEquity": 0.04
+  },
+  "GRANULES.NS": {
+    "sector": "Healthcare",
+    "marketCap": 22549.35,
+    "pe": 28.93,
+    "roe": 13.53,
+    "roce": 15.56,
+    "debtToEquity": 0.17
+  },
+  "GRAPHITE.NS": {
+    "sector": "Industrials",
+    "marketCap": 15953.39,
+    "pe": 68.62,
+    "roe": 3.83,
+    "roce": 4.4,
+    "debtToEquity": 0.05
+  },
+  "GRASIM.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 214088.47,
+    "pe": 43.69,
+    "roe": 6.38,
+    "roce": 7.34,
+    "debtToEquity": 1.44
+  },
+  "GRAUWEIL.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 3313.98,
+    "pe": 21.37,
+    "roe": 14.59,
+    "roce": 16.78,
+    "debtToEquity": 0.02
+  },
+  "GRAVITA.NS": {
+    "sector": "Industrials",
+    "marketCap": 10887.53,
+    "pe": 27.35,
+    "roe": 16.17,
+    "roce": 18.6,
+    "debtToEquity": 0.33
+  },
+  "GREAVESCOT.NS": {
+    "sector": "Industrials",
+    "marketCap": 7975.09,
+    "pe": 102.19,
+    "roe": -1.02,
+    "roce": 0,
+    "debtToEquity": 0.37
+  },
+  "GREENLAM.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 6049.81,
+    "pe": 67.94,
+    "roe": 7.29,
+    "roce": 8.38,
+    "debtToEquity": 0.9
+  },
+  "GREENPANEL.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 1934.69,
+    "pe": 159.36,
+    "roe": 0.91,
+    "roce": 1.05,
+    "debtToEquity": 0.24
+  },
+  "GREENPLY.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 3099.46,
+    "pe": 24.67,
+    "roe": 13.84,
+    "roce": 15.92,
+    "debtToEquity": 0.66
+  },
+  "GREENPOWER.NS": {
+    "sector": "Utilities",
+    "marketCap": 960.71,
+    "pe": 14.89,
+    "roe": 5.51,
+    "roce": 6.34,
+    "debtToEquity": 0.4
+  },
+  "GRINDWELL.NS": {
+    "sector": "Industrials",
+    "marketCap": 19196.63,
+    "pe": 41.52,
+    "roe": 18.86,
+    "roce": 21.69,
+    "debtToEquity": 0.02
+  },
+  "GRINFRA.NS": {
+    "sector": "Industrials",
+    "marketCap": 7143.83,
+    "pe": 6.42,
+    "roe": 11.77,
+    "roce": 13.54,
+    "debtToEquity": 0.6
+  },
+  "GRMOVER.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 1526.75,
+    "pe": 14.18,
+    "roe": 14.2,
+    "roce": 16.33,
+    "debtToEquity": 0.44
+  },
+  "GROBTEA.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 105.17,
+    "pe": 10.87,
+    "roe": 8.8,
+    "roce": 10.12,
+    "debtToEquity": 0.84
+  },
+  "GROWW.NS": {
+    "sector": "Financial Services",
+    "marketCap": 146647.04,
+    "pe": 55.17,
+    "roe": 28.33,
+    "roce": 32.58,
+    "debtToEquity": 0.01
+  },
+  "GRPLTD.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 969.28,
+    "pe": 94.41,
+    "roe": 5.44,
+    "roce": 6.26,
+    "debtToEquity": 1.16
+  },
+  "GRSE.NS": {
+    "sector": "Industrials",
+    "marketCap": 25464.91,
+    "pe": 31.1,
+    "roe": 31.54,
+    "roce": 36.27,
+    "debtToEquity": 0.01
+  },
+  "GRWRHITECH.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 16668.08,
+    "pe": 39.12,
+    "roe": 15.74,
+    "roce": 18.1,
+    "debtToEquity": 0.0
+  },
+  "GSFC.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 5389.81,
+    "pe": 9.48,
+    "roe": 4.45,
+    "roce": 5.12,
+    "debtToEquity": 0.05
+  },
+  "GSPCROP.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 2306.63,
+    "pe": 24.8,
+    "roe": 12.42,
+    "roce": 14.28,
+    "debtToEquity": 0.35
+  },
+  "GSPLTRANS.NS": {
+    "sector": "Energy",
+    "marketCap": 3257.54,
+    "pe": 6.52,
+    "roe": 4.5,
+    "roce": 5.17,
+    "debtToEquity": 0.0
+  },
+  "GSS.NS": {
+    "sector": "Technology",
+    "marketCap": 23.95,
+    "pe": 0,
+    "roe": -15.84,
+    "roce": 0,
+    "debtToEquity": 0.49
+  },
+  "GTL.NS": {
+    "sector": "Communication Services",
+    "marketCap": 100.83,
+    "pe": 0.09,
+    "roe": 0,
+    "roce": 0,
+    "debtToEquity": 0
+  },
+  "GTLINFRA.NS": {
+    "sector": "Technology",
+    "marketCap": 1293.72,
+    "pe": 0.86,
+    "roe": 0,
+    "roce": 0,
+    "debtToEquity": 0
+  },
+  "GTPL.NS": {
+    "sector": "Communication Services",
+    "marketCap": 594.82,
+    "pe": 4.49,
+    "roe": -0.36,
+    "roce": 0,
+    "debtToEquity": 0.44
+  },
+  "GUFICBIO.NS": {
+    "sector": "Healthcare",
+    "marketCap": 4086.51,
+    "pe": 50.37,
+    "roe": 11.95,
+    "roce": 13.74,
+    "debtToEquity": 0.66
+  },
+  "GUJALKALI.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 4220.42,
+    "pe": 31.84,
+    "roe": 2.44,
+    "roce": 2.81,
+    "debtToEquity": 0.18
+  },
+  "GUJAPOLLO.NS": {
+    "sector": "Industrials",
+    "marketCap": 409.59,
+    "pe": 75.91,
+    "roe": 0.91,
+    "roce": 1.05,
+    "debtToEquity": 0.07
+  },
+  "GUJENERGY.NS": {
+    "sector": "Utilities",
+    "marketCap": 22015.59,
+    "pe": 9.94,
+    "roe": 15.85,
+    "roce": 18.23,
+    "debtToEquity": 0.18
+  },
+  "GUJTHEM.NS": {
+    "sector": "Healthcare",
+    "marketCap": 4838.25,
+    "pe": 183.3,
+    "roe": 3.2,
+    "roce": 3.68,
+    "debtToEquity": 1.42
+  },
+  "GULFOILLUB.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 5519.0,
+    "pe": 13.73,
+    "roe": 23.6,
+    "roce": 27.14,
+    "debtToEquity": 0.51
+  },
+  "GULFPETRO.NS": {
+    "sector": "Energy",
+    "marketCap": 344.2,
+    "pe": 6.91,
+    "roe": 13.67,
+    "roce": 15.72,
+    "debtToEquity": 0.11
+  },
+  "GULPOLY.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 937.1,
+    "pe": 5.58,
+    "roe": 23.66,
+    "roce": 27.21,
+    "debtToEquity": 0.29
+  },
+  "GVPIL.NS": {
+    "sector": "Industrials",
+    "marketCap": 3585.58,
+    "pe": 10.92,
+    "roe": 67.53,
+    "roce": 77.66,
+    "debtToEquity": 0.02
+  },
+  "GVPTECH.NS": {
+    "sector": "Technology",
+    "marketCap": 111.34,
+    "pe": 0,
+    "roe": -1.91,
+    "roce": 0,
+    "debtToEquity": 0.2
+  },
+  "GVT&D.NS": {
+    "sector": "Industrials",
+    "marketCap": 106412.94,
+    "pe": 73.74,
+    "roe": 53.41,
+    "roce": 61.42,
+    "debtToEquity": 0.01
+  },
+  "GYFTR.NS": {
+    "sector": "Industrials",
+    "marketCap": 1653.14,
+    "pe": 83.1,
+    "roe": 4.07,
+    "roce": 4.68,
+    "debtToEquity": 0.0
+  },
+  "HAL.NS": {
+    "sector": "Industrials",
+    "marketCap": 366789.63,
+    "pe": 38.26,
+    "roe": 23.64,
+    "roce": 27.19,
+    "debtToEquity": 0.0
+  },
+  "HALDYNGL.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 811.81,
+    "pe": 23.52,
+    "roe": 14.87,
+    "roce": 17.1,
+    "debtToEquity": 0.47
+  },
+  "HAPPSTMNDS.NS": {
+    "sector": "Technology",
+    "marketCap": 4488.32,
+    "pe": 19.48,
+    "roe": 13.54,
+    "roce": 15.57,
+    "debtToEquity": 0.93
+  },
+  "HAPPYFORGE.NS": {
+    "sector": "Industrials",
+    "marketCap": 17586.95,
+    "pe": 50.16,
+    "roe": 16.56,
+    "roce": 19.04,
+    "debtToEquity": 0.24
+  },
+  "HARIOMPIPE.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 988.01,
+    "pe": 12.02,
+    "roe": 12.77,
+    "roce": 14.69,
+    "debtToEquity": 0.79
+  },
+  "HARRMALAYA.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 265.85,
+    "pe": 11.27,
+    "roe": 13.51,
+    "roce": 15.54,
+    "debtToEquity": 0.67
+  },
+  "HARSHA.NS": {
+    "sector": "Industrials",
+    "marketCap": 3907.16,
+    "pe": 23.95,
+    "roe": 11.66,
+    "roce": 13.41,
+    "debtToEquity": 0.3
+  },
+  "HATHWAY.NS": {
+    "sector": "Communication Services",
+    "marketCap": 1612.57,
+    "pe": 23.97,
+    "roe": 1.51,
+    "roce": 1.74,
+    "debtToEquity": 0.0
+  },
+  "HATSUN.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 25072.54,
+    "pe": 69.52,
+    "roe": 18.98,
+    "roce": 21.83,
+    "debtToEquity": 0.91
+  },
+  "HAVELLS.NS": {
+    "sector": "Industrials",
+    "marketCap": 69031.78,
+    "pe": 41.51,
+    "roe": 18.0,
+    "roce": 20.7,
+    "debtToEquity": 0.02
+  },
+  "HAVISHA.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 37.61,
+    "pe": 0,
+    "roe": -25.94,
+    "roce": 0,
+    "debtToEquity": 2.95
+  },
+  "HAWKINCOOK.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 4392.32,
+    "pe": 30.25,
+    "roe": 35.63,
+    "roce": 40.97,
+    "debtToEquity": 0.1
+  },
+  "HAZOOR.NS": {
+    "sector": "Real Estate",
+    "marketCap": 408.34,
+    "pe": 9.03,
+    "roe": 6.95,
+    "roce": 7.99,
+    "debtToEquity": 0.72
+  },
+  "HBESD.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 174.29,
+    "pe": 12.09,
+    "roe": 7.47,
+    "roce": 8.59,
+    "debtToEquity": 1.27
+  },
+  "HBLENGINE.NS": {
+    "sector": "Industrials",
+    "marketCap": 20659.34,
+    "pe": 35.22,
+    "roe": 26.19,
+    "roce": 30.12,
+    "debtToEquity": 0.02
+  },
+  "HBPOR.NS": {
+    "sector": "Financial Services",
+    "marketCap": 61.0,
+    "pe": 18.89,
+    "roe": 1.21,
+    "roce": 1.39,
+    "debtToEquity": 0.01
+  },
+  "HBSL.NS": {
+    "sector": "Financial Services",
+    "marketCap": 32.23,
+    "pe": 0,
+    "roe": -10.24,
+    "roce": 0,
+    "debtToEquity": 0.17
+  },
+  "HCC.NS": {
+    "sector": "Industrials",
+    "marketCap": 3934.44,
+    "pe": 25.46,
+    "roe": 8.63,
+    "roce": 9.92,
+    "debtToEquity": 0.44
+  },
+  "HCG.NS": {
+    "sector": "Healthcare",
+    "marketCap": 8975.3,
+    "pe": 846.69,
+    "roe": 1.8,
+    "roce": 2.07,
+    "debtToEquity": 1.12
+  },
+  "HCL-INSYS.NS": {
+    "sector": "Technology",
+    "marketCap": 351.93,
+    "pe": 0,
+    "roe": 0,
+    "roce": 0,
+    "debtToEquity": 0
+  },
+  "HCLTECH.NS": {
+    "sector": "Technology",
+    "marketCap": 415764.74,
+    "pe": 22.73,
+    "roe": 24.65,
+    "roce": 28.35,
+    "debtToEquity": 0.08
+  },
+  "HDBFS.NS": {
+    "sector": "Financial Services",
+    "marketCap": 42807.12,
+    "pe": 14.18,
+    "roe": 14.27,
+    "roce": 16.41,
+    "debtToEquity": 4.71
+  },
+  "HDFCAMC.NS": {
+    "sector": "Financial Services",
+    "marketCap": 115147.81,
+    "pe": 38.74,
+    "roe": 36.41,
+    "roce": 41.87,
+    "debtToEquity": 0
+  },
+  "HDFCBANK.NS": {
+    "sector": "Financial Services",
+    "marketCap": 1339209.18,
+    "pe": 18.97,
+    "roe": 11.0,
+    "roce": 12.65,
+    "debtToEquity": 0
+  },
+  "HDFCLIFE.NS": {
+    "sector": "Financial Services",
+    "marketCap": 128570.27,
+    "pe": 63.1,
+    "roe": 11.26,
+    "roce": 12.95,
+    "debtToEquity": 0.16
+  },
+  "HDFIRE.NS": {
+    "sector": "Industrials",
+    "marketCap": 5634.52,
+    "pe": 48.28,
+    "roe": 30.16,
+    "roce": 34.68,
+    "debtToEquity": 0
+  },
+  "HEADSUP.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 10.62,
+    "pe": 0,
+    "roe": -20.68,
+    "roce": 0,
+    "debtToEquity": 0.06
+  },
+  "HEALTHX.NS": {
+    "sector": "Healthcare",
+    "marketCap": 854.27,
+    "pe": 0,
+    "roe": -2.86,
+    "roce": 0,
+    "debtToEquity": 0.06
+  },
+  "HECPROJECT.NS": {
+    "sector": "Industrials",
+    "marketCap": 109.34,
+    "pe": 8.48,
+    "roe": 20.06,
+    "roce": 23.07,
+    "debtToEquity": 0.79
+  },
+  "HEGAM.NS": {
+    "sector": "Industrials",
+    "marketCap": 11946.97,
+    "pe": 27.36,
+    "roe": 12.25,
+    "roce": 14.09,
+    "debtToEquity": 0.45
+  },
+  "HEIDELBERG.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 2629.38,
+    "pe": 24.27,
+    "roe": 8.41,
+    "roce": 9.67,
+    "debtToEquity": 0.01
+  },
+  "HEMIPROP.NS": {
+    "sector": "Real Estate",
+    "marketCap": 3064.81,
+    "pe": 0,
+    "roe": -2.69,
+    "roce": 0,
+    "debtToEquity": 0.21
+  },
+  "HERANBA.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 556.75,
+    "pe": 0,
+    "roe": -8.84,
+    "roce": 0,
+    "debtToEquity": 0.6
+  },
+  "HERITGFOOD.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 3364.78,
+    "pe": 29.17,
+    "roe": 10.47,
+    "roce": 12.04,
+    "debtToEquity": 0.34
+  },
+  "HEROMOTOCO.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 110139.04,
+    "pe": 18.36,
+    "roe": 26.93,
+    "roce": 30.97,
+    "debtToEquity": 0.06
+  },
+  "HEROMOTORS.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 5070.76,
+    "pe": 82.14,
+    "roe": 4.38,
+    "roce": 5.04,
+    "debtToEquity": 0.27
+  },
+  "HESTERBIO.NS": {
+    "sector": "Healthcare",
+    "marketCap": 1910.64,
+    "pe": 13.34,
+    "roe": 34.66,
+    "roce": 39.86,
+    "debtToEquity": 0.23
+  },
+  "HEXAGON.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 750.05,
+    "pe": 35.07,
+    "roe": 13.77,
+    "roce": 15.84,
+    "debtToEquity": 0.16
+  },
+  "HEXATRADEX.NS": {
+    "sector": "Financial Services",
+    "marketCap": 872.26,
+    "pe": 584.78,
+    "roe": 0.03,
+    "roce": 0.03,
+    "debtToEquity": 0.0
+  },
+  "HEXT.NS": {
+    "sector": "Technology",
+    "marketCap": 29807.23,
+    "pe": 20.56,
+    "roe": 20.79,
+    "roce": 23.91,
+    "debtToEquity": 0.09
+  },
+  "HFCL.NS": {
+    "sector": "Technology",
+    "marketCap": 27934.96,
+    "pe": 31.86,
+    "roe": 18.66,
+    "roce": 21.46,
+    "debtToEquity": 0.34
+  },
+  "HGINFRA.NS": {
+    "sector": "Industrials",
+    "marketCap": 2408.4,
+    "pe": 11.25,
+    "roe": 6.68,
+    "roce": 7.68,
+    "debtToEquity": 1.52
+  },
+  "HGM.NS": {
+    "sector": "Technology",
+    "marketCap": 43.52,
+    "pe": 0,
+    "roe": -54.93,
+    "roce": 0,
+    "debtToEquity": 1.91
+  },
+  "HGS.NS": {
+    "sector": "Industrials",
+    "marketCap": 1512.84,
+    "pe": 3.02,
+    "roe": -1.79,
+    "roce": 0,
+    "debtToEquity": 0.24
+  },
+  "HIKAL.NS": {
+    "sector": "Healthcare",
+    "marketCap": 3170.31,
+    "pe": 28.57,
+    "roe": -0.42,
+    "roce": 0,
+    "debtToEquity": 0.54
+  },
+  "HILTON.NS": {
+    "sector": "Industrials",
+    "marketCap": 89.09,
+    "pe": 12.73,
+    "roe": 3.59,
+    "roce": 4.13,
+    "debtToEquity": 0.2
+  },
+  "HIMATSEIDE.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 863.72,
+    "pe": 30.53,
+    "roe": 1.32,
+    "roce": 1.52,
+    "debtToEquity": 1.25
+  },
+  "HINDADH.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 143.59,
+    "pe": 7.02,
+    "roe": 15.61,
+    "roce": 17.95,
+    "debtToEquity": 0.88
+  },
+  "HINDALCO.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 200995.16,
+    "pe": 10.5,
+    "roe": 13.03,
+    "roce": 14.98,
+    "debtToEquity": 0.74
+  },
+  "HINDALUMI.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 55.91,
+    "pe": 7.74,
+    "roe": 7.82,
+    "roce": 8.99,
+    "debtToEquity": 0.04
+  },
+  "HINDCOMPOS.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 531.24,
+    "pe": 2.04,
+    "roe": 21.33,
+    "roce": 24.53,
+    "debtToEquity": 0.0
+  },
+  "HINDCOPPER.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 38444.04,
+    "pe": 26.14,
+    "roe": 40.86,
+    "roce": 46.99,
+    "debtToEquity": 0.0
+  },
+  "HINDOILEXP.NS": {
+    "sector": "Energy",
+    "marketCap": 2914.51,
+    "pe": 70.64,
+    "roe": 2.96,
+    "roce": 3.4,
+    "debtToEquity": 0.15
+  },
+  "HINDPETRO.NS": {
+    "sector": "Energy",
+    "marketCap": 83729.82,
+    "pe": 58.3,
+    "roe": 2.62,
+    "roce": 3.01,
+    "debtToEquity": 1.4
+  },
+  "HINDUNILVR.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 516628.15,
+    "pe": 48.82,
+    "roe": 21.56,
+    "roce": 24.79,
+    "debtToEquity": 0.03
+  },
+  "HINDZINC.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 228568.62,
+    "pe": 10.97,
+    "roe": 95.41,
+    "roce": 109.72,
+    "debtToEquity": 0.22
+  },
+  "HIRECT.NS": {
+    "sector": "Industrials",
+    "marketCap": 2884.2,
+    "pe": 82.08,
+    "roe": 8.16,
+    "roce": 9.38,
+    "debtToEquity": 0.66
+  },
+  "HISARMETAL.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 75.92,
+    "pe": 14.57,
+    "roe": 7.73,
+    "roce": 8.89,
+    "debtToEquity": 1.04
+  },
+  "HITECH.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 1546.27,
+    "pe": 18.79,
+    "roe": 6.09,
+    "roce": 7.0,
+    "debtToEquity": 0.25
+  },
+  "HLEGLAS.NS": {
+    "sector": "Industrials",
+    "marketCap": 2827.5,
+    "pe": 73.75,
+    "roe": 7.06,
+    "roce": 8.12,
+    "debtToEquity": 0.58
+  },
+  "HLVLTD.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 371.16,
+    "pe": 51.18,
+    "roe": 1.68,
+    "roce": 1.93,
+    "debtToEquity": 0.07
+  },
+  "HMAAGRO.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 2000.58,
+    "pe": 8.84,
+    "roe": 22.94,
+    "roce": 26.38,
+    "debtToEquity": 0.97
+  },
+  "HMVL.NS": {
+    "sector": "Communication Services",
+    "marketCap": 724.19,
+    "pe": 4.17,
+    "roe": 11.85,
+    "roce": 13.63,
+    "debtToEquity": 0.04
+  },
+  "HNDFDS.NS": {
+    "sector": "Industrials",
+    "marketCap": 6741.14,
+    "pe": 40.59,
+    "roe": 14.62,
+    "roce": 16.81,
+    "debtToEquity": 0.97
+  },
+  "HOMEFIRST.NS": {
+    "sector": "Financial Services",
+    "marketCap": 9727.83,
+    "pe": 15.57,
+    "roe": 14.28,
+    "roce": 16.42,
+    "debtToEquity": 2.63
+  },
+  "HONASA.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 17173.76,
+    "pe": 59.47,
+    "roe": 20.55,
+    "roce": 23.63,
+    "debtToEquity": 0.09
+  },
+  "HONAUT.NS": {
+    "sector": "Industrials",
+    "marketCap": 25564.44,
+    "pe": 45.2,
+    "roe": 12.77,
+    "roce": 14.69,
+    "debtToEquity": 0.02
+  },
+  "HONDAPOWER.NS": {
+    "sector": "Industrials",
+    "marketCap": 1905.98,
+    "pe": 37.65,
+    "roe": 6.54,
+    "roce": 7.52,
+    "debtToEquity": 0.0
+  },
+  "HORIZONIND.NS": {
+    "sector": "Real Estate",
+    "marketCap": 13725.5,
+    "pe": 91.56,
+    "roe": -1.56,
+    "roce": 0,
+    "debtToEquity": 0.43
+  },
+  "HPAL.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 280.68,
+    "pe": 0,
+    "roe": -0.74,
+    "roce": 0,
+    "debtToEquity": 0.14
+  },
+  "HPIL.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 131.88,
+    "pe": 37.24,
+    "roe": 6.9,
+    "roce": 7.93,
+    "debtToEquity": 0.88
+  },
+  "HPL.NS": {
+    "sector": "Industrials",
+    "marketCap": 2116.58,
+    "pe": 22.92,
+    "roe": 9.27,
+    "roce": 10.66,
+    "debtToEquity": 0.77
+  },
+  "HRYNSHP.NS": {
+    "sector": "Industrials",
+    "marketCap": 55.07,
+    "pe": 20.02,
+    "roe": 1.83,
+    "roce": 2.1,
+    "debtToEquity": 0.04
+  },
+  "HSCL.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 30269.41,
+    "pe": 35.35,
+    "roe": 18.51,
+    "roce": 21.29,
+    "debtToEquity": 0.22
+  },
+  "HTMEDIA.NS": {
+    "sector": "Communication Services",
+    "marketCap": 553.55,
+    "pe": 12.73,
+    "roe": 4.94,
+    "roce": 5.68,
+    "debtToEquity": 0.32
+  },
+  "HUBTOWN.NS": {
+    "sector": "Real Estate",
+    "marketCap": 3383.98,
+    "pe": 40.23,
+    "roe": 3.69,
+    "roce": 4.24,
+    "debtToEquity": 0.44
+  },
+  "HUDCO.NS": {
+    "sector": "Financial Services",
+    "marketCap": 30024.5,
+    "pe": 6.6,
+    "roe": 21.74,
+    "roce": 25.0,
+    "debtToEquity": 7.21
+  },
+  "HUHTAMAKI.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 1704.83,
+    "pe": 13.17,
+    "roe": 9.59,
+    "roce": 11.03,
+    "debtToEquity": 0.11
+  },
+  "HYBRIDFIN.NS": {
+    "sector": "Financial Services",
+    "marketCap": 48.36,
+    "pe": 18.46,
+    "roe": 5.65,
+    "roce": 6.5,
+    "debtToEquity": 0.01
+  },
+  "HYUNDAI.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 157795.48,
+    "pe": 34.49,
+    "roe": 24.12,
+    "roce": 27.74,
+    "debtToEquity": 0.03
+  },
+  "IBULLSLTD.NS": {
+    "sector": "Real Estate",
+    "marketCap": 6362.4,
+    "pe": 11.55,
+    "roe": 17.18,
+    "roce": 19.76,
+    "debtToEquity": 0.06
+  },
+  "ICEMAKE.NS": {
+    "sector": "Industrials",
+    "marketCap": 1057.79,
+    "pe": 84.21,
+    "roe": 5.78,
+    "roce": 6.65,
+    "debtToEquity": 0.44
+  },
+  "ICICIAMC.NS": {
+    "sector": "Financial Services",
+    "marketCap": 142811.06,
+    "pe": 40.3,
+    "roe": 76.23,
+    "roce": 87.66,
+    "debtToEquity": 0
+  },
+  "ICICIBANK.NS": {
+    "sector": "Financial Services",
+    "marketCap": 1203064.38,
+    "pe": 20.57,
+    "roe": 16.49,
+    "roce": 18.96,
+    "debtToEquity": 0
+  },
+  "ICICIGI.NS": {
+    "sector": "Financial Services",
+    "marketCap": 83946.2,
+    "pe": 33.0,
+    "roe": 13.63,
+    "roce": 15.67,
+    "debtToEquity": 0.0
+  },
+  "ICICILIFE.NS": {
+    "sector": "Financial Services",
+    "marketCap": 66466.37,
+    "pe": 37.82,
+    "roe": 12.58,
+    "roce": 14.47,
+    "debtToEquity": 0.19
+  },
+  "ICIL.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 13536.02,
+    "pe": 55.52,
+    "roe": 10.04,
+    "roce": 11.55,
+    "debtToEquity": 0.52
+  },
+  "ICRA.NS": {
+    "sector": "Financial Services",
+    "marketCap": 4368.59,
+    "pe": 21.64,
+    "roe": 17.54,
+    "roce": 20.17,
+    "debtToEquity": 0.01
+  },
+  "IDBI.NS": {
+    "sector": "Financial Services",
+    "marketCap": 81320.42,
+    "pe": 9.78,
+    "roe": 11.82,
+    "roce": 13.59,
+    "debtToEquity": 0
+  },
+  "IDEA.NS": {
+    "sector": "Communication Services",
+    "marketCap": 127086.38,
+    "pe": 3.44,
+    "roe": 0,
+    "roce": 0,
+    "debtToEquity": 0
+  },
+  "IDEAFORGE.NS": {
+    "sector": "Industrials",
+    "marketCap": 4622.22,
+    "pe": 67.04,
+    "roe": 3.61,
+    "roce": 4.15,
+    "debtToEquity": 0.01
+  },
+  "IDFCFIRSTB.NS": {
+    "sector": "Financial Services",
+    "marketCap": 72339.2,
+    "pe": 24.37,
+    "roe": 6.25,
+    "roce": 7.19,
+    "debtToEquity": 0
+  },
+  "IEX.NS": {
+    "sector": "Financial Services",
+    "marketCap": 9835.66,
+    "pe": 18.84,
+    "roe": 38.61,
+    "roce": 44.4,
+    "debtToEquity": 0.01
+  },
+  "IFBAGRO.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 810.77,
+    "pe": 12.98,
+    "roe": 9.06,
+    "roce": 10.42,
+    "debtToEquity": 0.11
+  },
+  "IFBIND.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 4871.98,
+    "pe": 32.92,
+    "roe": 14.81,
+    "roce": 17.03,
+    "debtToEquity": 0.16
+  },
+  "IFCI.NS": {
+    "sector": "Financial Services",
+    "marketCap": 14745.98,
+    "pe": 81.69,
+    "roe": 2.44,
+    "roce": 2.81,
+    "debtToEquity": 0.15
+  },
+  "IFGLEXPOR.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 1304.7,
+    "pe": 24.17,
+    "roe": 4.59,
+    "roce": 5.28,
+    "debtToEquity": 0.17
+  },
+  "IGARASHI.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 1059.14,
+    "pe": 58.22,
+    "roe": 3.87,
+    "roce": 4.45,
+    "debtToEquity": 0.33
+  },
+  "IGCL.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 362.78,
+    "pe": 7.42,
+    "roe": 9.39,
+    "roce": 10.8,
+    "debtToEquity": 0.43
+  },
+  "IGIL.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 20510.3,
+    "pe": 32.8,
+    "roe": 38.02,
+    "roce": 43.72,
+    "debtToEquity": 0.09
+  },
+  "IGL.NS": {
+    "sector": "Utilities",
+    "marketCap": 21161.02,
+    "pe": 21.17,
+    "roe": 8.7,
+    "roce": 10.0,
+    "debtToEquity": 0.01
+  },
+  "IGPL.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 1593.63,
+    "pe": 9.45,
+    "roe": 12.15,
+    "roce": 13.97,
+    "debtToEquity": 0.21
+  },
+  "IIFL.NS": {
+    "sector": "Financial Services",
+    "marketCap": 23035.02,
+    "pe": 9.22,
+    "roe": 16.6,
+    "roce": 19.09,
+    "debtToEquity": 4.9
+  },
+  "IIFLCAPS.NS": {
+    "sector": "Financial Services",
+    "marketCap": 11822.37,
+    "pe": 17.04,
+    "roe": 19.53,
+    "roce": 22.46,
+    "debtToEquity": 0.65
+  },
+  "IITL.NS": {
+    "sector": "Financial Services",
+    "marketCap": 206.65,
+    "pe": 90.61,
+    "roe": 0.4,
+    "roce": 0.46,
+    "debtToEquity": 0.01
+  },
+  "IKIO.NS": {
+    "sector": "Technology",
+    "marketCap": 1389.2,
+    "pe": 27.24,
+    "roe": 8.61,
+    "roce": 9.9,
+    "debtToEquity": 0.14
+  },
+  "IKS.NS": {
+    "sector": "Healthcare",
+    "marketCap": 26334.57,
+    "pe": 33.52,
+    "roe": 28.18,
+    "roce": 32.41,
+    "debtToEquity": 1.75
+  },
+  "IMAGICAA.NS": {
+    "sector": "Communication Services",
+    "marketCap": 2188.23,
+    "pe": 285.62,
+    "roe": 0.52,
+    "roce": 0.6,
+    "debtToEquity": 0.25
+  },
+  "IMFA.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 5327.7,
+    "pe": 9.39,
+    "roe": 20.79,
+    "roce": 23.91,
+    "debtToEquity": 0.41
+  },
+  "IMPAL.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 1357.32,
+    "pe": 13.33,
+    "roe": 3.95,
+    "roce": 4.54,
+    "debtToEquity": 0
+  },
+  "INA.NS": {
+    "sector": "Technology",
+    "marketCap": 1651.31,
+    "pe": 9.02,
+    "roe": 24.13,
+    "roce": 27.75,
+    "debtToEquity": 1.1
+  },
+  "INCREDIBLE.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 135.1,
+    "pe": 10.62,
+    "roe": 7.65,
+    "roce": 8.8,
+    "debtToEquity": 0.64
+  },
+  "INDBANK.NS": {
+    "sector": "Financial Services",
+    "marketCap": 116.18,
+    "pe": 16.57,
+    "roe": 7.07,
+    "roce": 8.13,
+    "debtToEquity": 0.02
+  },
+  "INDGN.NS": {
+    "sector": "Healthcare",
+    "marketCap": 16777.01,
+    "pe": 40.98,
+    "roe": 13.21,
+    "roce": 15.19,
+    "debtToEquity": 0.05
+  },
+  "INDHOTEL.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 130991.35,
+    "pe": 59.26,
+    "roe": 16.54,
+    "roce": 19.02,
+    "debtToEquity": 0.22
+  },
+  "INDIACEM.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 8788.72,
+    "pe": 71.8,
+    "roe": 1.21,
+    "roce": 1.39,
+    "debtToEquity": 0.16
+  },
+  "INDIAGLYCO.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 1828.83,
+    "pe": 8.31,
+    "roe": 11.54,
+    "roce": 13.27,
+    "debtToEquity": 0.66
+  },
+  "INDIAMART.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 9102.52,
+    "pe": 18.2,
+    "roe": 22.52,
+    "roce": 25.9,
+    "debtToEquity": 0.01
+  },
+  "INDIANB.NS": {
+    "sector": "Financial Services",
+    "marketCap": 125045.4,
+    "pe": 9.46,
+    "roe": 16.14,
+    "roce": 18.56,
+    "debtToEquity": 0
+  },
+  "INDIANCARD.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 106.22,
+    "pe": 21.83,
+    "roe": 1.39,
+    "roce": 1.6,
+    "debtToEquity": 0.03
+  },
+  "INDIANHUME.NS": {
+    "sector": "Industrials",
+    "marketCap": 1642.09,
+    "pe": 12.55,
+    "roe": 9.01,
+    "roce": 10.36,
+    "debtToEquity": 0.31
+  },
+  "INDIASHLTR.NS": {
+    "sector": "Financial Services",
+    "marketCap": 6562.18,
+    "pe": 12.07,
+    "roe": 17.42,
+    "roce": 20.03,
+    "debtToEquity": 2.01
+  },
+  "INDIGO.NS": {
+    "sector": "Industrials",
+    "marketCap": 225040.53,
+    "pe": 26.9,
+    "roe": -60.12,
+    "roce": 0,
+    "debtToEquity": 17.39
+  },
+  "INDIGOPNTS.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 5247.73,
+    "pe": 35.26,
+    "roe": 13.46,
+    "roce": 15.48,
+    "debtToEquity": 0.02
+  },
+  "INDIQUBE.NS": {
+    "sector": "Real Estate",
+    "marketCap": 3773.37,
+    "pe": 116.99,
+    "roe": -13.39,
+    "roce": 0,
+    "debtToEquity": 11.73
+  },
+  "INDNIPPON.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 2694.66,
+    "pe": 23.72,
+    "roe": 13.73,
+    "roce": 15.79,
+    "debtToEquity": 0.0
+  },
+  "INDOAMIN.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 818.57,
+    "pe": 11.59,
+    "roe": 18.13,
+    "roce": 20.85,
+    "debtToEquity": 0.84
+  },
+  "INDOBORAX.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 1279.75,
+    "pe": 28.57,
+    "roe": 12.44,
+    "roce": 14.31,
+    "debtToEquity": 0.82
+  },
+  "INDOCO.NS": {
+    "sector": "Healthcare",
+    "marketCap": 2189.02,
+    "pe": 68.63,
+    "roe": 3.19,
+    "roce": 3.67,
+    "debtToEquity": 1.04
+  },
+  "INDOFARM.NS": {
+    "sector": "Industrials",
+    "marketCap": 558.7,
+    "pe": 22.06,
+    "roe": 4.57,
+    "roce": 5.26,
+    "debtToEquity": 0.28
+  },
+  "INDOKEM.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 1349.93,
+    "pe": 590.3,
+    "roe": 3.46,
+    "roce": 3.98,
+    "debtToEquity": 0.48
+  },
+  "INDOMIM.NS": {
+    "sector": "Industrials",
+    "marketCap": 71195.36,
+    "pe": 102.11,
+    "roe": 20.09,
+    "roce": 23.1,
+    "debtToEquity": 0.4
+  },
+  "INDORAMA.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 2129.12,
+    "pe": 10.09,
+    "roe": 38.23,
+    "roce": 43.96,
+    "debtToEquity": 1.32
+  },
+  "INDOSTAR.NS": {
+    "sector": "Financial Services",
+    "marketCap": 2930.11,
+    "pe": 11.19,
+    "roe": -10.01,
+    "roce": 0,
+    "debtToEquity": 1.54
+  },
+  "INDOTECH.NS": {
+    "sector": "Industrials",
+    "marketCap": 2331.41,
+    "pe": 23.06,
+    "roe": 27.23,
+    "roce": 31.31,
+    "debtToEquity": 0.07
+  },
+  "INDOTHAI.NS": {
+    "sector": "Financial Services",
+    "marketCap": 329.84,
+    "pe": 16.89,
+    "roe": 7.42,
+    "roce": 8.53,
+    "debtToEquity": 0.01
+  },
+  "INDOUS.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 127.71,
+    "pe": 29.22,
+    "roe": 12.42,
+    "roce": 14.28,
+    "debtToEquity": 0.4
+  },
+  "INDOWIND.NS": {
+    "sector": "Utilities",
+    "marketCap": 129.61,
+    "pe": 0,
+    "roe": -0.67,
+    "roce": 0,
+    "debtToEquity": 0.05
+  },
+  "INDPRUD.NS": {
+    "sector": "Financial Services",
+    "marketCap": 1031.48,
+    "pe": 17.42,
+    "roe": 6.89,
+    "roce": 7.92,
+    "debtToEquity": 0
+  },
+  "INDRAMEDCO.NS": {
+    "sector": "Healthcare",
+    "marketCap": 3203.05,
+    "pe": 17.04,
+    "roe": 26.09,
+    "roce": 30.0,
+    "debtToEquity": 0.04
+  },
+  "INDSWFTLAB.NS": {
+    "sector": "Healthcare",
+    "marketCap": 2901.79,
+    "pe": 34.07,
+    "roe": 6.13,
+    "roce": 7.05,
+    "debtToEquity": 0.01
+  },
+  "INDTERRAIN.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 134.47,
+    "pe": 22.68,
+    "roe": 3.2,
+    "roce": 3.68,
+    "debtToEquity": 0.6
+  },
+  "INDUSINDBK.NS": {
+    "sector": "Financial Services",
+    "marketCap": 75947.13,
+    "pe": 24.3,
+    "roe": 4.51,
+    "roce": 5.19,
+    "debtToEquity": 0
+  },
+  "INDUSTOWER.NS": {
+    "sector": "Communication Services",
+    "marketCap": 98924.1,
+    "pe": 14.12,
+    "roe": 18.83,
+    "roce": 21.65,
+    "debtToEquity": 0.56
+  },
+  "INFOBEAN.NS": {
+    "sector": "Technology",
+    "marketCap": 1487.88,
+    "pe": 16.81,
+    "roe": 21.58,
+    "roce": 24.82,
+    "debtToEquity": 0.03
+  },
+  "INFOMEDIA.NS": {
+    "sector": "Financial Services",
+    "marketCap": 26.5,
+    "pe": 0,
+    "roe": 0,
+    "roce": 0,
+    "debtToEquity": 0
+  },
+  "INFY.NS": {
+    "sector": "Technology",
+    "marketCap": 487699.46,
+    "pe": 16.03,
+    "roe": 29.95,
+    "roce": 34.44,
+    "debtToEquity": 0.09
+  },
+  "INGERRAND.NS": {
+    "sector": "Industrials",
+    "marketCap": 12195.35,
+    "pe": 44.67,
+    "roe": 40.71,
+    "roce": 46.82,
+    "debtToEquity": 0.01
+  },
+  "INNOVACAP.NS": {
+    "sector": "Healthcare",
+    "marketCap": 5446.38,
+    "pe": 33.45,
+    "roe": 15.24,
+    "roce": 17.53,
+    "debtToEquity": 0.3
+  },
+  "INNOVANA.NS": {
+    "sector": "Technology",
+    "marketCap": 523.11,
+    "pe": 23.91,
+    "roe": 8.18,
+    "roce": 9.41,
+    "debtToEquity": 0.21
+  },
+  "INNOVISION.NS": {
+    "sector": "Industrials",
+    "marketCap": 530.16,
+    "pe": 35.17,
+    "roe": 7.16,
+    "roce": 8.23,
+    "debtToEquity": 0.45
+  },
+  "INOXGREEN.NS": {
+    "sector": "Utilities",
+    "marketCap": 4645.0,
+    "pe": 32.09,
+    "roe": 6.87,
+    "roce": 7.9,
+    "debtToEquity": 0.11
+  },
+  "INOXINDIA.NS": {
+    "sector": "Industrials",
+    "marketCap": 21277.02,
+    "pe": 80.85,
+    "roe": 23.6,
+    "roce": 27.14,
+    "debtToEquity": 0.02
+  },
+  "INOXWIND.NS": {
+    "sector": "Industrials",
+    "marketCap": 8712.05,
+    "pe": 26.12,
+    "roe": 4.84,
+    "roce": 5.57,
+    "debtToEquity": 0.31
+  },
+  "INSECTICID.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 1549.75,
+    "pe": 12.79,
+    "roe": 9.69,
+    "roce": 11.14,
+    "debtToEquity": 0.19
+  },
+  "INSPIRISYS.NS": {
+    "sector": "Technology",
+    "marketCap": 356.16,
+    "pe": 10.23,
+    "roe": 39.76,
+    "roce": 45.72,
+    "debtToEquity": 0.78
+  },
+  "INTELLECT.NS": {
+    "sector": "Technology",
+    "marketCap": 7754.18,
+    "pe": 22.04,
+    "roe": 11.12,
+    "roce": 12.79,
+    "debtToEquity": 0.03
+  },
+  "INTENTECH.NS": {
+    "sector": "Technology",
+    "marketCap": 104.38,
+    "pe": 0,
+    "roe": -14.71,
+    "roce": 0,
+    "debtToEquity": 0.0
+  },
+  "INTERARCH.NS": {
+    "sector": "Industrials",
+    "marketCap": 2712.84,
+    "pe": 19.17,
+    "roe": 15.41,
+    "roce": 17.72,
+    "debtToEquity": 0.02
+  },
+  "INTLCONV.NS": {
+    "sector": "Industrials",
+    "marketCap": 452.65,
+    "pe": 2.96,
+    "roe": 32.65,
+    "roce": 37.55,
+    "debtToEquity": 0.25
+  },
+  "INVENTURE.NS": {
+    "sector": "Financial Services",
+    "marketCap": 93.45,
+    "pe": 8.9,
+    "roe": 3.78,
+    "roce": 4.35,
+    "debtToEquity": 0.02
+  },
+  "INVPRECQ.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 1560.9,
+    "pe": 89.97,
+    "roe": 16.65,
+    "roce": 19.15,
+    "debtToEquity": 0.73
+  },
+  "IOB.NS": {
+    "sector": "Financial Services",
+    "marketCap": 59926.51,
+    "pe": 9.07,
+    "roe": 17.86,
+    "roce": 20.54,
+    "debtToEquity": 0
+  },
+  "IOC.NS": {
+    "sector": "Energy",
+    "marketCap": 207398.62,
+    "pe": 4.28,
+    "roe": 22.62,
+    "roce": 26.01,
+    "debtToEquity": 0.58
+  },
+  "IOLCP.NS": {
+    "sector": "Healthcare",
+    "marketCap": 5087.42,
+    "pe": 25.05,
+    "roe": 11.05,
+    "roce": 12.71,
+    "debtToEquity": 0.1
+  },
+  "IONEXCHANG.NS": {
+    "sector": "Industrials",
+    "marketCap": 3093.54,
+    "pe": 13.98,
+    "roe": -2.74,
+    "roce": 0,
+    "debtToEquity": 0.38
+  },
+  "IPCALAB.NS": {
+    "sector": "Healthcare",
+    "marketCap": 46016.87,
+    "pe": 32.81,
+    "roe": 15.59,
+    "roce": 17.93,
+    "debtToEquity": 0.07
+  },
+  "IPL.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 1321.96,
+    "pe": 14.07,
+    "roe": 9.45,
+    "roce": 10.87,
+    "debtToEquity": 0.08
+  },
+  "IPRINGLTD.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 167.32,
+    "pe": 40.87,
+    "roe": 3.93,
+    "roce": 4.52,
+    "debtToEquity": 1.31
+  },
+  "IRB.NS": {
+    "sector": "Industrials",
+    "marketCap": 19397.27,
+    "pe": 18.04,
+    "roe": 5.15,
+    "roce": 5.92,
+    "debtToEquity": 0.94
+  },
+  "IRCON.NS": {
+    "sector": "Industrials",
+    "marketCap": 10089.85,
+    "pe": 20.67,
+    "roe": 7.28,
+    "roce": 8.37,
+    "debtToEquity": 0.87
+  },
+  "IRCTC.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 35312.0,
+    "pe": 26.87,
+    "roe": 28.82,
+    "roce": 33.14,
+    "debtToEquity": 0.02
+  },
+  "IREDA.NS": {
+    "sector": "Financial Services",
+    "marketCap": 33157.36,
+    "pe": 16.81,
+    "roe": 14.44,
+    "roce": 16.61,
+    "debtToEquity": 5.65
+  },
+  "IRFC.NS": {
+    "sector": "Financial Services",
+    "marketCap": 104495.78,
+    "pe": 14.18,
+    "roe": 12.63,
+    "roce": 14.52,
+    "debtToEquity": 7.15
+  },
+  "IRIS.NS": {
+    "sector": "Technology",
+    "marketCap": 421.23,
+    "pe": 35.1,
+    "roe": -63.34,
+    "roce": 0,
+    "debtToEquity": 0.07
+  },
+  "IRISDOREME.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 1074.42,
+    "pe": 56.45,
+    "roe": 11.75,
+    "roce": 13.51,
+    "debtToEquity": 0.3
+  },
+  "IRMENERGY.NS": {
+    "sector": "Utilities",
+    "marketCap": 985.68,
+    "pe": 11.46,
+    "roe": 8.51,
+    "roce": 9.79,
+    "debtToEquity": 0.07
+  },
+  "ISGEC.NS": {
+    "sector": "Industrials",
+    "marketCap": 7404.42,
+    "pe": 31.36,
+    "roe": 7.26,
+    "roce": 8.35,
+    "debtToEquity": 0.26
+  },
+  "ISHANCH.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 93.41,
+    "pe": 38.84,
+    "roe": 1.79,
+    "roce": 2.06,
+    "debtToEquity": 0.65
+  },
+  "ISTLTD.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 672.44,
+    "pe": 4.39,
+    "roe": 9.7,
+    "roce": 11.15,
+    "debtToEquity": 0.0
+  },
+  "ITC.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 382873.92,
+    "pe": 20.27,
+    "roe": 26.79,
+    "roce": 30.81,
+    "debtToEquity": 0.01
+  },
+  "ITCHOTELS.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 42220.28,
+    "pe": 45.24,
+    "roe": 8.21,
+    "roce": 9.44,
+    "debtToEquity": 0.01
+  },
+  "ITDC.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 5475.95,
+    "pe": 92.53,
+    "roe": 22.04,
+    "roce": 25.35,
+    "debtToEquity": 0.0
+  },
+  "ITI.NS": {
+    "sector": "Technology",
+    "marketCap": 24475.7,
+    "pe": 122.21,
+    "roe": 20.75,
+    "roce": 23.86,
+    "debtToEquity": 0.59
+  },
+  "IVALUE.NS": {
+    "sector": "Technology",
+    "marketCap": 1566.12,
+    "pe": 16.05,
+    "roe": 17.56,
+    "roce": 20.19,
+    "debtToEquity": 0.15
+  },
+  "IVC.NS": {
+    "sector": "Financial Services",
+    "marketCap": 249.97,
+    "pe": 44.22,
+    "roe": 3.59,
+    "roce": 4.13,
+    "debtToEquity": 0
+  },
+  "IVP.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 165.7,
+    "pe": 5.16,
+    "roe": 20.18,
+    "roce": 23.21,
+    "debtToEquity": 0.45
+  },
+  "IWP.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 213.03,
+    "pe": 45.0,
+    "roe": 1.31,
+    "roce": 1.51,
+    "debtToEquity": 0.17
+  },
+  "IXIGO.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 6890.97,
+    "pe": 45.12,
+    "roe": 10.71,
+    "roce": 12.32,
+    "debtToEquity": 0.01
+  },
+  "IZMO.NS": {
+    "sector": "Technology",
+    "marketCap": 1175.8,
+    "pe": 21.8,
+    "roe": 13.18,
+    "roce": 15.16,
+    "debtToEquity": 0.03
+  },
+  "J&KBANK.NS": {
+    "sector": "Financial Services",
+    "marketCap": 15844.91,
+    "pe": 6.71,
+    "roe": 14.54,
+    "roce": 16.72,
+    "debtToEquity": 0
+  },
+  "JAGRAN.NS": {
+    "sector": "Communication Services",
+    "marketCap": 1435.21,
+    "pe": 8.43,
+    "roe": 8.09,
+    "roce": 9.3,
+    "debtToEquity": 0.05
+  },
+  "JAGSNPHARM.NS": {
+    "sector": "Healthcare",
+    "marketCap": 1322.69,
+    "pe": 30.01,
+    "roe": 18.18,
+    "roce": 20.91,
+    "debtToEquity": 0.04
+  },
+  "JAIBALAJI.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 5306.57,
+    "pe": 27.18,
+    "roe": 8.42,
+    "roce": 9.68,
+    "debtToEquity": 0.21
+  },
+  "JAICORPLTD.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 1507.94,
+    "pe": 15.51,
+    "roe": 6.4,
+    "roce": 7.36,
+    "debtToEquity": 0.0
+  },
+  "JAINREC.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 9784.91,
+    "pe": 27.48,
+    "roe": 21.46,
+    "roce": 24.68,
+    "debtToEquity": 0.65
+  },
+  "JAIPURKURT.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 49.62,
+    "pe": 24.99,
+    "roe": 3.01,
+    "roce": 3.46,
+    "debtToEquity": 0.74
+  },
+  "JAMNAAUTO.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 4920.5,
+    "pe": 19.77,
+    "roe": 22.48,
+    "roce": 25.85,
+    "debtToEquity": 0.23
+  },
+  "JARO.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 871.38,
+    "pe": 14.79,
+    "roe": 15.56,
+    "roce": 17.89,
+    "debtToEquity": 0.02
+  },
+  "JASH.NS": {
+    "sector": "Industrials",
+    "marketCap": 3524.31,
+    "pe": 39.36,
+    "roe": 17.98,
+    "roce": 20.68,
+    "debtToEquity": 0.18
+  },
+  "JAYAGROGN.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 738.78,
+    "pe": 11.24,
+    "roe": 10.25,
+    "roce": 11.79,
+    "debtToEquity": 0.67
+  },
+  "JAYBARMARU.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 1348.25,
+    "pe": 8.88,
+    "roe": 22.58,
+    "roce": 25.97,
+    "debtToEquity": 0.71
+  },
+  "JAYKAY.NS": {
+    "sector": "Industrials",
+    "marketCap": 3231.24,
+    "pe": 14.76,
+    "roe": 29.17,
+    "roce": 33.55,
+    "debtToEquity": 0.06
+  },
+  "JAYNECOIND.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 9281.77,
+    "pe": 13.48,
+    "roe": 23.39,
+    "roce": 26.9,
+    "debtToEquity": 0.45
+  },
+  "JAYSREETEA.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 222.21,
+    "pe": 0,
+    "roe": -5.98,
+    "roce": 0,
+    "debtToEquity": 1.08
+  },
+  "JBMA.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 11030.09,
+    "pe": 47.89,
+    "roe": 15.91,
+    "roce": 18.3,
+    "debtToEquity": 1.72
+  },
+  "JENBURPH.NS": {
+    "sector": "Healthcare",
+    "marketCap": 375.97,
+    "pe": 11.44,
+    "roe": 16.95,
+    "roce": 19.49,
+    "debtToEquity": 0.01
+  },
+  "JETFREIGHT.NS": {
+    "sector": "Industrials",
+    "marketCap": 84.79,
+    "pe": 8.86,
+    "roe": 10.94,
+    "roce": 12.58,
+    "debtToEquity": 0.91
+  },
+  "JGCHEM.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 1998.29,
+    "pe": 22.85,
+    "roe": 16.57,
+    "roce": 19.06,
+    "debtToEquity": 0.02
+  },
+  "JINDALPHOT.NS": {
+    "sector": "Financial Services",
+    "marketCap": 1138.18,
+    "pe": 0,
+    "roe": -10.08,
+    "roce": 0,
+    "debtToEquity": 0.06
+  },
+  "JINDALPOLY.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 2784.38,
+    "pe": 0,
+    "roe": -30.28,
+    "roce": 0,
+    "debtToEquity": 1.21
+  },
+  "JINDALSAW.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 15051.18,
+    "pe": 27.47,
+    "roe": 4.12,
+    "roce": 4.74,
+    "debtToEquity": 0.34
+  },
+  "JINDALSTEL.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 112893.14,
+    "pe": 39.54,
+    "roe": 5.46,
+    "roce": 6.28,
+    "debtToEquity": 0.42
+  },
+  "JINDRILL.NS": {
+    "sector": "Energy",
+    "marketCap": 1462.53,
+    "pe": 11.63,
+    "roe": 6.7,
+    "roce": 7.7,
+    "debtToEquity": 0.03
+  },
+  "JINDWORLD.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 3574.28,
+    "pe": 39.18,
+    "roe": 10.56,
+    "roce": 12.14,
+    "debtToEquity": 0.77
+  },
+  "JIOFIN.NS": {
+    "sector": "Financial Services",
+    "marketCap": 146040.45,
+    "pe": 81.03,
+    "roe": 1.29,
+    "roce": 1.48,
+    "debtToEquity": 0.32
+  },
+  "JISLDVREQS.NS": {
+    "sector": "Industrials",
+    "marketCap": 1293.91,
+    "pe": 0,
+    "roe": -1.1,
+    "roce": 0,
+    "debtToEquity": 0.71
+  },
+  "JISLJALEQS.NS": {
+    "sector": "Industrials",
+    "marketCap": 1841.11,
+    "pe": 0,
+    "roe": -1.1,
+    "roce": 0,
+    "debtToEquity": 0.71
+  },
+  "JITFINFRA.NS": {
+    "sector": "Industrials",
+    "marketCap": 589.82,
+    "pe": 0,
+    "roe": 0,
+    "roce": 0,
+    "debtToEquity": 0
+  },
+  "JKCEMENT.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 38877.52,
+    "pe": 40.58,
+    "roe": 13.62,
+    "roce": 15.66,
+    "debtToEquity": 1.01
+  },
+  "JKIL.NS": {
+    "sector": "Industrials",
+    "marketCap": 3168.49,
+    "pe": 7.85,
+    "roe": 11.98,
+    "roce": 13.78,
+    "debtToEquity": 0.23
+  },
+  "JKIPL.NS": {
+    "sector": "Industrials",
+    "marketCap": 385.32,
+    "pe": 91.25,
+    "roe": 2.25,
+    "roce": 2.59,
+    "debtToEquity": 0.61
+  },
+  "JKLAKSHMI.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 6764.01,
+    "pe": 21.86,
+    "roe": 8.12,
+    "roce": 9.34,
+    "debtToEquity": 0.69
+  },
+  "JKPAPER.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 6389.67,
+    "pe": 17.67,
+    "roe": 6.1,
+    "roce": 7.01,
+    "debtToEquity": 0.43
+  },
+  "JKTYRE.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 11143.83,
+    "pe": 22.25,
+    "roe": 8.65,
+    "roce": 9.95,
+    "debtToEquity": 1.01
+  },
+  "JLHL.NS": {
+    "sector": "Healthcare",
+    "marketCap": 9997.18,
+    "pe": 55.55,
+    "roe": 12.11,
+    "roce": 13.93,
+    "debtToEquity": 0.41
+  },
+  "JMA.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 248.37,
+    "pe": 7.55,
+    "roe": 12.25,
+    "roce": 14.09,
+    "debtToEquity": 0
+  },
+  "JMFINANCIL.NS": {
+    "sector": "Financial Services",
+    "marketCap": 10506.96,
+    "pe": 10.37,
+    "roe": 9.58,
+    "roce": 11.02,
+    "debtToEquity": 0.99
+  },
+  "JNKINDIA.NS": {
+    "sector": "Industrials",
+    "marketCap": 1798.36,
+    "pe": 23.81,
+    "roe": 13.25,
+    "roce": 15.24,
+    "debtToEquity": 0.17
+  },
+  "JNPR.NS": {
+    "sector": "Utilities",
+    "marketCap": 13823.52,
+    "pe": 128.53,
+    "roe": 1.83,
+    "roce": 2.1,
+    "debtToEquity": 2.84
+  },
+  "JOCIL.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 116.79,
+    "pe": 27.34,
+    "roe": 2.03,
+    "roce": 2.33,
+    "debtToEquity": 0
+  },
+  "JPL.NS": {
+    "sector": "Technology",
+    "marketCap": 1280147.3,
+    "pe": 40.35,
+    "roe": 8.75,
+    "roce": 10.06,
+    "debtToEquity": 0.48
+  },
+  "JPOLYINVST.NS": {
+    "sector": "Financial Services",
+    "marketCap": 965.42,
+    "pe": 1.26,
+    "roe": 47.12,
+    "roce": 54.19,
+    "debtToEquity": 0.01
+  },
+  "JPPOWER.NS": {
+    "sector": "Utilities",
+    "marketCap": 8580.53,
+    "pe": 23.19,
+    "roe": 3.79,
+    "roce": 4.36,
+    "debtToEquity": 0.23
+  },
+  "JSFB.NS": {
+    "sector": "Financial Services",
+    "marketCap": 4150.73,
+    "pe": 8.76,
+    "roe": 10.29,
+    "roce": 11.83,
+    "debtToEquity": 0
+  },
+  "JSL.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 57660.01,
+    "pe": 17.31,
+    "roe": 16.9,
+    "roce": 19.43,
+    "debtToEquity": 0.36
+  },
+  "JSLL.NS": {
+    "sector": "Healthcare",
+    "marketCap": 3891.32,
+    "pe": 18.19,
+    "roe": 49.19,
+    "roce": 56.57,
+    "debtToEquity": 0.33
+  },
+  "JSWCEMENT.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 16861.01,
+    "pe": 22.34,
+    "roe": 11.29,
+    "roce": 12.98,
+    "debtToEquity": 0.71
+  },
+  "JSWDULUX.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 12052.24,
+    "pe": 34.33,
+    "roe": 15.34,
+    "roce": 17.64,
+    "debtToEquity": 0.04
+  },
+  "JSWENERGY.NS": {
+    "sector": "Utilities",
+    "marketCap": 90504.96,
+    "pe": 39.92,
+    "roe": 7.78,
+    "roce": 8.95,
+    "debtToEquity": 2.07
+  },
+  "JSWHL.NS": {
+    "sector": "Financial Services",
+    "marketCap": 11994.85,
+    "pe": 59.65,
+    "roe": 0.58,
+    "roce": 0.67,
+    "debtToEquity": 0
+  },
+  "JSWINFRA.NS": {
+    "sector": "Industrials",
+    "marketCap": 77192.12,
+    "pe": 49.38,
+    "roe": 9.88,
+    "roce": 11.36,
+    "debtToEquity": 0.45
+  },
+  "JSWSTEEL.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 319202.71,
+    "pe": 11.19,
+    "roe": 31.93,
+    "roce": 36.72,
+    "debtToEquity": 0.62
+  },
+  "JTEKTINDIA.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 3303.24,
+    "pe": 46.33,
+    "roe": 6.15,
+    "roce": 7.07,
+    "debtToEquity": 0.35
+  },
+  "JTLIND.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 2821.15,
+    "pe": 22.64,
+    "roe": 9.04,
+    "roce": 10.4,
+    "debtToEquity": 0.17
+  },
+  "JUBLCPL.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 2890.94,
+    "pe": 27.12,
+    "roe": 22.33,
+    "roce": 25.68,
+    "debtToEquity": 0.37
+  },
+  "JUBLFOOD.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 27293.49,
+    "pe": 73.98,
+    "roe": 15.94,
+    "roce": 18.33,
+    "debtToEquity": 1.88
+  },
+  "JUBLINGREA.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 9144.47,
+    "pe": 26.23,
+    "roe": 11.03,
+    "roce": 12.68,
+    "debtToEquity": 0.27
+  },
+  "JUBLPHARMA.NS": {
+    "sector": "Healthcare",
+    "marketCap": 17630.87,
+    "pe": 67.22,
+    "roe": 3.82,
+    "roce": 4.39,
+    "debtToEquity": 0.6
+  },
+  "JUNIPER.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 4413.11,
+    "pe": 23.7,
+    "roe": 6.54,
+    "roce": 7.52,
+    "debtToEquity": 0.39
+  },
+  "JUSTDIAL.NS": {
+    "sector": "Communication Services",
+    "marketCap": 5993.83,
+    "pe": 11.68,
+    "roe": 9.59,
+    "roce": 11.03,
+    "debtToEquity": 0.01
+  },
+  "JWL.NS": {
+    "sector": "Industrials",
+    "marketCap": 8660.23,
+    "pe": 53.75,
+    "roe": 5.28,
+    "roce": 6.07,
+    "debtToEquity": 0.49
+  },
+  "JYOTHYLAB.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 7299.49,
+    "pe": 35.84,
+    "roe": 14.0,
+    "roce": 16.1,
+    "debtToEquity": 0.04
+  },
+  "JYOTICNC.NS": {
+    "sector": "Industrials",
+    "marketCap": 27149.77,
+    "pe": 87.97,
+    "roe": 15.56,
+    "roce": 17.89,
+    "debtToEquity": 0.44
+  },
+  "JYOTIRES.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 1175.98,
+    "pe": 17.81,
+    "roe": 23.54,
+    "roce": 27.07,
+    "debtToEquity": 0
+  },
+  "JYOTISTRUC.NS": {
+    "sector": "Industrials",
+    "marketCap": 1292.73,
+    "pe": 18.67,
+    "roe": 14.88,
+    "roce": 17.11,
+    "debtToEquity": 5.02
+  },
+  "KAJARIACER.NS": {
+    "sector": "Industrials",
+    "marketCap": 17672.31,
+    "pe": 29.66,
+    "roe": 19.99,
+    "roce": 22.99,
+    "debtToEquity": 0.13
+  },
+  "KAKATCEM.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 74.97,
+    "pe": 1.97,
+    "roe": -10.38,
+    "roce": 0,
+    "debtToEquity": 0.11
+  },
+  "KALAMANDIR.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 1390.84,
+    "pe": 10.9,
+    "roe": 10.28,
+    "roce": 11.82,
+    "debtToEquity": 0.3
+  },
+  "KALPATARU.NS": {
+    "sector": "Real Estate",
+    "marketCap": 5044.39,
+    "pe": 90.73,
+    "roe": 0.68,
+    "roce": 0.78,
+    "debtToEquity": 2.31
+  },
+  "KALYANIFRG.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 380.23,
+    "pe": 30.66,
+    "roe": 12.87,
+    "roce": 14.8,
+    "debtToEquity": 1.22
+  },
+  "KALYANKJIL.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 71201.34,
+    "pe": 44.51,
+    "roe": 26.74,
+    "roce": 30.75,
+    "debtToEquity": 0.92
+  },
+  "KAMAHOLD.NS": {
+    "sector": "Industrials",
+    "marketCap": 7587.17,
+    "pe": 6.61,
+    "roe": 14.93,
+    "roce": 17.17,
+    "debtToEquity": 0.33
+  },
+  "KAMANWALA.NS": {
+    "sector": "Real Estate",
+    "marketCap": 23.89,
+    "pe": 0,
+    "roe": -1.28,
+    "roce": 0,
+    "debtToEquity": 0.0
+  },
+  "KAMATHOTEL.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 653.63,
+    "pe": 13.19,
+    "roe": 16.07,
+    "roce": 18.48,
+    "debtToEquity": 0.67
+  },
+  "KAMDHENU.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 1086.94,
+    "pe": 12.2,
+    "roe": 22.7,
+    "roce": 26.1,
+    "debtToEquity": 0.02
+  },
+  "KAMOPAINTS.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 137.6,
+    "pe": 0,
+    "roe": -4.48,
+    "roce": 0,
+    "debtToEquity": 0.22
+  },
+  "KANANIIND.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 28.49,
+    "pe": 11.08,
+    "roe": 3.0,
+    "roce": 3.45,
+    "debtToEquity": 0.01
+  },
+  "KANCHI.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 150.41,
+    "pe": 22.63,
+    "roe": 3.1,
+    "roce": 3.56,
+    "debtToEquity": 0.07
+  },
+  "KANCOTEA.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 29.09,
+    "pe": 0,
+    "roe": -16.41,
+    "roce": 0,
+    "debtToEquity": 0.98
+  },
+  "KANOHAR.NS": {
+    "sector": "Industrials",
+    "marketCap": 7635.19,
+    "pe": 41.31,
+    "roe": 23.24,
+    "roce": 26.73,
+    "debtToEquity": 0.04
+  },
+  "KANPRPLA.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 551.41,
+    "pe": 10.04,
+    "roe": 20.45,
+    "roce": 23.52,
+    "debtToEquity": 0.55
+  },
+  "KANSAINER.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 15542.58,
+    "pe": 25.42,
+    "roe": 9.01,
+    "roce": 10.36,
+    "debtToEquity": 0.04
+  },
+  "KAPSTON.NS": {
+    "sector": "Industrials",
+    "marketCap": 2224.59,
+    "pe": 69.95,
+    "roe": 25.15,
+    "roce": 28.92,
+    "debtToEquity": 1.3
+  },
+  "KARMAENG.NS": {
+    "sector": "Utilities",
+    "marketCap": 39.57,
+    "pe": 15.91,
+    "roe": 5.82,
+    "roce": 6.69,
+    "debtToEquity": 0.04
+  },
+  "KARURVYSYA.NS": {
+    "sector": "Financial Services",
+    "marketCap": 31489.19,
+    "pe": 10.65,
+    "roe": 20.99,
+    "roce": 24.14,
+    "debtToEquity": 0
+  },
+  "KAUSHALYA.NS": {
+    "sector": "Industrials",
+    "marketCap": 27.19,
+    "pe": 85.89,
+    "roe": 0.4,
+    "roce": 0.46,
+    "debtToEquity": 0
+  },
+  "KAYNES.NS": {
+    "sector": "Technology",
+    "marketCap": 18127.22,
+    "pe": 69.59,
+    "roe": 5.56,
+    "roce": 6.39,
+    "debtToEquity": 0.37
+  },
+  "KCP.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 1924.79,
+    "pe": 10.87,
+    "roe": 11.62,
+    "roce": 13.36,
+    "debtToEquity": 0.34
+  },
+  "KCPSUGIND.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 306.28,
+    "pe": 3.97,
+    "roe": 15.21,
+    "roce": 17.49,
+    "debtToEquity": 0.14
+  },
+  "KDDL.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 5452.27,
+    "pe": 56.19,
+    "roe": 8.64,
+    "roce": 9.94,
+    "debtToEquity": 0.33
+  },
+  "KDGREEN.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 431.52,
+    "pe": 98.86,
+    "roe": 10.32,
+    "roce": 11.87,
+    "debtToEquity": 0.47
+  },
+  "KEC.NS": {
+    "sector": "Industrials",
+    "marketCap": 8293.46,
+    "pe": 19.62,
+    "roe": 7.2,
+    "roce": 8.28,
+    "debtToEquity": 1.04
+  },
+  "KECL.NS": {
+    "sector": "Industrials",
+    "marketCap": 819.79,
+    "pe": 221.34,
+    "roe": 2.32,
+    "roce": 2.67,
+    "debtToEquity": 0.66
+  },
+  "KEEPLEARN.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 23.67,
+    "pe": 0,
+    "roe": -33.08,
+    "roce": 0,
+    "debtToEquity": 0.36
+  },
+  "KEI.NS": {
+    "sector": "Industrials",
+    "marketCap": 36010.56,
+    "pe": 34.11,
+    "roe": 15.77,
+    "roce": 18.14,
+    "debtToEquity": 0.05
+  },
+  "KELLTONTEC.NS": {
+    "sector": "Technology",
+    "marketCap": 739.9,
+    "pe": 8.34,
+    "roe": 11.53,
+    "roce": 13.26,
+    "debtToEquity": 0.26
+  },
+  "KENNAMET.NS": {
+    "sector": "Industrials",
+    "marketCap": 7579.86,
+    "pe": 27.94,
+    "roe": 31.78,
+    "roce": 36.55,
+    "debtToEquity": 0.0
+  },
+  "KERNEX.NS": {
+    "sector": "Technology",
+    "marketCap": 2574.65,
+    "pe": 8.22,
+    "roe": 94.98,
+    "roce": 109.23,
+    "debtToEquity": 0.73
+  },
+  "KESORAMIND.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 396.41,
+    "pe": 8.23,
+    "roe": 13.6,
+    "roce": 15.64,
+    "debtToEquity": 0.66
+  },
+  "KEYFINSERV.NS": {
+    "sector": "Financial Services",
+    "marketCap": 124.76,
+    "pe": 7.04,
+    "roe": 11.2,
+    "roce": 12.88,
+    "debtToEquity": 0.02
+  },
+  "KFINTECH.NS": {
+    "sector": "Technology",
+    "marketCap": 17064.41,
+    "pe": 49.12,
+    "roe": 22.59,
+    "roce": 25.98,
+    "debtToEquity": 0.05
+  },
+  "KHADIM.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 238.7,
+    "pe": 63.36,
+    "roe": 2.21,
+    "roce": 2.54,
+    "debtToEquity": 1.46
+  },
+  "KHAICHEM.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 454.2,
+    "pe": 8.8,
+    "roe": 16.89,
+    "roce": 19.42,
+    "debtToEquity": 1.33
+  },
+  "KHAITANLTD.NS": {
+    "sector": "Industrials",
+    "marketCap": 63.69,
+    "pe": 6.72,
+    "roe": 26.5,
+    "roce": 30.47,
+    "debtToEquity": 0.08
+  },
+  "KHANDSE.NS": {
+    "sector": "Financial Services",
+    "marketCap": 24.97,
+    "pe": 0,
+    "roe": -0.88,
+    "roce": 0,
+    "debtToEquity": 0.12
+  },
+  "KICL.NS": {
+    "sector": "Financial Services",
+    "marketCap": 1996.04,
+    "pe": 36.25,
+    "roe": 0.51,
+    "roce": 0.59,
+    "debtToEquity": 0
+  },
+  "KILITCH.NS": {
+    "sector": "Healthcare",
+    "marketCap": 707.13,
+    "pe": 29.06,
+    "roe": 8.24,
+    "roce": 9.48,
+    "debtToEquity": 0.34
+  },
+  "KIMS.NS": {
+    "sector": "Healthcare",
+    "marketCap": 31550.89,
+    "pe": 143.91,
+    "roe": 5.77,
+    "roce": 6.64,
+    "debtToEquity": 0.83
+  },
+  "KINGFA.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 8332.07,
+    "pe": 35.98,
+    "roe": 16.58,
+    "roce": 19.07,
+    "debtToEquity": 0.01
+  },
+  "KIOCL.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 18819.01,
+    "pe": 306.58,
+    "roe": 3.61,
+    "roce": 4.15,
+    "debtToEquity": 0.11
+  },
+  "KIRIINDUS.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 3166.51,
+    "pe": 0.53,
+    "roe": 115.1,
+    "roce": 132.36,
+    "debtToEquity": 0.02
+  },
+  "KIRLFER.NS": {
+    "sector": "Industrials",
+    "marketCap": 6103.85,
+    "pe": 17.14,
+    "roe": 9.54,
+    "roce": 10.97,
+    "debtToEquity": 0.32
+  },
+  "KIRLOSBROS.NS": {
+    "sector": "Industrials",
+    "marketCap": 12714.96,
+    "pe": 33.81,
+    "roe": 15.83,
+    "roce": 18.2,
+    "debtToEquity": 0.11
+  },
+  "KIRLOSENG.NS": {
+    "sector": "Industrials",
+    "marketCap": 23825.45,
+    "pe": 46.29,
+    "roe": 14.21,
+    "roce": 16.34,
+    "debtToEquity": 1.5
+  },
+  "KIRLOSIND.NS": {
+    "sector": "Industrials",
+    "marketCap": 3467.32,
+    "pe": 23.29,
+    "roe": 3.7,
+    "roce": 4.25,
+    "debtToEquity": 0.14
+  },
+  "KIRLPNU.NS": {
+    "sector": "Industrials",
+    "marketCap": 8821.69,
+    "pe": 34.13,
+    "roe": 21.19,
+    "roce": 24.37,
+    "debtToEquity": 0.0
+  },
+  "KISSHT.NS": {
+    "sector": "Financial Services",
+    "marketCap": 6706.49,
+    "pe": 14.31,
+    "roe": 13.4,
+    "roce": 15.41,
+    "debtToEquity": 0.95
+  },
+  "KITEX.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 3371.95,
+    "pe": 8.92,
+    "roe": -2.43,
+    "roce": 0,
+    "debtToEquity": 1.05
+  },
+  "KJMCFIN.NS": {
+    "sector": "Financial Services",
+    "marketCap": 30.19,
+    "pe": 3.27,
+    "roe": 6.14,
+    "roce": 7.06,
+    "debtToEquity": 0.12
+  },
+  "KKCL.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 2495.82,
+    "pe": 16.58,
+    "roe": 14.8,
+    "roce": 17.02,
+    "debtToEquity": 0.1
+  },
+  "KMCSHIL.NS": {
+    "sector": "Healthcare",
+    "marketCap": 3034.69,
+    "pe": 49.62,
+    "roe": 28.76,
+    "roce": 33.07,
+    "debtToEquity": 0.37
+  },
+  "KMEW.NS": {
+    "sector": "Industrials",
+    "marketCap": 8979.6,
+    "pe": 120.01,
+    "roe": 26.2,
+    "roce": 30.13,
+    "debtToEquity": 0.33
+  },
+  "KNACK.NS": {
+    "sector": "Consumer Cyclical",
+    "marketCap": 2383.31,
+    "pe": 21.1,
+    "roe": 14.63,
+    "roce": 16.82,
+    "debtToEquity": 0.28
+  },
+  "KNAGRI.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 612.45,
+    "pe": 20.47,
+    "roe": 9.09,
+    "roce": 10.45,
+    "debtToEquity": 0.04
+  },
+  "KNRCON.NS": {
+    "sector": "Industrials",
+    "marketCap": 2789.57,
+    "pe": 7.11,
+    "roe": 7.9,
+    "roce": 9.08,
+    "debtToEquity": 0.23
+  },
+  "KOHINOOR.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 101.13,
+    "pe": 1.17,
+    "roe": 0,
+    "roce": 0,
+    "debtToEquity": 0
+  },
+  "KOKUYOCMLN.NS": {
+    "sector": "Industrials",
+    "marketCap": 670.83,
+    "pe": 39.81,
+    "roe": 5.15,
+    "roce": 5.92,
+    "debtToEquity": 0.03
+  },
+  "KOLTEPATIL.NS": {
+    "sector": "Real Estate",
+    "marketCap": 4188.8,
+    "pe": 29.9,
+    "roe": 11.04,
+    "roce": 12.7,
+    "debtToEquity": 0.7
+  },
+  "KOPRAN.NS": {
+    "sector": "Healthcare",
+    "marketCap": 1382.52,
+    "pe": 34.27,
+    "roe": 7.64,
+    "roce": 8.79,
+    "debtToEquity": 0.39
+  },
+  "KOTAKBANK.NS": {
+    "sector": "Financial Services",
+    "marketCap": 517840.52,
+    "pe": 24.12,
+    "roe": 11.83,
+    "roce": 13.6,
+    "debtToEquity": 0
+  },
+  "KOTARISUG.NS": {
+    "sector": "Consumer Defensive",
+    "marketCap": 198.19,
+    "pe": 14.49,
+    "roe": 4.72,
+    "roce": 5.43,
+    "debtToEquity": 0.0
+  },
+  "KOTHARIPET.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 677.79,
+    "pe": 9.27,
+    "roe": 19.78,
+    "roce": 22.75,
+    "debtToEquity": 0.0
+  },
+  "KOTHARIPRO.NS": {
+    "sector": "Industrials",
+    "marketCap": 341.12,
+    "pe": 5.44,
+    "roe": 1.73,
+    "roce": 1.99,
+    "debtToEquity": 0.09
+  },
+  "KOTIC.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 1168.58,
+    "pe": 0,
+    "roe": -53.14,
+    "roce": 0,
+    "debtToEquity": 0.53
+  },
+  "KOTYARK.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 397.22,
+    "pe": 17.14,
+    "roe": 13.95,
+    "roce": 16.04,
+    "debtToEquity": 0.5
+  },
+  "KOVAI.NS": {
+    "sector": "Healthcare",
+    "marketCap": 7967.61,
+    "pe": 29.43,
+    "roe": 20.77,
+    "roce": 23.89,
+    "debtToEquity": 0.26
+  },
+  "KPEL.NS": {
+    "sector": "Industrials",
+    "marketCap": 1083.28,
+    "pe": 6.19,
+    "roe": 36.21,
+    "roce": 41.64,
+    "debtToEquity": 0.88
+  },
+  "KPIGREEN.NS": {
+    "sector": "Utilities",
+    "marketCap": 6201.99,
+    "pe": 13.72,
+    "roe": 14.63,
+    "roce": 16.82,
+    "debtToEquity": 1.88
+  },
+  "PETRONET.NS": {
+    "sector": "NSE Equity",
+    "marketCap": 51750.0,
+    "pe": 11.17,
+    "roe": 0.0,
+    "roce": 0,
+    "debtToEquity": 0
+  },
+  "PIIND.NS": {
+    "sector": "Basic Materials",
+    "marketCap": 20451.5,
+    "pe": 24.03,
+    "roe": 7.88,
+    "roce": 9.06,
+    "debtToEquity": 0.03
+  },
+  "POLYCAB.NS": {
+    "sector": "Industrials",
+    "marketCap": 111937.35,
+    "pe": 35.9,
+    "roe": 26.77,
+    "roce": 30.79,
+    "debtToEquity": 0.02
+  }
+}

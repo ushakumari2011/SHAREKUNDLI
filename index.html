@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="hi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BharatStock Screener — Live NSE Technical & Fundamental</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <h1>BharatStock Screener</h1>
+        <span id="status-badge" class="badge">Loading JSON...</span>
+      </div>
+      <div class="controls">
+        <input
+          type="text"
+          id="search-input"
+          placeholder="कंपनी का नाम या सिंबल लिखें (जैसे RELIANCE, TCS)..."
+          autocomplete="off"
+        />
+        <select id="sector-filter">
+          <option value="ALL">All Sectors</option>
+        </select>
+        <button type="button" id="btn-show-all" class="btn btn-primary">
+          Show All Stocks
+        </button>
+        <button type="button" id="btn-clear" class="btn btn-ghost">
+          Clear
+        </button>
+      </div>
+    </header>
+
+    <section class="presets-bar">
+      <span class="label">Quick Scans:</span>
+      <button type="button" class="chip" data-preset="bullish_ema">
+        Above 20/50/200 EMA
+      </button>
+      <button type="button" class="chip" data-preset="rsi_oversold">
+        RSI Oversold (&lt;35)
+      </button>
+      <button type="button" class="chip" data-preset="rsi_momentum">
+        RSI Momentum (55–75)
+      </button>
+      <button type="button" class="chip" data-preset="quality_fundamentals">
+        High ROE (&gt;15%) &amp; Low Debt
+      </button>
+      <button type="button" class="chip" data-preset="volume_breakout">
+        Volume Breakout (&gt;1.5x)
+      </button>
+    </section>
+
+    <section class="builder-bar">
+      <form id="rule-form">
+        <select id="rule-field">
+          <option value="cmp">Price (CMP)</option>
+          <option value="ema20">20 EMA</option>
+          <option value="ema50">50 EMA</option>
+          <option value="ema200">200 EMA</option>
+          <option value="rsi">RSI (14)</option>
+          <option value="marketCap">Market Cap (Cr)</option>
+          <option value="pe">P/E Ratio</option>
+          <option value="roe">ROE (%)</option>
+          <option value="roce">ROCE (%)</option>
+          <option value="debtToEquity">Debt / Equity</option>
+          <option value="volume">Volume</option>
+        </select>
+        <select id="rule-op">
+          <option value=">">&gt; (Greater than)</option>
+          <option value=">=">&gt;=</option>
+          <option value="<">&lt; (Less than)</option>
+          <option value="<=">&lt;=</option>
+          <option value="==">==</option>
+        </select>
+        <input
+          type="number"
+          step="any"
+          id="rule-val"
+          placeholder="Value (जैसे 50)"
+          required
+        />
+        <button type="submit" class="btn btn-primary">+ Add Filter</button>
+      </form>
+      <div id="active-rules" class="active-rules"></div>
+    </section>
+
+    <main class="table-wrap">
+      <div class="table-meta">
+        <span id="match-count">0 stocks shown</span>
+        <span class="hint">Auto-refreshes every 1 minute from local JSON</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th data-sort="symbol">Stock</th>
+            <th data-sort="sector">Sector</th>
+            <th data-sort="cmp">CMP (₹)</th>
+            <th data-sort="changePct">Chg %</th>
+            <th data-sort="ema20">20 / 50 EMA</th>
+            <th data-sort="rsi">RSI (14)</th>
+            <th data-sort="volume">Volume</th>
+            <th data-sort="marketCap">M.Cap (Cr)</th>
+            <th data-sort="pe">P/E</th>
+            <th data-sort="roe">ROE %</th>
+            <th data-sort="debtToEquity">D/E</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </main>
+
+    <div id="detail-modal" class="modal" style="display: none">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h2 id="modal-title">Stock Details</h2>
+          <button type="button" id="close-modal" class="btn btn-ghost">
+            ✕
+          </button>
+        </div>
+        <div id="modal-body"></div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
