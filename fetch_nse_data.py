@@ -2,6 +2,7 @@ import yfinance as yf
 import pandas as pd
 import requests
 import json
+import math
 import time
 import os
 from datetime import datetime, timezone, timedelta
@@ -10,6 +11,17 @@ IST = timezone(timedelta(hours=5, minutes=30))
 
 def get_ist_now_str():
     return datetime.now(IST).strftime("%d-%b-%Y %I:%M:%S %p")
+
+def clean_num(val, decimals=2):
+    try:
+        if val is None or pd.isna(val):
+            return None
+        f = float(val)
+        if math.isnan(f) or math.isinf(f):
+            return None
+        return round(f, decimals)
+    except Exception:
+        return None
 
 def get_nse_symbols():
     url = "https://archives.nseindia.com/content/equities/EQUITY_L.csv"
@@ -21,7 +33,8 @@ def get_nse_symbols():
         res.raise_for_status()
         from io import StringIO
         df = pd.read_csv(StringIO(res.text))
-        df = df[df[" SERIES"].str.strip() == "EQ"] if " SERIES" in df.columns else df[df["SERIES"].str.strip() == "EQ"]
+        series_col = " SERIES" if " SERIES" in df.columns else "SERIES"
+        df = df[df[series_col].astype(str).str.strip() == "EQ"]
         symbols = {}
         for _, row in df.iterrows():
             sym = str(row["SYMBOL"]).strip()
@@ -37,8 +50,7 @@ def calculate_rsi(series, period=14):
     gain = (delta.where(delta > 0, 0)).rolling(window=period).mean()
     loss = (-delta.where(delta < 0, 0)).rolling(window=period).mean()
     rs = gain / loss
-    rsi = 100 - (100 / (1 + rs))
-    return rsi
+    return 100 - (100 / (1 + rs))
 
 def update_once():
     start_t = time.time()
@@ -48,7 +60,8 @@ def update_once():
     if os.path.exists("stocks_data.json"):
         try:
             with open("stocks_data.json", "r", encoding="utf-8") as f:
-                old_json = json.load(f)
+                raw_txt = f.read().replace(": NaN", ": null").replace(":NaN", ":null")
+                old_json = json.loads(raw_txt)
                 for item in old_json.get("stocks", []):
                     existing_map[item["symbol"]] = item
         except Exception as e:
@@ -88,20 +101,23 @@ def update_once():
                     close = df["Close"]
                     vol = df["Volume"]
 
-                    cmp = round(float(close.iloc[-1]), 2)
-                    prev_close = float(close.iloc[-2])
-                    chg_pct = round(((cmp - prev_close) / prev_close) * 100, 2) if prev_close else 0.0
+                    cmp = clean_num(close.iloc[-1], 2)
+                    prev_close = clean_num(close.iloc[-2], 2)
+                    if cmp is None:
+                        continue
+                    chg_pct = clean_num(((cmp - prev_close) / prev_close) * 100, 2) if prev_close else 0.0
 
-                    ema20 = round(float(close.ewm(span=20, adjust=False).mean().iloc[-1]), 2)
-                    ema50 = round(float(close.ewm(span=50, adjust=False).mean().iloc[-1]), 2)
-                    ema200 = round(float(close.ewm(span=200, adjust=False).mean().iloc[-1]), 2)
+                    ema20 = clean_num(close.ewm(span=20, adjust=False).mean().iloc[-1], 2)
+                    ema50 = clean_num(close.ewm(span=50, adjust=False).mean().iloc[-1], 2)
+                    ema200 = clean_num(close.ewm(span=200, adjust=False).mean().iloc[-1], 2)
 
                     rsi_series = calculate_rsi(close, 14)
-                    rsi_val = round(float(rsi_series.iloc[-1]), 2) if not pd.isna(rsi_series.iloc[-1]) else None
+                    rsi_val = clean_num(rsi_series.iloc[-1], 2)
 
-                    curr_vol = int(vol.iloc[-1]) if not pd.isna(vol.iloc[-1]) else 0
-                    avg_vol_20 = float(vol.tail(20).mean()) if len(vol) >= 20 else float(vol.mean())
-                    vol_ratio = round(curr_vol / avg_vol_20, 2) if avg_vol_20 > 0 else 0.0
+                    v_last = clean_num(vol.iloc[-1], 0)
+                    curr_vol = int(v_last) if v_last is not None else 0
+                    avg_vol_20 = clean_num(vol.tail(20).mean() if len(vol) >= 20 else vol.mean(), 2)
+                    vol_ratio = clean_num(curr_vol / avg_vol_20, 2) if avg_vol_20 and avg_vol_20 > 0 else 0.0
 
                     old_item = existing_map.get(sym, {})
                     f_data = fund_cache.get(sym, {})
@@ -118,11 +134,11 @@ def update_once():
                         "rsi": rsi_val,
                         "volume": curr_vol,
                         "vol_ratio": vol_ratio,
-                        "mcap": f_data.get("mcap") if f_data.get("mcap") is not None else old_item.get("mcap"),
-                        "pe": f_data.get("pe") if f_data.get("pe") is not None else old_item.get("pe"),
-                        "roe": f_data.get("roe") if f_data.get("roe") is not None else old_item.get("roe"),
-                        "roce": f_data.get("roce") if f_data.get("roce") is not None else old_item.get("roce"),
-                        "de": f_data.get("de") if f_data.get("de") is not None else old_item.get("de"),
+                        "mcap": clean_num(f_data.get("mcap") if f_data.get("mcap") is not None else old_item.get("mcap"), 2),
+                        "pe": clean_num(f_data.get("pe") if f_data.get("pe") is not None else old_item.get("pe"), 2),
+                        "roe": clean_num(f_data.get("roe") if f_data.get("roe") is not None else old_item.get("roe"), 2),
+                        "roce": clean_num(f_data.get("roce") if f_data.get("roce") is not None else old_item.get("roce"), 2),
+                        "de": clean_num(f_data.get("de") if f_data.get("de") is not None else old_item.get("de"), 2),
                     }
                 except Exception:
                     continue
@@ -138,7 +154,7 @@ def update_once():
     }
 
     with open("stocks_data.json", "w", encoding="utf-8") as f:
-        json.dump(output, f, ensure_ascii=False)
+        json.dump(output, f, ensure_ascii=False, allow_nan=False)
 
     elapsed = round(time.time() - start_t, 1)
     print(f"कुल {len(existing_map)} स्टॉक्स अपडेट हो गए ({elapsed} सेकंड लगे) | समय: {output['last_updated']}")
