@@ -151,6 +151,6 @@ def update_once():
 
     elapsed = round(time.time() - start_t, 1)
     print(f"✅ कुल {len(existing_map)} स्टॉक्स अपडेट हो गए ({elapsed} सेकंड लगे)।")
-if _name_ == "_main_":
+if __name__ == "__main__":
     print("डेटा अपडेट शुरू हो रहा है...")
     update_once()
