@@ -2,155 +2,146 @@ import yfinance as yf
 import pandas as pd
 import requests
 import json
-import os
 import time
-import io
-from datetime import datetime
-from concurrent.futures import ThreadPoolExecutor
+import os
+from datetime import datetime, timezone, timedelta
 
-STOCKS_FILE = "stocks_data.json"
-CACHE_FILE = "fundamentals_cache.json"
-NSE_CSV_URL = "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv"
+IST = timezone(timedelta(hours=5, minutes=30))
 
-def load_json(path, default):
-    if os.path.exists(path):
-        try:
-            with open(path, "r", encoding="utf-8") as f:
-                return json.load(f)
-        except Exception:
-            return default
-    return default
-
-def save_json(path, data):
-    tmp = path + ".tmp"
-    with open(tmp, "w", encoding="utf-8") as f:
-        json.dump(data, f, indent=2, ensure_ascii=False)
-    os.replace(tmp, path)
+def get_ist_now_str():
+    return datetime.now(IST).strftime("%d-%b-%Y %I:%M:%S %p")
 
 def get_nse_symbols():
+    url = "https://archives.nseindia.com/content/equities/EQUITY_L.csv"
     headers = {
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-        "Accept": "text/csv,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
     }
     try:
-        res = requests.get(NSE_CSV_URL, headers=headers, timeout=15)
+        res = requests.get(url, headers=headers, timeout=15)
         res.raise_for_status()
-        df = pd.read_csv(io.StringIO(res.text))
-        df.columns = [c.strip().upper() for c in df.columns]
-        if "SERIES" in df.columns:
-            df = df[df["SERIES"].astype(str).str.strip().isin(["EQ", "BE"])]
+        from io import StringIO
+        df = pd.read_csv(StringIO(res.text))
+        df = df[df[" SERIES"].str.strip() == "EQ"] if " SERIES" in df.columns else df[df["SERIES"].str.strip() == "EQ"]
         symbols = {}
         for _, row in df.iterrows():
             sym = str(row["SYMBOL"]).strip()
-            name = str(row.get("NAME OF COMPANY", sym)).strip()
-            if sym and sym != "nan":
-                symbols[sym] = name
+            name = str(row["NAME OF COMPANY"]).strip()
+            symbols[sym] = name
         return symbols
     except Exception as e:
-        print(f"NSE CSV डाउनलोड त्रुटि: {e}")
-        existing = load_json(STOCKS_FILE, [])
-        return {s["symbol"]: s.get("name", s["symbol"]) for s in existing}
+        print(f"NSE लिस्ट लाने में त्रुटि: {e}")
+        return {}
 
-def calc_rsi(series, period=14):
+def calculate_rsi(series, period=14):
     delta = series.diff()
-    gain = delta.clip(lower=0).rolling(window=period).mean()
-    loss = (-delta.clip(upper=0)).rolling(window=period).mean()
-    rs = gain / loss.replace(0, float("nan"))
+    gain = (delta.where(delta > 0, 0)).rolling(window=period).mean()
+    loss = (-delta.where(delta < 0, 0)).rolling(window=period).mean()
+    rs = gain / loss
     rsi = 100 - (100 / (1 + rs))
-    val = rsi.iloc[-1]
-    return round(float(val), 2) if pd.notna(val) else 50.0
-
-def process_batch(batch_syms, name_map, cache, now_str):
-    ns_list = [f"{s}.NS" for s in batch_syms]
-    results = []
-    try:
-        data = yf.download(
-            tickers=" ".join(ns_list),
-            period="1y",
-            interval="1d",
-            group_by="ticker",
-            progress=False,
-            threads=True
-        )
-    except Exception:
-        return results
-
-    for sym in batch_syms:
-        ns = f"{sym}.NS"
-        try:
-            df = data[ns] if len(ns_list) > 1 else data
-            df = df.dropna(subset=["Close"])
-            if df.empty or len(df) < 2:
-                continue
-
-            close = df["Close"]
-            vol = df["Volume"]
-
-            cmp = round(float(close.iloc[-1]), 2)
-            prev = round(float(close.iloc[-2]), 2)
-            chg_pct = round(((cmp - prev) / prev) * 100, 2) if prev > 0 else 0.0
-
-            ema20 = round(float(close.ewm(span=20, adjust=False).mean().iloc[-1]), 2)
-            ema50 = round(float(close.ewm(span=50, adjust=False).mean().iloc[-1]), 2)
-            ema200 = round(float(close.ewm(span=200, adjust=False).mean().iloc[-1]), 2)
-            rsi = calc_rsi(close, 14)
-
-            last_vol = int(vol.iloc[-1]) if pd.notna(vol.iloc[-1]) else 0
-            avg_vol = int(vol.tail(20).mean()) if len(vol) >= 5 else last_vol
-            if last_vol == 0 and avg_vol > 0:
-                last_vol = avg_vol
-
-            f = cache.get(ns, {})
-            results.append({
-                "symbol": sym,
-                "name": name_map.get(sym, sym),
-                "sector": f.get("sector", "NSE Equity"),
-                "cmp": cmp,
-                "changePct": chg_pct,
-                "ema20": ema20,
-                "ema50": ema50,
-                "ema200": ema200,
-                "rsi": rsi,
-                "volume": last_vol,
-                "avgVolume": avg_vol,
-                "marketCap": f.get("marketCap", 0),
-                "pe": f.get("pe", 0),
-                "roe": f.get("roe", 0),
-                "roce": f.get("roce", 0),
-                "debtToEquity": f.get("debtToEquity", 0),
-                "lastUpdated": now_str
-            })
-        except Exception:
-            continue
-    return results
+    return rsi
 
 def update_once():
     start_t = time.time()
-    now_str = datetime.now().strftime("%d-%b-%Y %I:%M:%S %p")
-    print(f"\n[{now_str}] NSE स्टॉक्स डेटा अपडेट शुरू हो रहा है...")
+    print(f"[{get_ist_now_str()}] NSE स्टॉक्स डेटा अपडेट शुरू...")
 
-    name_map = get_nse_symbols()
-    all_syms = list(name_map.keys())
+    existing_map = {}
+    if os.path.exists("stocks_data.json"):
+        try:
+            with open("stocks_data.json", "r", encoding="utf-8") as f:
+                old_json = json.load(f)
+                for item in old_json.get("stocks", []):
+                    existing_map[item["symbol"]] = item
+        except Exception as e:
+            print(f"पुरानी JSON पढ़ने में त्रुटि: {e}")
+
+    fund_cache = {}
+    if os.path.exists("fundamentals_cache.json"):
+        try:
+            with open("fundamentals_cache.json", "r", encoding="utf-8") as f:
+                fund_cache = json.load(f)
+        except Exception as e:
+            print(f"फंडामेंटल कैश पढ़ने में त्रुटि: {e}")
+
+    nse_symbols = get_nse_symbols()
+    if not nse_symbols and existing_map:
+        nse_symbols = {sym: data.get("name", sym) for sym, data in existing_map.items()}
+
+    all_syms = list(nse_symbols.keys())
     if not all_syms:
-        print("कोई सिंबल नहीं मिला। इंटरनेट कनेक्शन जाँचें।")
+        print("कोई स्टॉक सिंबल नहीं मिला।")
         return
-
-    cache = load_json(CACHE_FILE, {})
-    existing_map = {s["symbol"]: s for s in load_json(STOCKS_FILE, [])}
 
     batch_size = 150
     for i in range(0, len(all_syms), batch_size):
         batch = all_syms[i:i + batch_size]
-        updated_items = process_batch(batch, name_map, cache, now_str)
-        for item in updated_items:
-            existing_map[item["symbol"]] = item
+        tickers = [f"{s}.NS" for s in batch]
+        try:
+            data = yf.download(tickers, period="1y", interval="1d", group_by="ticker", progress=False, threads=True)
+            for sym in batch:
+                t_name = f"{sym}.NS"
+                try:
+                    df = data[t_name] if len(batch) > 1 else data
+                    df = df.dropna(subset=["Close"])
+                    if len(df) < 2:
+                        continue
 
-        # हर बैच के बाद तुरंत फ़ाइल सेव करें ताकि वेबसाइट पर साथ-साथ दिखे
-        save_json(STOCKS_FILE, list(existing_map.values()))
-        print(f"  ✔ {min(i + batch_size, len(all_syms))}/{len(all_syms)} स्टॉक्स प्रोसेस हुए...")
+                    close = df["Close"]
+                    vol = df["Volume"]
+
+                    cmp = round(float(close.iloc[-1]), 2)
+                    prev_close = float(close.iloc[-2])
+                    chg_pct = round(((cmp - prev_close) / prev_close) * 100, 2) if prev_close else 0.0
+
+                    ema20 = round(float(close.ewm(span=20, adjust=False).mean().iloc[-1]), 2)
+                    ema50 = round(float(close.ewm(span=50, adjust=False).mean().iloc[-1]), 2)
+                    ema200 = round(float(close.ewm(span=200, adjust=False).mean().iloc[-1]), 2)
+
+                    rsi_series = calculate_rsi(close, 14)
+                    rsi_val = round(float(rsi_series.iloc[-1]), 2) if not pd.isna(rsi_series.iloc[-1]) else None
+
+                    curr_vol = int(vol.iloc[-1]) if not pd.isna(vol.iloc[-1]) else 0
+                    avg_vol_20 = float(vol.tail(20).mean()) if len(vol) >= 20 else float(vol.mean())
+                    vol_ratio = round(curr_vol / avg_vol_20, 2) if avg_vol_20 > 0 else 0.0
+
+                    old_item = existing_map.get(sym, {})
+                    f_data = fund_cache.get(sym, {})
+
+                    existing_map[sym] = {
+                        "symbol": sym,
+                        "name": nse_symbols.get(sym, old_item.get("name", sym)),
+                        "sector": f_data.get("sector") or old_item.get("sector", "Other"),
+                        "cmp": cmp,
+                        "chg_pct": chg_pct,
+                        "ema20": ema20,
+                        "ema50": ema50,
+                        "ema200": ema200,
+                        "rsi": rsi_val,
+                        "volume": curr_vol,
+                        "vol_ratio": vol_ratio,
+                        "mcap": f_data.get("mcap") if f_data.get("mcap") is not None else old_item.get("mcap"),
+                        "pe": f_data.get("pe") if f_data.get("pe") is not None else old_item.get("pe"),
+                        "roe": f_data.get("roe") if f_data.get("roe") is not None else old_item.get("roe"),
+                        "roce": f_data.get("roce") if f_data.get("roce") is not None else old_item.get("roce"),
+                        "de": f_data.get("de") if f_data.get("de") is not None else old_item.get("de"),
+                    }
+                except Exception:
+                    continue
+        except Exception as e:
+            print(f"बैच {i} में त्रुटि: {e}")
+
+        print(f"प्रगति: {min(i + batch_size, len(all_syms))}/{len(all_syms)} स्टॉक्स प्रोसेस हुए...")
+
+    output = {
+        "last_updated": get_ist_now_str(),
+        "total_stocks": len(existing_map),
+        "stocks": sorted(existing_map.values(), key=lambda x: x.get("mcap") or 0, reverse=True)
+    }
+
+    with open("stocks_data.json", "w", encoding="utf-8") as f:
+        json.dump(output, f, ensure_ascii=False)
 
     elapsed = round(time.time() - start_t, 1)
-    print(f"✅ कुल {len(existing_map)} स्टॉक्स अपडेट हो गए ({elapsed} सेकंड लगे)।")
+    print(f"कुल {len(existing_map)} स्टॉक्स अपडेट हो गए ({elapsed} सेकंड लगे) | समय: {output['last_updated']}")
+
 if __name__ == "__main__":
-    print("डेटा अपडेट शुरू हो रहा है...")
     update_once()
