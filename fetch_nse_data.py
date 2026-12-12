@@ -151,21 +151,6 @@ def update_once():
 
     elapsed = round(time.time() - start_t, 1)
     print(f"✅ कुल {len(existing_map)} स्टॉक्स अपडेट हो गए ({elapsed} सेकंड लगे)।")
-
-if __name__ == "__main__":
-    print("ऑटो-अपडेट चालू है (रोकने के लिए Ctrl + C दबाएं)...")
-    while True:
-        try:
-            update_once()
-        except KeyboardInterrupt:
-            print("\nयूज़र द्वारा अपडेट रोका गया।")
-            break
-        except Exception as e:
-            print(f"त्रुटि: {e}")
-
-        print("अगला अपडेट 60 सेकंड (1 मिनट) बाद होगा...")
-        try:
-            time.sleep(60)
-        except KeyboardInterrupt:
-            print("\nयूज़र द्वारा अपडेट रोका गया।")
-            break
+if _name_ == "_main_":
+    print("डेटा अपडेट शुरू हो रहा है...")
+    update_once()
