@@ -189,7 +189,7 @@ input:focus, select:focus {
   background: var(--bg-input);
   color: var(--text-main);
   border: 1px solid var(--border-strong);
-  padding: 6px 12px;
+  padding: 5px 11px;
   border-radius: 20px;
   font-size: 12px;
   cursor: pointer;
@@ -242,6 +242,11 @@ input:focus, select:focus {
   align-items: center;
   gap: 6px;
   transition: transform 0.1s, background 0.15s;
+}
+
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 12px;
 }
 
 .btn:active {
@@ -472,8 +477,8 @@ tbody tr:hover {
   border-radius: 14px;
   padding: 20px;
   width: 100%;
-  max-width: 860px;
-  max-height: 92vh;
+  max-width: 900px;
+  max-height: 94vh;
   overflow-y: auto;
   box-shadow: var(--shadow);
 }
@@ -522,22 +527,24 @@ tbody tr:hover {
   align-items: center;
   gap: 8px;
   margin-bottom: 8px;
-  font-size: 12px;
 }
 
-.chart-label {
-  font-weight: 600;
-  color: var(--accent);
+.chart-tabs, .tf-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 
 .ohlc-readout {
   color: var(--text-muted);
   font-family: monospace;
+  font-size: 12px;
+  margin-bottom: 8px;
 }
 
 .chart-box {
   width: 100%;
-  height: 310px;
+  height: 360px;
 }
 
 .modal-grid {
