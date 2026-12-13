@@ -602,5 +602,5 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   loadStocksData();
-  setInterval(loadStocksData, 60000);
+  setInterval(loadStocksData,1200000 );
 });
