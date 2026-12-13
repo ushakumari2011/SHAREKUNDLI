@@ -573,7 +573,7 @@ tbody tr:hover {
   border-radius: 14px;
   padding: 20px;
   width: 100%;
-  max-width: 900px;
+  max-width: 960px;
   max-height: 94vh;
   overflow-y: auto;
   box-shadow: var(--shadow);
@@ -608,7 +608,7 @@ tbody tr:hover {
   gap: 8px;
 }
 
-.chart-section {
+.chart-section, .financials-section {
   background: var(--bg-input);
   border: 1px solid var(--border-color);
   border-radius: 10px;
@@ -622,7 +622,6 @@ tbody tr:hover {
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-  margin-bottom: 8px;
 }
 
 .chart-tabs, .tf-buttons {
@@ -642,6 +641,39 @@ tbody tr:hover {
 .chart-box {
   width: 100%;
   height: 360px;
+}
+
+.fin-block {
+  margin-bottom: 18px;
+}
+
+.fin-block h3 {
+  font-size: 14px;
+  color: var(--accent);
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 4px;
+}
+
+.fin-summary {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--text-muted);
+  background: var(--bg-card);
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+}
+
+.fin-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+}
+
+.fin-table th, .fin-table td {
+  padding: 8px 10px;
+  font-size: 12px;
 }
 
 .modal-grid {
