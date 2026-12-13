@@ -1,3 +1,4 @@
+/* 1. Default Dark Theme */
 :root {
   --bg-main: #090d16;
   --bg-card: #111827;
@@ -9,6 +10,7 @@
   --text-muted: #94a3b8;
   --accent: #0ea5e9;
   --accent-hover: #0284c7;
+  --logo-grad: linear-gradient(135deg, #0ea5e9, #10b981);
   --scan-btn: #10b981;
   --scan-btn-hover: #059669;
   --pos-bg: rgba(16, 185, 129, 0.14);
@@ -18,6 +20,7 @@
   --shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
 }
 
+/* 2. Clean White (Light) Theme */
 [data-theme="light"] {
   --bg-main: #f1f5f9;
   --bg-card: #ffffff;
@@ -29,6 +32,7 @@
   --text-muted: #475569;
   --accent: #0284c7;
   --accent-hover: #0369a1;
+  --logo-grad: linear-gradient(135deg, #0284c7, #10b981);
   --scan-btn: #059669;
   --scan-btn-hover: #047857;
   --pos-bg: rgba(16, 185, 129, 0.16);
@@ -36,6 +40,66 @@
   --neg-bg: rgba(239, 68, 68, 0.14);
   --neg-text: #b91c1c;
   --shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+}
+
+/* 3. Classic Black & White Monochrome Theme */
+[data-theme="bw"] {
+  --bg-main: #000000;
+  --bg-card: #0a0a0a;
+  --bg-input: #141414;
+  --bg-hover: #262626;
+  --border-color: #2e2e2e;
+  --border-strong: #525252;
+  --text-main: #ffffff;
+  --text-muted: #a3a3a3;
+  --accent: #ffffff;
+  --accent-hover: #d4d4d4;
+  --logo-grad: linear-gradient(135deg, #ffffff, #737373);
+  --scan-btn: #e5e5e5;
+  --scan-btn-hover: #ffffff;
+  --pos-bg: rgba(255, 255, 255, 0.15);
+  --pos-text: #ffffff;
+  --neg-bg: rgba(115, 115, 115, 0.25);
+  --neg-text: #d4d4d4;
+  --shadow: 0 8px 24px rgba(255, 255, 255, 0.06);
+}
+
+[data-theme="bw"] .btn-primary,
+[data-theme="bw"] .btn-scan,
+[data-theme="bw"] .chip.active,
+[data-theme="bw"] .chip:hover {
+  color: #000000;
+}
+
+/* 4. Colorful Vibrant Theme */
+[data-theme="colorful"] {
+  --bg-main: #130926;
+  --bg-card: #1e1138;
+  --bg-input: #28174b;
+  --bg-hover: #372066;
+  --border-color: #3d2473;
+  --border-strong: #6d28d9;
+  --text-main: #fdf4ff;
+  --text-muted: #c4b5fd;
+  --accent: #ec4899;
+  --accent-hover: #db2777;
+  --logo-grad: linear-gradient(135deg, #f59e0b, #ec4899, #8b5cf6);
+  --scan-btn: #06b6d4;
+  --scan-btn-hover: #0891b2;
+  --pos-bg: rgba(16, 185, 129, 0.22);
+  --pos-text: #6ee7b7;
+  --neg-bg: rgba(244, 63, 94, 0.22);
+  --neg-text: #fda4af;
+  --shadow: 0 12px 30px rgba(139, 92, 246, 0.25);
+}
+
+[data-theme="colorful"] .topbar {
+  background: linear-gradient(135deg, #1e1138 0%, #2e1065 55%, #4c1d95 100%);
+  border-color: #7c3aed;
+}
+
+[data-theme="colorful"] .filter-panel {
+  border-color: #5b21b6;
 }
 
 * {
@@ -49,7 +113,7 @@ body {
   background: var(--bg-main);
   color: var(--text-main);
   padding: 16px;
-  transition: background 0.2s, color 0.2s;
+  transition: background 0.25s, color 0.25s;
 }
 
 .topbar {
@@ -75,7 +139,7 @@ body {
 .logo-box {
   width: 40px;
   height: 40px;
-  background: linear-gradient(135deg, #0ea5e9, #10b981);
+  background: var(--logo-grad);
   border-radius: 10px;
   display: flex;
   align-items: center;
@@ -113,7 +177,40 @@ body {
 
 .live-badge {
   color: var(--pos-text);
-  border-color: rgba(16, 185, 129, 0.35);
+  border-color: var(--border-strong);
+}
+
+.theme-picker-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-strong);
+  padding: 4px 10px;
+  border-radius: 10px;
+}
+
+.theme-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.theme-select {
+  border: none;
+  background: transparent;
+  color: var(--text-main);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 6px;
+  cursor: pointer;
+  width: auto;
+}
+
+.theme-select option {
+  background: var(--bg-card);
+  color: var(--text-main);
 }
 
 .filter-panel {
@@ -202,6 +299,11 @@ input:focus, select:focus {
   color: #fff;
 }
 
+.tf-divider {
+  border-left: 1px solid var(--border-strong);
+  margin: 0 2px;
+}
+
 .builder-row {
   display: flex;
   flex-wrap: wrap;
@@ -256,7 +358,6 @@ input:focus, select:focus {
 .btn-scan {
   background: var(--scan-btn);
   color: #fff;
-  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
 }
 
 .btn-scan:hover {
@@ -280,12 +381,6 @@ input:focus, select:focus {
 
 .btn-secondary:hover {
   background: var(--bg-hover);
-}
-
-.btn-ghost {
-  background: var(--bg-input);
-  color: var(--text-main);
-  border: 1px solid var(--border-strong);
 }
 
 .btn-danger {
@@ -352,8 +447,9 @@ input:focus, select:focus {
 }
 
 .count-pill {
-  background: rgba(14, 165, 233, 0.16);
+  background: var(--bg-input);
   color: var(--accent);
+  border: 1px solid var(--border-strong);
   padding: 4px 10px;
   border-radius: 20px;
   font-weight: 700;
@@ -449,9 +545,9 @@ tbody tr:hover {
 }
 
 .btn-mini-chart {
-  background: rgba(14, 165, 233, 0.15);
+  background: var(--bg-input);
   color: var(--accent);
-  border: 1px solid rgba(14, 165, 233, 0.35);
+  border: 1px solid var(--border-strong);
   padding: 4px 10px;
   border-radius: 6px;
   font-size: 12px;
@@ -532,6 +628,7 @@ tbody tr:hover {
 .chart-tabs, .tf-buttons {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 6px;
 }
 
