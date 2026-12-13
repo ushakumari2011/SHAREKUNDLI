@@ -1,5 +1,9 @@
 let allStocks = [];
 let activeChart = null;
+let currentModalStock = null;
+let currentHistoryRaw = [];
+let currentChartMode = "NSE"; // "NSE" or "TV"
+let currentTF = "1D";
 
 const state = {
   search: "",
@@ -247,7 +251,53 @@ function renderRules() {
     .join("");
 }
 
-function renderCandlestickChart(s) {
+function aggregateCandles(raw, tf) {
+  if (tf === "1D") {
+    return raw.map((d) => ({
+      time: d[0],
+      open: Number(d[1]),
+      high: Number(d[2]),
+      low: Number(d[3]),
+      close: Number(d[4]),
+    }));
+  }
+
+  const groups = new Map();
+  for (const d of raw) {
+    const dt = new Date(d[0]);
+    if (Number.isNaN(dt.getTime())) continue;
+    let key = d[0];
+    if (tf === "1W") {
+      const day = dt.getUTCDay();
+      const diff = dt.getUTCDate() - day + (day === 0 ? -6 : 1);
+      const mon = new Date(Date.UTC(dt.getUTCFullYear(), dt.getUTCMonth(), diff));
+      key = mon.toISOString().slice(0, 10);
+    } else if (tf === "1M") {
+      key = `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, "0")}-01`;
+    } else if (tf === "3M") {
+      const qMonth = Math.floor(dt.getUTCMonth() / 3) * 3 + 1;
+      key = `${dt.getUTCFullYear()}-${String(qMonth).padStart(2, "0")}-01`;
+    }
+
+    if (!groups.has(key)) {
+      groups.set(key, {
+        time: key,
+        open: Number(d[1]),
+        high: Number(d[2]),
+        low: Number(d[3]),
+        close: Number(d[4]),
+      });
+    } else {
+      const g = groups.get(key);
+      g.high = Math.max(g.high, Number(d[2]));
+      g.low = Math.min(g.low, Number(d[3]));
+      g.close = Number(d[4]);
+    }
+  }
+  return Array.from(groups.values());
+}
+
+function drawNSEChart() {
   const container = document.getElementById("tv-chart-container");
   const readout = document.getElementById("chart-ohlc-readout");
   container.innerHTML = "";
@@ -257,19 +307,18 @@ function renderCandlestickChart(s) {
     activeChart = null;
   }
 
-  if (!s.history || !s.history.length || typeof LightweightCharts === "undefined") {
+  if (!currentHistoryRaw.length || typeof LightweightCharts === "undefined") {
     container.innerHTML = `
       <div style="display:flex; align-items:center; justify-content:center; height:100%; color:var(--text-muted); text-align:center; padding:20px;">
-        इस स्टॉक का कैंडलस्टिक इतिहास अगले ऑटो-अपडेट में उपलब्ध होगा। तब तक ऊपर <b>TradingView ↗</b> बटन से लाइव चार्ट देखें।
+        इस स्टॉक का पूरा इतिहास अभी लोड नहीं हुआ है। ऊपर <b>⚡ Live Chart (1m–3M)</b> पर क्लिक करके लाइव चार्ट देखें।
       </div>`;
     return;
   }
 
   const isLight = document.documentElement.getAttribute("data-theme") === "light";
-
   const chart = LightweightCharts.createChart(container, {
-    width: container.clientWidth,
-    height: 310,
+    width: container.clientWidth || 800,
+    height: 360,
     layout: {
       background: { color: isLight ? "#f8fafc" : "#0f172a" },
       textColor: isLight ? "#334155" : "#cbd5e1",
@@ -278,9 +327,7 @@ function renderCandlestickChart(s) {
       vertLines: { color: isLight ? "#e2e8f0" : "#1e293b" },
       horzLines: { color: isLight ? "#e2e8f0" : "#1e293b" },
     },
-    timeScale: {
-      borderColor: isLight ? "#cbd5e1" : "#334155",
-    },
+    timeScale: { borderColor: isLight ? "#cbd5e1" : "#334155" },
   });
 
   const candleSeries = chart.addCandlestickSeries({
@@ -291,26 +338,66 @@ function renderCandlestickChart(s) {
     wickDownColor: "#ef4444",
   });
 
-  const formattedData = s.history.map((item) => ({
-    time: item[0],
-    open: Number(item[1]),
-    high: Number(item[2]),
-    low: Number(item[3]),
-    close: Number(item[4]),
-  }));
-
-  candleSeries.setData(formattedData);
+  const candles = aggregateCandles(currentHistoryRaw, currentTF);
+  candleSeries.setData(candles);
   chart.timeScale().fitContent();
+
+  const firstDate = candles[0]?.time || "";
+  const lastDate = candles[candles.length - 1]?.time || "";
+  readout.textContent = `NSE ${currentTF} Chart (${firstDate} से ${lastDate} तक • कुल ${candles.length} कैंडल्स)`;
 
   chart.subscribeCrosshairMove((param) => {
     if (!param || !param.time || !param.seriesData) return;
     const data = param.seriesData.get(candleSeries);
     if (data) {
-      readout.textContent = `${param.time} | O: ₹${data.open}  H: ₹${data.high}  L: ₹${data.low}  C: ₹${data.close}`;
+      readout.textContent = `${param.time} (${currentTF}) | O: ₹${data.open}  H: ₹${data.high}  L: ₹${data.low}  C: ₹${data.close}`;
     }
   });
 
   activeChart = chart;
+}
+
+function drawTradingViewLive(symbol) {
+  const container = document.getElementById("tv-chart-container");
+  const readout = document.getElementById("chart-ohlc-readout");
+  if (activeChart) {
+    activeChart.remove();
+    activeChart = null;
+  }
+  const isLight = document.documentElement.getAttribute("data-theme") === "light";
+  const theme = isLight ? "light" : "dark";
+  readout.textContent = `TradingView Live Chart — ऊपर चार्ट टूलबार से 1m, 5m, 15m, 1H, 1D, 1W, 1M चुनें`;
+
+  container.innerHTML = `
+    <iframe
+      src="https://s.tradingview.com/widgetembed/?frameElementId=tv_embed&symbol=BSE%3A${encodeURIComponent(symbol)}&interval=15&hidesidetoolbar=0&symboledit=1&saveimage=0&toolbarbg=f1f3f6&studies=MASimple%40tv-basicstudies&theme=${theme}&style=1&timezone=Asia%2FKolkata&withdateranges=1&showpopupbutton=1"
+      style="width:100%; height:360px; border:none; border-radius:8px;"
+      allowtransparency="true"
+      scrolling="no"
+    ></iframe>`;
+}
+
+async function renderCandlestickChart(s) {
+  currentModalStock = s;
+  const readout = document.getElementById("chart-ohlc-readout");
+  readout.textContent = `${s.symbol} का लिस्टिंग से अब तक का डेटा लोड हो रहा है...`;
+
+  try {
+    const res = await fetch(`charts/${encodeURIComponent(s.symbol)}.json?t=${Date.now()}`);
+    if (res.ok) {
+      currentHistoryRaw = await res.json();
+    } else {
+      currentHistoryRaw = s.history || [];
+    }
+  } catch {
+    currentHistoryRaw = s.history || [];
+  }
+
+  if (currentChartMode === "NSE") {
+    drawNSEChart();
+  } else {
+    drawTradingViewLive(s.symbol);
+  }
 }
 
 function showModal(symbol) {
@@ -369,9 +456,45 @@ document.addEventListener("DOMContentLoaded", () => {
     const isLight = html.getAttribute("data-theme") === "light";
     html.setAttribute("data-theme", isLight ? "dark" : "light");
     themeBtn.textContent = isLight ? "☀️ Light Mode" : "🌙 Dark Mode";
+    if (document.getElementById("detail-modal").style.display === "flex" && currentModalStock) {
+      if (currentChartMode === "NSE") drawNSEChart();
+      else drawTradingViewLive(currentModalStock.symbol);
+    }
   });
 
-  // Enter दबाने पर भी Run Scan चले
+  // Chart Mode Tabs
+  document.getElementById("tab-nse-chart").addEventListener("click", () => {
+    currentChartMode = "NSE";
+    document.getElementById("tab-nse-chart").className = "btn btn-primary btn-sm";
+    document.getElementById("tab-tv-live").className = "btn btn-secondary btn-sm";
+    document.getElementById("nse-tf-buttons").style.display = "flex";
+    drawNSEChart();
+  });
+
+  document.getElementById("tab-tv-live").addEventListener("click", () => {
+    currentChartMode = "TV";
+    document.getElementById("tab-tv-live").className = "btn btn-primary btn-sm";
+    document.getElementById("tab-nse-chart").className = "btn btn-secondary btn-sm";
+    document.getElementById("nse-tf-buttons").style.display = "none";
+    if (currentModalStock) drawTradingViewLive(currentModalStock.symbol);
+  });
+
+  // NSE Timeframe Buttons (1D, 1W, 1M, 3M, ALL)
+  document.querySelectorAll("#nse-tf-buttons .chip").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#nse-tf-buttons .chip").forEach((c) => c.classList.remove("active"));
+      btn.classList.add("active");
+      const tf = btn.getAttribute("data-tf");
+      if (tf) {
+        currentTF = tf;
+        drawNSEChart();
+      } else if (activeChart) {
+        activeChart.timeScale().fitContent();
+      }
+    });
+  });
+
+  // Enter दबाने पर Run Scan चले
   document.getElementById("search-input").addEventListener("keydown", (e) => {
     if (e.key === "Enter") {
       e.preventDefault();
@@ -379,10 +502,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // मुख्य Run Scan / Search बटन
   document.getElementById("btn-run-scan").addEventListener("click", runScan);
 
-  // Show All Stocks बटन
   document.getElementById("btn-show-all").addEventListener("click", () => {
     state.showAll = !state.showAll;
     state.scanned = state.showAll;
@@ -392,7 +513,6 @@ document.addEventListener("DOMContentLoaded", () => {
     applyFilters();
   });
 
-  // Reset बटन
   document.getElementById("btn-clear").addEventListener("click", () => {
     state.search = "";
     state.sector = "ALL";
@@ -407,18 +527,17 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("pattern-filter").value = "ALL";
     document.getElementById("btn-show-all").textContent = "📋 Show All Stocks";
     document
-      .querySelectorAll(".chip")
+      .querySelectorAll(".presets-bar .chip")
       .forEach((c) => c.classList.remove("active"));
     renderRules();
     renderTable([]);
   });
 
-  // Quick Presets (चुनने के बाद Run Scan दबाने या सीधे स्कैन करने दोनों के लिए तैयार)
-  document.querySelectorAll(".chip[data-preset]").forEach((btn) => {
+  document.querySelectorAll(".presets-bar .chip[data-preset]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const key = btn.getAttribute("data-preset");
       document
-        .querySelectorAll(".chip")
+        .querySelectorAll(".presets-bar .chip")
         .forEach((c) => c.classList.remove("active"));
       if (state.activePreset === key) {
         state.activePreset = null;
@@ -432,7 +551,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Custom Filter Rule जोड़ना
   document.getElementById("rule-form").addEventListener("submit", (e) => {
     e.preventDefault();
     const field = document.getElementById("rule-field").value;
@@ -455,7 +573,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // कॉलम सॉर्टिंग
   document.querySelectorAll("th[data-sort]").forEach((th) => {
     th.addEventListener("click", () => {
       const key = th.getAttribute("data-sort");
@@ -469,7 +586,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // स्टॉक पर क्लिक करने पर चार्ट मोडल खोलना
   document.getElementById("rows").addEventListener("click", (e) => {
     const tr = e.target.closest("tr[data-symbol]");
     if (tr) showModal(tr.getAttribute("data-symbol"));
