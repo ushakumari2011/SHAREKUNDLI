@@ -1,123 +1,194 @@
 <!doctype html>
-<html lang="hi">
+<html lang="hi" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>BharatStock Screener — Live NSE Technical & Fundamental</title>
     <link rel="stylesheet" href="style.css" />
+    <script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
   </head>
   <body>
     <header class="topbar">
       <div class="brand">
-        <h1>BharatStock Screener</h1>
-        <span id="status-badge" class="badge">Loading JSON...</span>
+        <div class="logo-box">📈</div>
+        <div>
+          <h1>BharatStock Screener</h1>
+          <div class="sub-brand">NSE Live Technical, Pattern & Fundamental Analytics</div>
+        </div>
       </div>
-      <div class="controls">
-        <input
-          type="text"
-          id="search-input"
-          placeholder="कंपनी का नाम या सिंबल लिखें (जैसे RELIANCE, TCS)..."
-          autocomplete="off"
-        />
-        <select id="sector-filter">
-          <option value="ALL">All Sectors</option>
-        </select>
-        <button type="button" id="btn-show-all" class="btn btn-primary">
-          Show All Stocks
-        </button>
-        <button type="button" id="btn-clear" class="btn btn-ghost">
-          Clear
+
+      <div class="header-right">
+        <span id="status-badge" class="badge live-badge">● Loading NSE Data...</span>
+        <button type="button" id="btn-theme" class="btn btn-ghost" title="Dark / Light Mode बदलें">
+          ☀️ Light Mode
         </button>
       </div>
     </header>
 
-    <section class="presets-bar">
-      <span class="label">Quick Scans:</span>
-      <button type="button" class="chip" data-preset="bullish_ema">
-        Above 20/50/200 EMA
-      </button>
-      <button type="button" class="chip" data-preset="rsi_oversold">
-        RSI Oversold (&lt;35)
-      </button>
-      <button type="button" class="chip" data-preset="rsi_momentum">
-        RSI Momentum (55–75)
-      </button>
-      <button type="button" class="chip" data-preset="quality_fundamentals">
-        High ROE (&gt;15%) &amp; Low Debt
-      </button>
-      <button type="button" class="chip" data-preset="volume_breakout">
-        Volume Breakout (&gt;1.5x)
-      </button>
-    </section>
+    <section class="filter-panel">
+      <div class="controls-grid">
+        <div class="field-group search-group">
+          <label for="search-input">Stock / Company Search</label>
+          <input
+            type="text"
+            id="search-input"
+            placeholder="नाम या सिंबल लिखें (जैसे RELIANCE, TCS, TATA)..."
+            autocomplete="off"
+          />
+        </div>
 
-    <section class="builder-bar">
-      <form id="rule-form">
-        <select id="rule-field">
-          <option value="cmp">Price (CMP)</option>
-          <option value="ema20">20 EMA</option>
-          <option value="ema50">50 EMA</option>
-          <option value="ema200">200 EMA</option>
-          <option value="rsi">RSI (14)</option>
-          <option value="marketCap">Market Cap (Cr)</option>
-          <option value="pe">P/E Ratio</option>
-          <option value="roe">ROE (%)</option>
-          <option value="roce">ROCE (%)</option>
-          <option value="debtToEquity">Debt / Equity</option>
-          <option value="volume">Volume</option>
-        </select>
-        <select id="rule-op">
-          <option value=">">&gt; (Greater than)</option>
-          <option value=">=">&gt;=</option>
-          <option value="<">&lt; (Less than)</option>
-          <option value="<=">&lt;=</option>
-          <option value="==">==</option>
-        </select>
-        <input
-          type="number"
-          step="any"
-          id="rule-val"
-          placeholder="Value (जैसे 50)"
-          required
-        />
-        <button type="submit" class="btn btn-primary">+ Add Filter</button>
-      </form>
+        <div class="field-group">
+          <label for="sector-filter">Sector</label>
+          <select id="sector-filter">
+            <option value="ALL">All Sectors</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="pattern-filter">Candlestick Pattern</label>
+          <select id="pattern-filter">
+            <option value="ALL">All Patterns</option>
+            <option value="ANY_BULLISH">🟢 Any Bullish Pattern</option>
+            <option value="ANY_BEARISH">🔴 Any Bearish Pattern</option>
+            <option value="Bullish Engulfing">🟢 Bullish Engulfing</option>
+            <option value="Hammer">🟢 Hammer</option>
+            <option value="Morning Star">🟢 Morning Star</option>
+            <option value="Piercing Line">🟢 Piercing Line</option>
+            <option value="Bearish Engulfing">🔴 Bearish Engulfing</option>
+            <option value="Shooting Star">🔴 Shooting Star</option>
+            <option value="Evening Star">🔴 Evening Star</option>
+            <option value="Dark Cloud Cover">🔴 Dark Cloud Cover</option>
+            <option value="Doji">🟡 Doji (Indecision)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="presets-bar">
+        <span class="label">⚡ Quick Scans:</span>
+        <button type="button" class="chip" data-preset="bullish_ema">
+          Above 20/50/200 EMA
+        </button>
+        <button type="button" class="chip" data-preset="rsi_oversold">
+          RSI Oversold (&lt;35)
+        </button>
+        <button type="button" class="chip" data-preset="rsi_momentum">
+          RSI Momentum (55–75)
+        </button>
+        <button type="button" class="chip" data-preset="quality_fundamentals">
+          High ROE (&gt;15%) &amp; Low Debt
+        </button>
+        <button type="button" class="chip" data-preset="volume_breakout">
+          Volume Breakout (&gt;1.5x)
+        </button>
+      </div>
+
+      <div class="builder-row">
+        <form id="rule-form" class="rule-form">
+          <select id="rule-field">
+            <option value="cmp">Price (CMP)</option>
+            <option value="ema20">20 EMA</option>
+            <option value="ema50">50 EMA</option>
+            <option value="ema200">200 EMA</option>
+            <option value="rsi">RSI (14)</option>
+            <option value="marketCap">Market Cap (Cr)</option>
+            <option value="pe">P/E Ratio</option>
+            <option value="roe">ROE (%)</option>
+            <option value="roce">ROCE (%)</option>
+            <option value="debtToEquity">Debt / Equity</option>
+            <option value="volume">Volume</option>
+          </select>
+          <select id="rule-op">
+            <option value=">">&gt; (Greater than)</option>
+            <option value=">=">&gt;=</option>
+            <option value="<">&lt; (Less than)</option>
+            <option value="<=">&lt;=</option>
+            <option value="==">==</option>
+          </select>
+          <input
+            type="number"
+            step="any"
+            id="rule-val"
+            placeholder="मान लिखें (जैसे 50)"
+            required
+          />
+          <button type="submit" class="btn btn-secondary">+ Add Rule</button>
+        </form>
+
+        <div class="action-buttons">
+          <button type="button" id="btn-run-scan" class="btn btn-scan">
+            🔍 Run Scan / Search
+          </button>
+          <button type="button" id="btn-show-all" class="btn btn-primary">
+            📋 Show All Stocks
+          </button>
+          <button type="button" id="btn-clear" class="btn btn-danger">
+            🔄 Reset
+          </button>
+        </div>
+      </div>
+
       <div id="active-rules" class="active-rules"></div>
     </section>
 
     <main class="table-wrap">
       <div class="table-meta">
-        <span id="match-count">0 stocks shown</span>
-        <span class="hint">Auto-refreshes every 1 minute from local JSON</span>
+        <div class="meta-left">
+          <span id="match-count" class="count-pill">0 stocks found</span>
+          <span id="active-filter-summary" class="filter-summary"></span>
+        </div>
+        <span class="hint">किसी भी स्टॉक पर क्लिक करें — मॉडर्न चार्ट, पैटर्न व फंडामेंटल्स देखें</span>
       </div>
-      <table>
-        <thead>
-          <tr>
-            <th data-sort="symbol">Stock</th>
-            <th data-sort="sector">Sector</th>
-            <th data-sort="cmp">CMP (₹)</th>
-            <th data-sort="changePct">Chg %</th>
-            <th data-sort="ema20">20 / 50 EMA</th>
-            <th data-sort="rsi">RSI (14)</th>
-            <th data-sort="volume">Volume</th>
-            <th data-sort="marketCap">M.Cap (Cr)</th>
-            <th data-sort="pe">P/E</th>
-            <th data-sort="roe">ROE %</th>
-            <th data-sort="debtToEquity">D/E</th>
-          </tr>
-        </thead>
-        <tbody id="rows"></tbody>
-      </table>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th data-sort="symbol">Stock ⇅</th>
+              <th data-sort="cmp">CMP (₹) ⇅</th>
+              <th data-sort="changePct">Chg % ⇅</th>
+              <th data-sort="pattern">Pattern ⇅</th>
+              <th data-sort="ema20">20 / 50 EMA ⇅</th>
+              <th data-sort="rsi">RSI (14) ⇅</th>
+              <th data-sort="volume">Volume ⇅</th>
+              <th data-sort="marketCap">M.Cap (Cr) ⇅</th>
+              <th data-sort="pe">P/E ⇅</th>
+              <th data-sort="roe">ROE % ⇅</th>
+              <th data-sort="debtToEquity">D/E ⇅</th>
+              <th>Chart</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
     </main>
 
     <div id="detail-modal" class="modal" style="display: none">
       <div class="modal-card">
         <div class="modal-head">
-          <h2 id="modal-title">Stock Details</h2>
-          <button type="button" id="close-modal" class="btn btn-ghost">
-            ✕
-          </button>
+          <div>
+            <div class="modal-title-row">
+              <h2 id="modal-title">Stock Details</h2>
+              <span id="modal-pattern-badge" class="pattern-badge"></span>
+            </div>
+            <div id="modal-subtitle" class="modal-subtitle"></div>
+          </div>
+          <div class="modal-head-actions">
+            <a id="tv-external-link" href="#" target="_blank" rel="noopener" class="btn btn-secondary">
+              TradingView ↗
+            </a>
+            <button type="button" id="close-modal" class="btn btn-danger">✕</button>
+          </div>
         </div>
-        <div id="modal-body"></div>
+
+        <div class="chart-section">
+          <div class="chart-toolbar">
+            <span class="chart-label">🕯️ Original NSE Daily Candlestick Chart (45 Days)</span>
+            <span id="chart-ohlc-readout" class="ohlc-readout">चार्ट पर माउस ले जाएं</span>
+          </div>
+          <div id="tv-chart-container" class="chart-box"></div>
+        </div>
+
+        <div id="modal-body" class="modal-grid"></div>
       </div>
     </div>
 
