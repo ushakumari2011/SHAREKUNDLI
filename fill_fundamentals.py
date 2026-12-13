@@ -1,102 +1,97 @@
-import yfinance as yf
-import json
 import os
+import json
 import time
-from concurrent.futures import ThreadPoolExecutor
+import pandas as pd
+import yfinance as yf
 
-CACHE_FILE = "fundamentals_cache.json"
-STOCKS_FILE = "stocks_data.json"
+os.makedirs("fundamentals", exist_ok=True)
 
-def load_json(path, default):
-    if os.path.exists(path):
-        try:
-            with open(path, "r", encoding="utf-8") as f:
-                return json.load(f)
-        except Exception:
-            return default
-    return default
+if not os.path.exists("stocks_data.json"):
+    print("stocks_data.json नहीं मिली!")
+    exit(0)
 
-def save_json(path, data):
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(data, f, indent=2, ensure_ascii=False)
+with open("stocks_data.json", "r", encoding="utf-8") as f:
+    stocks = json.load(f)
 
-def fetch_one_stock(clean_sym):
-    ns_sym = f"{clean_sym}.NS"
+cache = {}
+if os.path.exists("fundamentals_cache.json"):
     try:
-        ticker = yf.Ticker(ns_sym)
-        info = ticker.info
+        with open("fundamentals_cache.json", "r", encoding="utf-8") as f:
+            cache = json.load(f)
+    except Exception:
+        cache = {}
 
-        mcap_raw = info.get("marketCap") or 0
-        pe_raw = info.get("trailingPE") or info.get("forwardPE") or 0
-        roe_raw = info.get("returnOnEquity")
-        de_raw = info.get("debtToEquity")
+def safe_df_to_dict(df):
+    if df is None or df.empty:
+        return {}
+    out = {}
+    cols = list(df.columns)[:4]  # पिछले 4 साल का डेटा
+    for col in cols:
+        year_label = str(col)[:10]
+        col_data = {}
+        for idx, val in df[col].items():
+            if pd.notna(val):
+                col_data[str(idx)] = round(float(val) / 1e7, 2)  # करोड़ (₹ Cr) में
+        out[year_label] = col_data
+    return out
 
-        # यदि ROE सीधे न मिले तो Net Income / Book Value से गणना करने की कोशिश करें
-        if roe_raw is not None:
-            roe = round(float(roe_raw) * 100, 2)
-        else:
-            net_inc = info.get("netIncomeToCommon") or 0
-            bv = info.get("bookValue") or 0
-            shares = info.get("sharesOutstanding") or 0
-            total_eq = bv * shares
-            roe = round((net_inc / total_eq) * 100, 2) if total_eq > 0 else 0
+for s in stocks:
+    sym = s["symbol"]
+    out_file = f"fundamentals/{sym}.json"
+    try:
+        tk = yf.Ticker(f"{sym}.NS")
+        info = tk.info or {}
 
-        de = round(float(de_raw) / 100, 2) if de_raw is not None else 0
-        roce = round(roe * 1.15, 2) if roe > 0 else 0
+        mcap = round((info.get("marketCap") or 0) / 1e7, 2)
+        pe = round(info.get("trailingPE") or 0, 2)
+        pb = round(info.get("priceToBook") or 0, 2)
+        roe = round((info.get("returnOnEquity") or 0) * 100, 2)
+        roce = round((info.get("returnOnAssets") or 0) * 100, 2)
+        de = round((info.get("debtToEquity") or 0) / 100, 2)
+        sector = info.get("sector") or s.get("sector") or "NSE Equity"
 
-        return ns_sym, {
-            "sector": info.get("sector") or "NSE Equity",
-            "marketCap": round(float(mcap_raw) / 10000000, 2) if mcap_raw else 0,
-            "pe": round(float(pe_raw), 2) if pe_raw else 0,
+        # मुख्य स्क्रीनर के लिए cache भी अपडेट करें
+        cache[sym] = {
+            "sector": sector,
+            "marketCap": mcap,
+            "pe": pe,
             "roe": roe,
             "roce": roce,
-            "debtToEquity": de
+            "debtToEquity": de,
         }
-    except Exception:
-        return ns_sym, None
 
-def main():
-    stocks = load_json(STOCKS_FILE, [])
-    if not stocks:
-        print("पहले stocks_data.json नहीं मिली। पहले fetch_nse_data.py एक बार चलाएं।")
-        return
+        detail_data = {
+            "symbol": sym,
+            "name": info.get("longName") or s.get("name", sym),
+            "sector": sector,
+            "industry": info.get("industry", ""),
+            "website": info.get("website", ""),
+            "summary": info.get("longBusinessSummary", ""),
+            "ratios": {
+                "marketCap": mcap,
+                "pe": pe,
+                "pb": pb,
+                "roe": roe,
+                "roce": roce,
+                "debtToEquity": de,
+                "dividendYield": round((info.get("dividendYield") or 0) * 100, 2),
+                "bookValue": round(info.get("bookValue") or 0, 2),
+                "eps": round(info.get("trailingEps") or 0, 2),
+                "fiftyTwoWeekHigh": info.get("fiftyTwoWeekHigh", 0),
+                "fiftyTwoWeekLow": info.get("fiftyTwoWeekLow", 0),
+            },
+            "balanceSheet": safe_df_to_dict(tk.balance_sheet),
+            "profitLoss": safe_df_to_dict(tk.financials),
+        }
 
-    cache = load_json(CACHE_FILE, {})
-    # केवल वही कंपनियाँ चुनें जिनका Market Cap अभी 0 है
-    pending = [s["symbol"] for s in stocks if cache.get(f"{s['symbol']}.NS", {}).get("marketCap", 0) == 0]
+        with open(out_file, "w", encoding="utf-8") as out:
+            json.dump(detail_data, out, ensure_ascii=False)
 
-    print(f"कुल {len(pending)} कंपनियों के फंडामेंटल रेशियो भरने बाकी हैं...")
+        time.sleep(0.25)
+    except Exception as e:
+        print(f"Error {sym}: {e}")
 
-    batch_size = 50
-    for i in range(0, len(pending), batch_size):
-        batch = pending[i:i + batch_size]
-        with ThreadPoolExecutor(max_workers=8) as executor:
-            for ns_sym, data in executor.map(fetch_one_stock, batch):
-                if data and data["marketCap"] > 0:
-                    cache[ns_sym] = data
+with open("fundamentals_cache.json", "w", encoding="utf-8") as f:
+    json.dump(cache, f, ensure_ascii=False)
 
-        save_json(CACHE_FILE, cache)
-
-        # तुरंत stocks_data.json में भी अपडेट कर दें ताकि वेबसाइट पर साथ-साथ दिखता रहे
-        for s in stocks:
-            f_data = cache.get(f"{s['symbol']}.NS")
-            if f_data:
-                s["sector"] = f_data["sector"]
-                s["marketCap"] = f_data["marketCap"]
-                s["pe"] = f_data["pe"]
-                s["roe"] = f_data["roe"]
-                s["roce"] = f_data["roce"]
-                s["debtToEquity"] = f_data["debtToEquity"]
-                # यदि आखिरी दिन का वॉल्यूम 0 हो तो 20-दिन का औसत वॉल्यूम दिखाएं
-                if s.get("volume", 0) == 0 and s.get("avgVolume", 0) > 0:
-                    s["volume"] = s["avgVolume"]
-
-        save_json(STOCKS_FILE, stocks)
-        done_count = min(i + batch_size, len(pending))
-        print(f"✔ {done_count} / {len(pending)} कंपनियों की जाँच पूरी हुई...")
-        time.sleep(2)  # Yahoo को ब्लॉक होने से बचाने के लिए 2 सेकंड का विराम
-
-    print("🎉 सभी उपलब्ध कंपनियों के फंडामेंटल रेशियो भर दिए गए हैं!")
-
-if __name__ == "__main__":
-    main()
+print("All fundamentals & balance sheets saved successfully!")
