@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>BharatStock Screener — Live NSE Technical & Fundamental</title>
-    <link rel="stylesheet" href="style.css?v=5" />
+    <link rel="stylesheet" href="style.css?v=7" />
     <script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
   </head>
   <body>
@@ -13,15 +13,21 @@
         <div class="logo-box">📈</div>
         <div>
           <h1>BharatStock Screener</h1>
-          <div class="sub-brand">NSE Live Technical, Pattern & Fundamental Analytics</div>
+          <div class="sub-brand">NSE Live Technical, Pattern &amp; Fundamental Analytics</div>
         </div>
       </div>
 
       <div class="header-right">
         <span id="status-badge" class="badge live-badge">● Loading NSE Data...</span>
-        <button type="button" id="btn-theme" class="btn btn-ghost" title="Dark / Light Mode बदलें">
-          ☀️ Light Mode
-        </button>
+        <div class="theme-picker-wrap">
+          <label for="theme-select" class="theme-label">🎨 Theme:</label>
+          <select id="theme-select" class="theme-select" title="वेबसाइट का कलर थीम बदलें">
+            <option value="dark">🌑 Dark Mode</option>
+            <option value="light">☀️ White (Light)</option>
+            <option value="bw">🏁 Black &amp; White</option>
+            <option value="colorful">🎨 Colorful Vibrant</option>
+          </select>
+        </div>
       </div>
     </header>
 
@@ -90,122 +96,4 @@
             <option value="ema50">50 EMA</option>
             <option value="ema200">200 EMA</option>
             <option value="rsi">RSI (14)</option>
-            <option value="marketCap">Market Cap (Cr)</option>
-            <option value="pe">P/E Ratio</option>
-            <option value="roe">ROE (%)</option>
-            <option value="roce">ROCE (%)</option>
-            <option value="debtToEquity">Debt / Equity</option>
-            <option value="volume">Volume</option>
-          </select>
-          <select id="rule-op">
-            <option value=">">&gt; (Greater than)</option>
-            <option value=">=">&gt;=</option>
-            <option value="<">&lt; (Less than)</option>
-            <option value="<=">&lt;=</option>
-            <option value="==">==</option>
-          </select>
-          <input
-            type="number"
-            step="any"
-            id="rule-val"
-            placeholder="मान लिखें (जैसे 50)"
-            required
-          />
-          <button type="submit" class="btn btn-secondary">+ Add Rule</button>
-        </form>
-
-        <div class="action-buttons">
-          <button type="button" id="btn-run-scan" class="btn btn-scan">
-            🔍 Run Scan / Search
-          </button>
-          <button type="button" id="btn-show-all" class="btn btn-primary">
-            📋 Show All Stocks
-          </button>
-          <button type="button" id="btn-clear" class="btn btn-danger">
-            🔄 Reset
-          </button>
-        </div>
-      </div>
-
-      <div id="active-rules" class="active-rules"></div>
-    </section>
-
-    <main class="table-wrap">
-      <div class="table-meta">
-        <div class="meta-left">
-          <span id="match-count" class="count-pill">0 stocks found</span>
-          <span id="active-filter-summary" class="filter-summary"></span>
-        </div>
-        <span class="hint">किसी भी स्टॉक पर क्लिक करें — Listing-to-Date चार्ट, Live Chart व फंडामेंटल्स देखें</span>
-      </div>
-
-      <div class="table-scroll">
-        <table>
-          <thead>
-            <tr>
-              <th data-sort="symbol">Stock ⇅</th>
-              <th data-sort="cmp">CMP (₹) ⇅</th>
-              <th data-sort="changePct">Chg % ⇅</th>
-              <th data-sort="pattern">Pattern ⇅</th>
-              <th data-sort="ema20">20 / 50 EMA ⇅</th>
-              <th data-sort="rsi">RSI (14) ⇅</th>
-              <th data-sort="volume">Volume ⇅</th>
-              <th data-sort="marketCap">M.Cap (Cr) ⇅</th>
-              <th data-sort="pe">P/E ⇅</th>
-              <th data-sort="roe">ROE % ⇅</th>
-              <th data-sort="debtToEquity">D/E ⇅</th>
-              <th>Chart</th>
-            </tr>
-          </thead>
-          <tbody id="rows"></tbody>
-        </table>
-      </div>
-    </main>
-
-    <div id="detail-modal" class="modal" style="display: none">
-      <div class="modal-card">
-        <div class="modal-head">
-          <div>
-            <div class="modal-title-row">
-              <h2 id="modal-title">Stock Details</h2>
-              <span id="modal-pattern-badge" class="pattern-badge"></span>
-            </div>
-            <div id="modal-subtitle" class="modal-subtitle"></div>
-          </div>
-          <div class="modal-head-actions">
-            <a id="tv-external-link" href="#" target="_blank" rel="noopener" class="btn btn-secondary">
-              TradingView ↗
-            </a>
-            <button type="button" id="close-modal" class="btn btn-danger">✕</button>
-          </div>
-        </div>
-
-        <div class="chart-section">
-          <div class="chart-toolbar">
-            <div class="chart-tabs">
-              <button type="button" id="tab-nse-chart" class="btn btn-primary btn-sm">
-                📊 NSE Listing-to-Date
-              </button>
-              <button type="button" id="tab-tv-live" class="btn btn-secondary btn-sm">
-                ⚡ Live Chart (1m–3M)
-              </button>
-            </div>
-            <div id="nse-tf-buttons" class="tf-buttons">
-              <button type="button" class="chip active" data-tf="1D">1D</button>
-              <button type="button" class="chip" data-tf="1W">1W</button>
-              <button type="button" class="chip" data-tf="1M">1M</button>
-              <button type="button" class="chip" data-tf="3M">3M</button>
-              <button type="button" class="chip" data-range="ALL">ALL</button>
-            </div>
-          </div>
-          <div id="chart-ohlc-readout" class="ohlc-readout">चार्ट लोड हो रहा है...</div>
-          <div id="tv-chart-container" class="chart-box"></div>
-        </div>
-
-        <div id="modal-body" class="modal-grid"></div>
-      </div>
-    </div>
-
-    <script src="script.js?v=5"></script>
-  </body>
-</html>
+            <option value="marketCap">Market Cap (Cr)</
