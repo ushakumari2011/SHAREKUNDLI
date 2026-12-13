@@ -9,8 +9,11 @@ from datetime import datetime, timezone, timedelta
 
 STOCKS_FILE = "stocks_data.json"
 CACHE_FILE = "fundamentals_cache.json"
+CHARTS_DIR = "charts"
 NSE_CSV_URL = "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv"
 IST = timezone(timedelta(hours=5, minutes=30))
+
+os.makedirs(CHARTS_DIR, exist_ok=True)
 
 def load_json(path, default):
     if os.path.exists(path):
@@ -111,7 +114,7 @@ def process_batch(batch_syms, name_map, cache, now_str):
     try:
         data = yf.download(
             tickers=" ".join(ns_list),
-            period="1y",
+            period="max",
             interval="1d",
             group_by="ticker",
             progress=False,
@@ -147,18 +150,18 @@ def process_batch(batch_syms, name_map, cache, now_str):
 
             pattern_name, pattern_sig = detect_pattern(df)
 
-            # चार्ट के लिए आखिरी 45 दिनों का हल्का OHLC इतिहास
-            hist_df = df.tail(45)
-            history = []
-            for idx, row in hist_df.iterrows():
+            # अलग फ़ाइल charts/SYMBOL.json में लिस्टिंग से अब तक का पूरा डेटा सेव करें
+            full_history = []
+            for idx, row in df.iterrows():
                 dt_str = idx.strftime("%Y-%m-%d") if hasattr(idx, "strftime") else str(idx)[:10]
-                history.append([
+                full_history.append([
                     dt_str,
                     round(float(row["Open"]), 2),
                     round(float(row["High"]), 2),
                     round(float(row["Low"]), 2),
                     round(float(row["Close"]), 2)
                 ])
+            save_json(os.path.join(CHARTS_DIR, f"{sym}.json"), full_history)
 
             f = cache.get(ns, {})
             results.append({
@@ -180,7 +183,6 @@ def process_batch(batch_syms, name_map, cache, now_str):
                 "debtToEquity": f.get("debtToEquity", 0),
                 "pattern": pattern_name,
                 "patternSignal": pattern_sig,
-                "history": history,
                 "lastUpdated": now_str
             })
         except Exception:
@@ -190,7 +192,7 @@ def process_batch(batch_syms, name_map, cache, now_str):
 def update_once():
     start_t = time.time()
     now_str = datetime.now(IST).strftime("%d-%b-%Y %I:%M:%S %p")
-    print(f"\n[{now_str}] NSE स्टॉक्स डेटा अपडेट शुरू हो रहा है...")
+    print(f"\n[{now_str}] NSE स्टॉक्स और फुल हिस्ट्री चार्ट अपडेट शुरू हो रहा है...")
 
     name_map = get_nse_symbols()
     all_syms = list(name_map.keys())
