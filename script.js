@@ -370,7 +370,7 @@ function drawTradingViewLive(symbol) {
 
   container.innerHTML = `
     <iframe
-      src="https://s.tradingview.com/widgetembed/?frameElementId=tv_embed&symbol=BSE%3A${encodeURIComponent(symbol)}&interval=15&hidesidetoolbar=0&symboledit=1&saveimage=0&toolbarbg=f1f3f6&studies=MASimple%40tv-basicstudies&theme=${theme}&style=1&timezone=Asia%2FKolkata&withdateranges=1&showpopupbutton=1"
+      src="https://s.tradingview.com/widgetembed/?frameElementId=tv_embed&symbol=BSE%3A${encodeURIComponent(symbol)}&interval=D&hidesidetoolbar=0&symboledit=1&saveimage=0&toolbarbg=f1f3f6&studies=MASimple%40tv-basicstudies&theme=${theme}&style=1&timezone=Asia%2FKolkata&withdateranges=1&showpopupbutton=1"
       style="width:100%; height:360px; border:none; border-radius:8px;"
       allowtransparency="true"
       scrolling="no"
