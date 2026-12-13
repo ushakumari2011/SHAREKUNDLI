@@ -37,6 +37,52 @@ const PRESETS = {
   ],
 };
 
+function getChartThemeColors() {
+  const theme = document.documentElement.getAttribute("data-theme") || "dark";
+  if (theme === "light") {
+    return {
+      bg: "#f8fafc",
+      text: "#334155",
+      grid: "#e2e8f0",
+      border: "#cbd5e1",
+      up: "#10b981",
+      down: "#ef4444",
+      tvTheme: "light",
+    };
+  }
+  if (theme === "bw") {
+    return {
+      bg: "#0a0a0a",
+      text: "#e5e5e5",
+      grid: "#262626",
+      border: "#525252",
+      up: "#ffffff",
+      down: "#737373",
+      tvTheme: "dark",
+    };
+  }
+  if (theme === "colorful") {
+    return {
+      bg: "#1e1138",
+      text: "#e9d5ff",
+      grid: "#3b216b",
+      border: "#7c3aed",
+      up: "#10b981",
+      down: "#f43f5e",
+      tvTheme: "dark",
+    };
+  }
+  return {
+    bg: "#0f172a",
+    text: "#cbd5e1",
+    grid: "#1e293b",
+    border: "#334155",
+    up: "#10b981",
+    down: "#ef4444",
+    tvTheme: "dark",
+  };
+}
+
 async function loadStocksData() {
   const badge = document.getElementById("status-badge");
   try {
@@ -310,32 +356,38 @@ function drawNSEChart() {
   if (!currentHistoryRaw.length || typeof LightweightCharts === "undefined") {
     container.innerHTML = `
       <div style="display:flex; align-items:center; justify-content:center; height:100%; color:var(--text-muted); text-align:center; padding:20px;">
-        इस स्टॉक का पूरा इतिहास अभी लोड नहीं हुआ है। ऊपर <b>⚡ Live Chart (1m–3M)</b> पर क्लिक करके लाइव चार्ट देखें।
+        इस स्टॉक का पूरा इतिहास अभी लोड नहीं हुआ है। ऊपर <b>📈 TradingView Chart</b> पर क्लिक करके चार्ट देखें।
       </div>`;
     return;
   }
 
-  const isLight = document.documentElement.getAttribute("data-theme") === "light";
+  const c = getChartThemeColors();
   const chart = LightweightCharts.createChart(container, {
     width: container.clientWidth || 800,
     height: 360,
     layout: {
-      background: { color: isLight ? "#f8fafc" : "#0f172a" },
-      textColor: isLight ? "#334155" : "#cbd5e1",
+      background: { color: c.bg },
+      textColor: c.text,
     },
     grid: {
-      vertLines: { color: isLight ? "#e2e8f0" : "#1e293b" },
-      horzLines: { color: isLight ? "#e2e8f0" : "#1e293b" },
+      vertLines: { color: c.grid },
+      horzLines: { color: c.grid },
     },
-    timeScale: { borderColor: isLight ? "#cbd5e1" : "#334155" },
+    timeScale: {
+      borderColor: c.border,
+      rightOffset: 5,
+      barSpacing: 8,
+    },
+    handleScroll: { mouseWheel: true, pressedMouseMove: true, horzTouchDrag: true },
+    handleScale: { axisPressedMouseMove: true, mouseWheel: true, pinch: true },
   });
 
   const candleSeries = chart.addCandlestickSeries({
-    upColor: "#10b981",
-    downColor: "#ef4444",
+    upColor: c.up,
+    downColor: c.down,
     borderVisible: false,
-    wickUpColor: "#10b981",
-    wickDownColor: "#ef4444",
+    wickUpColor: c.up,
+    wickDownColor: c.down,
   });
 
   const candles = aggregateCandles(currentHistoryRaw, currentTF);
@@ -364,13 +416,12 @@ function drawTradingViewLive(symbol) {
     activeChart.remove();
     activeChart = null;
   }
-  const isLight = document.documentElement.getAttribute("data-theme") === "light";
-  const theme = isLight ? "light" : "dark";
-  readout.textContent = `TradingView Live Chart — ऊपर चार्ट टूलबार से 1m, 5m, 15m, 1H, 1D, 1W, 1M चुनें`;
+  const c = getChartThemeColors();
+  readout.textContent = `TradingView Daily Chart — इंट्राडे (1m/5m/15m) देखने के लिए ऊपर 'TradingView ↗' दबाएं`;
 
   container.innerHTML = `
     <iframe
-      src="https://s.tradingview.com/widgetembed/?frameElementId=tv_embed&symbol=BSE%3A${encodeURIComponent(symbol)}&interval=D&hidesidetoolbar=0&symboledit=1&saveimage=0&toolbarbg=f1f3f6&studies=MASimple%40tv-basicstudies&theme=${theme}&style=1&timezone=Asia%2FKolkata&withdateranges=1&showpopupbutton=1"
+      src="https://s.tradingview.com/widgetembed/?frameElementId=tv_embed&symbol=BSE%3A${encodeURIComponent(symbol)}&interval=D&hidetoptoolbar=1&hidesidetoolbar=0&symboledit=1&saveimage=0&toolbarbg=f1f3f6&studies=MASimple%40tv-basicstudies&theme=${c.tvTheme}&style=1&timezone=Asia%2FKolkata&withdateranges=1&showpopupbutton=1"
       style="width:100%; height:360px; border:none; border-radius:8px;"
       allowtransparency="true"
       scrolling="no"
@@ -448,14 +499,39 @@ function showModal(symbol) {
   setTimeout(() => renderCandlestickChart(s), 40);
 }
 
+function zoomChartByRange(rangeKey) {
+  if (!activeChart || !currentHistoryRaw.length) return;
+  const ts = activeChart.timeScale();
+  if (rangeKey === "ALL") {
+    ts.fitContent();
+    return;
+  }
+  const lastStr = currentHistoryRaw[currentHistoryRaw.length - 1][0];
+  const end = new Date(lastStr);
+  const start = new Date(end);
+  if (rangeKey === "6M") start.setMonth(start.getMonth() - 6);
+  else if (rangeKey === "1Y") start.setFullYear(start.getFullYear() - 1);
+  else if (rangeKey === "5Y") start.setFullYear(start.getFullYear() - 5);
+
+  const fromStr = start.toISOString().slice(0, 10);
+  const firstStr = currentHistoryRaw[0][0];
+  ts.setVisibleRange({
+    from: fromStr < firstStr ? firstStr : fromStr,
+    to: lastStr,
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
-  // Theme Toggle
-  const themeBtn = document.getElementById("btn-theme");
-  themeBtn.addEventListener("click", () => {
-    const html = document.documentElement;
-    const isLight = html.getAttribute("data-theme") === "light";
-    html.setAttribute("data-theme", isLight ? "dark" : "light");
-    themeBtn.textContent = isLight ? "☀️ Light Mode" : "🌙 Dark Mode";
+  // Multi-Theme Selector with LocalStorage persistence
+  const themeSelect = document.getElementById("theme-select");
+  const savedTheme = localStorage.getItem("bharatstock_theme") || "dark";
+  document.documentElement.setAttribute("data-theme", savedTheme);
+  themeSelect.value = savedTheme;
+
+  themeSelect.addEventListener("change", () => {
+    const newTheme = themeSelect.value;
+    document.documentElement.setAttribute("data-theme", newTheme);
+    localStorage.setItem("bharatstock_theme", newTheme);
     if (document.getElementById("detail-modal").style.display === "flex" && currentModalStock) {
       if (currentChartMode === "NSE") drawNSEChart();
       else drawTradingViewLive(currentModalStock.symbol);
@@ -479,17 +555,28 @@ document.addEventListener("DOMContentLoaded", () => {
     if (currentModalStock) drawTradingViewLive(currentModalStock.symbol);
   });
 
-  // NSE Timeframe Buttons (1D, 1W, 1M, 3M, ALL)
+  // NSE Timeframe & Zoom Buttons
   document.querySelectorAll("#nse-tf-buttons .chip").forEach((btn) => {
     btn.addEventListener("click", () => {
-      document.querySelectorAll("#nse-tf-buttons .chip").forEach((c) => c.classList.remove("active"));
-      btn.classList.add("active");
       const tf = btn.getAttribute("data-tf");
+      const zoomDir = btn.getAttribute("data-zoom");
+      const rangeKey = btn.getAttribute("data-range");
+
       if (tf) {
+        document.querySelectorAll("#nse-tf-buttons .chip[data-tf]").forEach((c) => c.classList.remove("active"));
+        btn.classList.add("active");
         currentTF = tf;
         drawNSEChart();
-      } else if (activeChart) {
-        activeChart.timeScale().fitContent();
+      } else if (zoomDir && activeChart) {
+        const ts = activeChart.timeScale();
+        const lr = ts.getVisibleLogicalRange();
+        if (lr) {
+          const span = lr.to - lr.from;
+          const step = zoomDir === "in" ? span * 0.25 : -span * 0.35;
+          ts.setVisibleLogicalRange({ from: lr.from + step, to: lr.to - step });
+        }
+      } else if (rangeKey) {
+        zoomChartByRange(rangeKey);
       }
     });
   });
@@ -602,5 +689,5 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   loadStocksData();
-  setInterval(loadStocksData,1200000 );
+  setInterval(loadStocksData, 1200000); // 20 मिनट ऑटो-रीफ्रेश
 });
