@@ -31,5 +31,5 @@ jobs:
         run: |
           git config --global user.name "Auto Screener Bot"
           git config --global user.email "bot@users.noreply.github.com"
-          git add stocks_data.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Auto update stock prices" && git push)
+          git add stocks_data.json charts/
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Auto update stock prices and charts" && git push)
