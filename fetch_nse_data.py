@@ -6,7 +6,6 @@ import os
 import time
 import io
 from datetime import datetime, timezone, timedelta
-from concurrent.futures import ThreadPoolExecutor
 
 STOCKS_FILE = "stocks_data.json"
 CACHE_FILE = "fundamentals_cache.json"
@@ -25,7 +24,7 @@ def load_json(path, default):
 def save_json(path, data):
     tmp = path + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
-        json.dump(data, f, indent=2, ensure_ascii=False)
+        json.dump(data, f, separators=(",", ":"), ensure_ascii=False)
     os.replace(tmp, path)
 
 def get_nse_symbols():
@@ -61,6 +60,51 @@ def calc_rsi(series, period=14):
     val = rsi.iloc[-1]
     return round(float(val), 2) if pd.notna(val) else 50.0
 
+def detect_pattern(df):
+    if len(df) < 3:
+        return "None", "Neutral"
+    c1 = df.iloc[-3]
+    c2 = df.iloc[-2]
+    c3 = df.iloc[-1]
+
+    o1, h1, l1, cl1 = float(c1["Open"]), float(c1["High"]), float(c1["Low"]), float(c1["Close"])
+    o2, h2, l2, cl2 = float(c2["Open"]), float(c2["High"]), float(c2["Low"]), float(c2["Close"])
+    o3, h3, l3, cl3 = float(c3["Open"]), float(c3["High"]), float(c3["Low"]), float(c3["Close"])
+
+    body1 = abs(cl1 - o1)
+    body2 = abs(cl2 - o2)
+    body3 = abs(cl3 - o3)
+    range3 = h3 - l3
+    upper_wick3 = h3 - max(o3, cl3)
+    lower_wick3 = min(o3, cl3) - l3
+
+    # 3-Candle Patterns
+    if cl1 < o1 and body2 <= body1 * 0.35 and cl3 > o3 and cl3 > (o1 + cl1) / 2:
+        return "Morning Star", "Bullish"
+    if cl1 > o1 and body2 <= body1 * 0.35 and cl3 < o3 and cl3 < (o1 + cl1) / 2:
+        return "Evening Star", "Bearish"
+
+    # 2-Candle Patterns
+    if cl2 < o2 and cl3 > o3 and o3 <= cl2 and cl3 >= o2 and body3 > body2:
+        return "Bullish Engulfing", "Bullish"
+    if cl2 > o2 and cl3 < o3 and o3 >= cl2 and cl3 <= o2 and body3 > body2:
+        return "Bearish Engulfing", "Bearish"
+    if cl2 < o2 and cl3 > o3 and o3 < l2 and cl3 > (o2 + cl2) / 2 and cl3 < o2:
+        return "Piercing Line", "Bullish"
+    if cl2 > o2 and cl3 < o3 and o3 > h2 and cl3 < (o2 + cl2) / 2 and cl3 > o2:
+        return "Dark Cloud Cover", "Bearish"
+
+    # Single-Candle Patterns
+    if range3 > 0:
+        if body3 <= range3 * 0.12:
+            return "Doji", "Neutral"
+        if lower_wick3 >= body3 * 2.0 and upper_wick3 <= body3 * 0.4 and body3 > 0:
+            return "Hammer", "Bullish"
+        if upper_wick3 >= body3 * 2.0 and lower_wick3 <= body3 * 0.4 and body3 > 0:
+            return "Shooting Star", "Bearish"
+
+    return "None", "Neutral"
+
 def process_batch(batch_syms, name_map, cache, now_str):
     ns_list = [f"{s}.NS" for s in batch_syms]
     results = []
@@ -80,7 +124,7 @@ def process_batch(batch_syms, name_map, cache, now_str):
         ns = f"{sym}.NS"
         try:
             df = data[ns] if len(ns_list) > 1 else data
-            df = df.dropna(subset=["Close"])
+            df = df.dropna(subset=["Open", "High", "Low", "Close"])
             if df.empty or len(df) < 2:
                 continue
 
@@ -101,6 +145,21 @@ def process_batch(batch_syms, name_map, cache, now_str):
             if last_vol == 0 and avg_vol > 0:
                 last_vol = avg_vol
 
+            pattern_name, pattern_sig = detect_pattern(df)
+
+            # चार्ट के लिए आखिरी 45 दिनों का हल्का OHLC इतिहास
+            hist_df = df.tail(45)
+            history = []
+            for idx, row in hist_df.iterrows():
+                dt_str = idx.strftime("%Y-%m-%d") if hasattr(idx, "strftime") else str(idx)[:10]
+                history.append([
+                    dt_str,
+                    round(float(row["Open"]), 2),
+                    round(float(row["High"]), 2),
+                    round(float(row["Low"]), 2),
+                    round(float(row["Close"]), 2)
+                ])
+
             f = cache.get(ns, {})
             results.append({
                 "symbol": sym,
@@ -119,6 +178,9 @@ def process_batch(batch_syms, name_map, cache, now_str):
                 "roe": f.get("roe", 0),
                 "roce": f.get("roce", 0),
                 "debtToEquity": f.get("debtToEquity", 0),
+                "pattern": pattern_name,
+                "patternSignal": pattern_sig,
+                "history": history,
                 "lastUpdated": now_str
             })
         except Exception:
@@ -133,7 +195,7 @@ def update_once():
     name_map = get_nse_symbols()
     all_syms = list(name_map.keys())
     if not all_syms:
-        print("कोई सिंबल नहीं मिला। इंटरनेट कनेक्शन जाँचें।")
+        print("कोई सिंबल नहीं मिला।")
         return
 
     cache = load_json(CACHE_FILE, {})
@@ -146,7 +208,6 @@ def update_once():
         for item in updated_items:
             existing_map[item["symbol"]] = item
 
-        # हर बैच के बाद तुरंत फ़ाइल सेव करें ताकि वेबसाइट पर साथ-साथ दिखे
         save_json(STOCKS_FILE, list(existing_map.values()))
         print(f"  ✔ {min(i + batch_size, len(all_syms))}/{len(all_syms)} स्टॉक्स प्रोसेस हुए...")
 
@@ -154,5 +215,4 @@ def update_once():
     print(f"✅ कुल {len(existing_map)} स्टॉक्स अपडेट हो गए ({elapsed} सेकंड लगे)।")
 
 if __name__ == "__main__":
-    print("डेटा अपडेट शुरू हो रहा है...")
     update_once()
