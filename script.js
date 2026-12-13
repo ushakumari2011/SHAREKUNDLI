@@ -2,7 +2,7 @@ let allStocks = [];
 let activeChart = null;
 let currentModalStock = null;
 let currentHistoryRaw = [];
-let currentChartMode = "NSE"; // "NSE" or "TV"
+let currentChartMode = "NSE"; // "NSE", "TV", or "FIN"
 let currentTF = "1D";
 
 const state = {
@@ -277,7 +277,7 @@ function renderTable(rows) {
         <td>${formatNum(s.pe)}</td>
         <td>${formatNum(s.roe, "%")}</td>
         <td>${formatNum(s.debtToEquity)}</td>
-        <td><button type="button" class="btn-mini-chart">📊 Chart</button></td>
+        <td><button type="button" class="btn-mini-chart">📊 Open</button></td>
       </tr>`;
     })
     .join("");
@@ -428,6 +428,81 @@ function drawTradingViewLive(symbol) {
     ></iframe>`;
 }
 
+function buildStatementTableHTML(statementObj) {
+  const years = Object.keys(statementObj || {});
+  if (!years.length) {
+    return `<p style="font-size:12px; color:var(--text-muted);">डेटा उपलब्ध नहीं है।</p>`;
+  }
+  const allRows = new Set();
+  years.forEach((y) => Object.keys(statementObj[y] || {}).forEach((k) => allRows.add(k)));
+
+  const headerHTML = `<tr><th>Particulars (₹ Cr)</th>${years.map((y) => `<th>${y}</th>`).join("")}</tr>`;
+  const bodyHTML = Array.from(allRows)
+    .map((rowKey) => {
+      const cells = years
+        .map((y) => {
+          const v = statementObj[y]?.[rowKey];
+          return `<td>${v !== undefined ? Number(v).toLocaleString("en-IN", { maximumFractionDigits: 2 }) : "-"}</td>`;
+        })
+        .join("");
+      return `<tr><td><strong>${rowKey}</strong></td>${cells}</tr>`;
+    })
+    .join("");
+
+  return `<div class="fin-table-wrap"><table class="fin-table"><thead>${headerHTML}</thead><tbody>${bodyHTML}</tbody></table></div>`;
+}
+
+async function loadFinancialsTab(s) {
+  const box = document.getElementById("financials-content");
+  box.innerHTML = `<div style="padding:20px; text-align:center; color:var(--text-muted);">${s.symbol} की बैलेंस शीट और वित्तीय विवरण लोड हो रहे हैं...</div>`;
+
+  try {
+    const res = await fetch(`fundamentals/${encodeURIComponent(s.symbol)}.json?t=${Date.now()}`);
+    if (!res.ok) throw new Error("Not found");
+    const data = await res.json();
+    const r = data.ratios || {};
+
+    box.innerHTML = `
+      <div class="fin-block">
+        <h3>🏢 Company Overview (${data.sector || s.sector || "NSE"} • ${data.industry || ""})</h3>
+        <div class="fin-summary">${data.summary || "कंपनी का विवरण उपलब्ध नहीं है।"}</div>
+      </div>
+
+      <div class="fin-block">
+        <h3>📊 Valuation &amp; Return Ratios</h3>
+        <div class="modal-grid">
+          <div class="stat-card"><div class="stat-label">Market Cap</div><div class="stat-val">₹${formatNum(r.marketCap || s.marketCap)} Cr</div></div>
+          <div class="stat-card"><div class="stat-label">P/E Ratio</div><div class="stat-val">${formatNum(r.pe || s.pe)}</div></div>
+          <div class="stat-card"><div class="stat-label">Price / Book (P/B)</div><div class="stat-val">${formatNum(r.pb)}</div></div>
+          <div class="stat-card"><div class="stat-label">Book Value</div><div class="stat-val">₹${formatNum(r.bookValue)}</div></div>
+          <div class="stat-card"><div class="stat-label">ROE (%)</div><div class="stat-val">${formatNum(r.roe || s.roe, "%")}</div></div>
+          <div class="stat-card"><div class="stat-label">ROCE / ROA (%)</div><div class="stat-val">${formatNum(r.roce || s.roce, "%")}</div></div>
+          <div class="stat-card"><div class="stat-label">Debt / Equity</div><div class="stat-val">${formatNum(r.debtToEquity ?? s.debtToEquity)}</div></div>
+          <div class="stat-card"><div class="stat-label">EPS (TTM)</div><div class="stat-val">₹${formatNum(r.eps)}</div></div>
+          <div class="stat-card"><div class="stat-label">Dividend Yield</div><div class="stat-val">${formatNum(r.dividendYield, "%")}</div></div>
+          <div class="stat-card"><div class="stat-label">52W High / Low</div><div class="stat-val">₹${formatNum(r.fiftyTwoWeekHigh)} / ₹${formatNum(r.fiftyTwoWeekLow)}</div></div>
+        </div>
+      </div>
+
+      <div class="fin-block">
+        <h3>⚖️ Balance Sheet (Annual — ₹ Crore)</h3>
+        ${buildStatementTableHTML(data.balanceSheet)}
+      </div>
+
+      <div class="fin-block" style="margin-bottom:0;">
+        <h3>💰 Profit &amp; Loss Statement (Annual — ₹ Crore)</h3>
+        ${buildStatementTableHTML(data.profitLoss)}
+      </div>
+    `;
+  } catch {
+    box.innerHTML = `
+      <div style="padding:24px; text-align:center; color:var(--text-muted);">
+        <b>${s.symbol}</b> की अलग बैलेंस शीट फ़ाइल (<code>fundamentals/${s.symbol}.json</code>) अभी जनरेट नहीं हुई है।<br/>
+        कृपया GitHub Actions में <b>Daily Fundamentals Update</b> वर्कफ़्लो चलाएं।
+      </div>`;
+  }
+}
+
 async function renderCandlestickChart(s) {
   currentModalStock = s;
   const readout = document.getElementById("chart-ohlc-readout");
@@ -446,9 +521,28 @@ async function renderCandlestickChart(s) {
 
   if (currentChartMode === "NSE") {
     drawNSEChart();
-  } else {
+  } else if (currentChartMode === "TV") {
     drawTradingViewLive(s.symbol);
   }
+}
+
+function setModalTab(mode) {
+  currentChartMode = mode;
+  document.getElementById("tab-nse-chart").className =
+    mode === "NSE" ? "btn btn-primary btn-sm" : "btn btn-secondary btn-sm";
+  document.getElementById("tab-tv-live").className =
+    mode === "TV" ? "btn btn-primary btn-sm" : "btn btn-secondary btn-sm";
+  document.getElementById("tab-financials").className =
+    mode === "FIN" ? "btn btn-primary btn-sm" : "btn btn-secondary btn-sm";
+
+  document.getElementById("nse-tf-buttons").style.display = mode === "NSE" ? "flex" : "none";
+  document.getElementById("chart-view-section").style.display = mode === "FIN" ? "none" : "block";
+  document.getElementById("financials-view-section").style.display = mode === "FIN" ? "block" : "none";
+
+  if (!currentModalStock) return;
+  if (mode === "NSE") drawNSEChart();
+  else if (mode === "TV") drawTradingViewLive(currentModalStock.symbol);
+  else if (mode === "FIN") loadFinancialsTab(currentModalStock);
 }
 
 function showModal(symbol) {
@@ -496,6 +590,7 @@ function showModal(symbol) {
   `;
 
   document.getElementById("detail-modal").style.display = "flex";
+  setModalTab("NSE");
   setTimeout(() => renderCandlestickChart(s), 40);
 }
 
@@ -522,7 +617,6 @@ function zoomChartByRange(rangeKey) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  // Multi-Theme Selector with LocalStorage persistence
   const themeSelect = document.getElementById("theme-select");
   const savedTheme = localStorage.getItem("bharatstock_theme") || "dark";
   document.documentElement.setAttribute("data-theme", savedTheme);
@@ -534,28 +628,14 @@ document.addEventListener("DOMContentLoaded", () => {
     localStorage.setItem("bharatstock_theme", newTheme);
     if (document.getElementById("detail-modal").style.display === "flex" && currentModalStock) {
       if (currentChartMode === "NSE") drawNSEChart();
-      else drawTradingViewLive(currentModalStock.symbol);
+      else if (currentChartMode === "TV") drawTradingViewLive(currentModalStock.symbol);
     }
   });
 
-  // Chart Mode Tabs
-  document.getElementById("tab-nse-chart").addEventListener("click", () => {
-    currentChartMode = "NSE";
-    document.getElementById("tab-nse-chart").className = "btn btn-primary btn-sm";
-    document.getElementById("tab-tv-live").className = "btn btn-secondary btn-sm";
-    document.getElementById("nse-tf-buttons").style.display = "flex";
-    drawNSEChart();
-  });
+  document.getElementById("tab-nse-chart").addEventListener("click", () => setModalTab("NSE"));
+  document.getElementById("tab-tv-live").addEventListener("click", () => setModalTab("TV"));
+  document.getElementById("tab-financials").addEventListener("click", () => setModalTab("FIN"));
 
-  document.getElementById("tab-tv-live").addEventListener("click", () => {
-    currentChartMode = "TV";
-    document.getElementById("tab-tv-live").className = "btn btn-primary btn-sm";
-    document.getElementById("tab-nse-chart").className = "btn btn-secondary btn-sm";
-    document.getElementById("nse-tf-buttons").style.display = "none";
-    if (currentModalStock) drawTradingViewLive(currentModalStock.symbol);
-  });
-
-  // NSE Timeframe & Zoom Buttons
   document.querySelectorAll("#nse-tf-buttons .chip").forEach((btn) => {
     btn.addEventListener("click", () => {
       const tf = btn.getAttribute("data-tf");
@@ -581,7 +661,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Enter दबाने पर Run Scan चले
   document.getElementById("search-input").addEventListener("keydown", (e) => {
     if (e.key === "Enter") {
       e.preventDefault();
