@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>BharatStock Screener — Live NSE Technical & Fundamental</title>
-    <link rel="stylesheet" href="style.css?v=7" />
+    <link rel="stylesheet" href="style.css?v=8" />
     <script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
   </head>
   <body>
@@ -142,7 +142,7 @@
           <span id="match-count" class="count-pill">0 stocks found</span>
           <span id="active-filter-summary" class="filter-summary"></span>
         </div>
-        <span class="hint">किसी भी स्टॉक पर क्लिक करें — Listing-to-Date चार्ट, TradingView चार्ट व फंडामेंटल्स देखें</span>
+        <span class="hint">किसी भी स्टॉक पर क्लिक करें — चार्ट, बैलेंस शीट व पूरी वित्तीय जानकारी देखें</span>
       </div>
 
       <div class="table-scroll">
@@ -160,7 +160,7 @@
               <th data-sort="pe">P/E ⇅</th>
               <th data-sort="roe">ROE % ⇅</th>
               <th data-sort="debtToEquity">D/E ⇅</th>
-              <th>Chart</th>
+              <th>Details</th>
             </tr>
           </thead>
           <tbody id="rows"></tbody>
@@ -186,38 +186,46 @@
           </div>
         </div>
 
-        <div class="chart-section">
-          <div class="chart-toolbar">
-            <div class="chart-tabs">
-              <button type="button" id="tab-nse-chart" class="btn btn-primary btn-sm">
-                📊 NSE Listing-to-Date
-              </button>
-              <button type="button" id="tab-tv-live" class="btn btn-secondary btn-sm">
-                📈 TradingView Chart (D/W/M)
-              </button>
-            </div>
-            <div id="nse-tf-buttons" class="tf-buttons">
-              <button type="button" class="chip active" data-tf="1D">1D</button>
-              <button type="button" class="chip" data-tf="1W">1W</button>
-              <button type="button" class="chip" data-tf="1M">1M</button>
-              <button type="button" class="chip" data-tf="3M">3M</button>
-              <span class="tf-divider"></span>
-              <button type="button" class="chip" data-zoom="in" title="Zoom In">➕</button>
-              <button type="button" class="chip" data-zoom="out" title="Zoom Out">➖</button>
-              <button type="button" class="chip" data-range="6M">6M</button>
-              <button type="button" class="chip" data-range="1Y">1Y</button>
-              <button type="button" class="chip" data-range="5Y">5Y</button>
-              <button type="button" class="chip" data-range="ALL">ALL</button>
-            </div>
+        <div class="chart-toolbar" style="margin-bottom: 12px;">
+          <div class="chart-tabs">
+            <button type="button" id="tab-nse-chart" class="btn btn-primary btn-sm">
+              📊 NSE Listing-to-Date
+            </button>
+            <button type="button" id="tab-tv-live" class="btn btn-secondary btn-sm">
+              📈 TradingView Chart (D/W/M)
+            </button>
+            <button type="button" id="tab-financials" class="btn btn-secondary btn-sm">
+              📑 Balance Sheet &amp; Financials
+            </button>
           </div>
+          <div id="nse-tf-buttons" class="tf-buttons">
+            <button type="button" class="chip active" data-tf="1D">1D</button>
+            <button type="button" class="chip" data-tf="1W">1W</button>
+            <button type="button" class="chip" data-tf="1M">1M</button>
+            <button type="button" class="chip" data-tf="3M">3M</button>
+            <span class="tf-divider"></span>
+            <button type="button" class="chip" data-zoom="in" title="Zoom In">➕</button>
+            <button type="button" class="chip" data-zoom="out" title="Zoom Out">➖</button>
+            <button type="button" class="chip" data-range="6M">6M</button>
+            <button type="button" class="chip" data-range="1Y">1Y</button>
+            <button type="button" class="chip" data-range="5Y">5Y</button>
+            <button type="button" class="chip" data-range="ALL">ALL</button>
+          </div>
+        </div>
+
+        <div id="chart-view-section" class="chart-section">
           <div id="chart-ohlc-readout" class="ohlc-readout">चार्ट लोड हो रहा है...</div>
           <div id="tv-chart-container" class="chart-box"></div>
+        </div>
+
+        <div id="financials-view-section" class="financials-section" style="display: none;">
+          <div id="financials-content"></div>
         </div>
 
         <div id="modal-body" class="modal-grid"></div>
       </div>
     </div>
 
-    <script src="script.js?v=7"></script>
+    <script src="script.js?v=8"></script>
   </body>
 </html>
