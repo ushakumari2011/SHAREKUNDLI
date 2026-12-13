@@ -1,6 +1,6 @@
 import os
 import json
-import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import pandas as pd
 import yfinance as yf
 
@@ -35,7 +35,7 @@ def safe_df_to_dict(df):
         out[year_label] = col_data
     return out
 
-for s in stocks:
+def process_stock(s):
     sym = s["symbol"]
     out_file = f"fundamentals/{sym}.json"
     try:
@@ -50,8 +50,7 @@ for s in stocks:
         de = round((info.get("debtToEquity") or 0) / 100, 2)
         sector = info.get("sector") or s.get("sector") or "NSE Equity"
 
-        # मुख्य स्क्रीनर के लिए cache भी अपडेट करें
-        cache[sym] = {
+        cache_entry = {
             "sector": sector,
             "marketCap": mcap,
             "pe": pe,
@@ -87,11 +86,19 @@ for s in stocks:
         with open(out_file, "w", encoding="utf-8") as out:
             json.dump(detail_data, out, ensure_ascii=False)
 
-        time.sleep(0.25)
+        return sym, cache_entry
     except Exception as e:
-        print(f"Error {sym}: {e}")
+        return sym, None
+
+# एक साथ 12 स्टॉक्स प्रोसेस करें ताकि काम 2-3 मिनट में पूरा हो जाए
+with ThreadPoolExecutor(max_workers=12) as executor:
+    futures = [executor.submit(process_stock, s) for s in stocks]
+    for fut in as_completed(futures):
+        sym, entry = fut.result()
+        if entry:
+            cache[sym] = entry
 
 with open("fundamentals_cache.json", "w", encoding="utf-8") as f:
     json.dump(cache, f, ensure_ascii=False)
 
-print("All fundamentals & balance sheets saved successfully!")
+print(f"Completed! Updated {len(cache)} stocks.")
