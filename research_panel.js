@@ -1,3 +1,23 @@
+// लाइव ऑन-डिमांड न्यूज़ फ़ेचर (ताकि किसी भी स्टॉक की न्यूज़/फ्यूचर प्लान तुरंत दिखे)
+async function fetchLiveNewsFallback(query) {
+  try {
+    const rssUrl = `https://news.google.com/rss/search?q=${encodeURIComponent(query)}&hl=en-IN&gl=IN&ceid=IN:en`;
+    const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`;
+    const res = await fetch(apiUrl);
+    if (!res.ok) return [];
+    const json = await res.json();
+    if (json.status !== "ok" || !Array.isArray(json.items)) return [];
+    return json.items.slice(0, 4).map(it => ({
+      title: it.title || "",
+      link: it.link || "#",
+      date: (it.pubDate || "").slice(0, 16),
+      source: it.author || "Market News"
+    }));
+  } catch {
+    return [];
+  }
+}
+
 window.renderProResearch = async function (symbol, containerId, allStocksList = []) {
   const container = document.getElementById(containerId);
   if (!container) return;
@@ -25,11 +45,18 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
     sector: liveStock.sector || "NSE Equity",
     industry: "",
     businessOverview: "",
+    companyWebsite: "",
     healthScore: "-",
     grahamFairValue: 0,
-    piotroski: { score: "-", maxScore: 9, rating: "Pending", points: ["अगले 6:00 AM अपडेट में स्कोर दिखेगा"] },
+    upcomingEvents: {
+      nextEarningsDate: "घोषणा प्रतीक्षित",
+      exDividendDate: "-",
+      lastDividendAmount: "-",
+      dividendHistory: []
+    },
+    piotroski: { score: "-", maxScore: 9, rating: "Synced", points: ["वित्तीय मानकों की जाँच जारी"] },
     growth: { salesCagr: "-", profitCagr: "-" },
-    shareholding: { promoter: "-", institutions: "-", public: "-" },
+    shareholding: { promoter: "-", institutions: "-", public: "-", topInvestors: [] },
     technicalAnalysis: {
       cmp: liveStock.cmp || 0,
       ema20: liveStock.ema20 || 0,
@@ -49,14 +76,7 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
     morningNews: [],
     futurePlans: [],
     fundHouseCommentary: [],
-    researchLinks: {
-      nseFilings: `https://www.nseindia.com/get-quotes/equity?symbol=${symbol}`,
-      concallsAndDocs: `https://www.screener.in/company/${symbol}/consolidated/#documents`,
-      quarterlyResults: `https://www.screener.in/company/${symbol}/consolidated/#quarters`,
-      annualReports: `https://www.screener.in/company/${symbol}/consolidated/#profit-loss`,
-      shareholding: `https://www.screener.in/company/${symbol}/consolidated/#shareholding`,
-      companyWebsite: ""
-    },
+    corporateNews: [],
     ratios: {
       marketCap: liveStock.marketCap || 0,
       pe: liveStock.pe || 0,
@@ -79,17 +99,16 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
   window.__currentResearchData = safeData;
 
   const pScore = safeData.piotroski?.score ?? "-";
-  const pRating = safeData.piotroski?.rating ?? "";
   const pColor = typeof pScore === "number"
     ? (pScore >= 7 ? "#10b981" : pScore >= 4 ? "#f59e0b" : "#ef4444")
     : "#38bdf8";
 
   const tech = safeData.technicalAnalysis || {};
   const ratios = safeData.ratios || {};
-  const links = safeData.researchLinks || {};
   const sh = safeData.shareholding || {};
+  const topInvestors = sh.topInvestors || [];
+  const events = safeData.upcomingEvents || {};
 
-  // विज़ुअल बार चार्ट (Sales vs Net Profit)
   const buildVisualChart = (plObj) => {
     const years = Object.keys(plObj || {}).reverse();
     if (!years.length) return "";
@@ -127,7 +146,7 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
   const buildFinancialTable = (objData, title) => {
     const periods = Object.keys(objData || {});
     if (!periods.length) {
-      return `<p style="color:var(--text-muted);font-size:13px;margin:8px 0;">${title} का विस्तृत टेबल अगले 6:00 AM अपडेट में जुड़ जाएगा। ऊपर <b>${title}</b> बटन से सीधा आधिकारिक डेटा देखें।</p>`;
+      return `<p style="color:var(--text-muted);font-size:13px;margin:8px 0;">इस कंपनी का ${title} डेटा एक्सचेंज पर उपलब्ध नहीं है।</p>`;
     }
     const metrics = Object.keys(objData[periods[0]] || {});
     return `<div class="fin-table-wrap" style="margin-top:8px;">
@@ -146,9 +165,9 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
     </div>`;
   };
 
-  const buildNewsList = (items, emptyMsg) => {
+  const renderNewsCards = (items) => {
     if (!items || !items.length) {
-      return `<p style="color:var(--text-muted);font-size:12.5px;margin:8px 0;">${emptyMsg}</p>`;
+      return `<p style="color:var(--text-muted);font-size:12.5px;margin:8px 0;">इस विषय पर कोई हालिया समाचार नहीं मिला।</p>`;
     }
     return `<div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
       ${items.map(n => `
@@ -178,6 +197,11 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
     .sort((a, b) => (b.mcap || 0) - (a.mcap || 0))
     .slice(0, 8);
 
+  const pVal = Number(sh.promoter) || 0;
+  const iVal = Number(sh.institutions) || 0;
+  const rVal = Number(sh.public) || 0;
+  const hasShBar = (pVal + iVal + rVal) > 0;
+
   container.innerHTML = `
     <div style="display:flex;flex-direction:column;gap:14px;">
 
@@ -185,14 +209,14 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;">
         <div class="stat-card" style="border-color:${pColor};">
           <div class="stat-label">PIOTROSKI &amp; HEALTH SCORE</div>
-          <div class="stat-val" style="color:${pColor};font-size:19px;">F-Score: ${pScore}/9 • Health: ${safeData.healthScore || "-"}/10</div>
+          <div class="stat-val" style="color:${pColor};font-size:18px;">F-Score: ${pScore}/9 • Health: ${safeData.healthScore || "-"}/10</div>
           <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">${(safeData.piotroski?.points || []).slice(0, 2).join(" • ")}</div>
         </div>
 
         <div class="stat-card">
           <div class="stat-label">चार्ट पैटर्न व ट्रेंड</div>
           <div class="stat-val" style="color:#38bdf8;font-size:13.5px;">${tech.pattern || "Consolidation"}</div>
-          <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">RSI: ${tech.rsi ?? "-"} | Graham Fair Value: ₹${safeData.grahamFairValue || "-"}</div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">RSI: ${tech.rsi ?? "-"} | Fair Value: ₹${safeData.grahamFairValue || "-"}</div>
         </div>
 
         <div class="stat-card">
@@ -202,35 +226,33 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
         </div>
 
         <div class="stat-card">
-          <div class="stat-label">3-YEAR CAGR GROWTH</div>
-          <div style="font-size:13px;margin-top:4px;">Sales: <b style="color:#38bdf8;">${safeData.growth?.salesCagr ?? "-"}%</b></div>
-          <div style="font-size:13px;margin-top:2px;">Profit: <b style="color:#10b981;">${safeData.growth?.profitCagr ?? "-"}%</b></div>
+          <div class="stat-label">UPCOMING RESULT &amp; DIVIDEND</div>
+          <div style="font-size:12px;margin-top:4px;">📅 Next Result: <b style="color:#f59e0b;">${events.nextEarningsDate || "प्रतीक्षित"}</b></div>
+          <div style="font-size:12px;margin-top:2px;">💰 Last Div: <b style="color:#10b981;">${events.lastDividendAmount || "-"}</b> (${events.exDividendDate || "-"})</div>
         </div>
       </div>
 
-      <!-- DIRECT LINKS & PREMIUM TOOLS BAR -->
+      <!-- 100% IN-SITE QUICK JUMP BAR (कोई बाहरी Screener लिंक नहीं) -->
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:10px;border-radius:8px;background:rgba(148,163,184,0.06);border:1px solid var(--border-color);">
         <div style="display:flex;flex-wrap:wrap;gap:6px;">
-          <a href="${links.concallsAndDocs}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">🎙️ Concalls &amp; PPT</a>
-          <a href="${links.quarterlyResults}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">📊 Quarterly Result</a>
-          <a href="${links.annualReports}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">📘 Annual Result</a>
-          <a href="${links.nseFilings}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">🏛️ NSE Filings</a>
-          <a href="${links.shareholding}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">👥 Investors</a>
-          ${links.companyWebsite ? `<a href="${links.companyWebsite}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">🌐 Official Site</a>` : ""}
+          <button type="button" class="btn btn-secondary btn-sm" onclick="window.jumpToProSection('${symbol}','tab_fin')">📊 Quarterly &amp; Annual Results</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="window.jumpToProSection('${symbol}','tab_peers')">👥 Investors &amp; Peers</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="window.jumpToProSection('${symbol}','tab_news')">💰 Dividends, Concalls &amp; News</button>
+          ${safeData.companyWebsite ? `<a href="${safeData.companyWebsite}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">🌐 Official Company Site ↗</a>` : ""}
         </div>
         <div style="display:flex;gap:6px;">
-          <button type="button" class="btn btn-secondary btn-sm" onclick="window.speakStockSummary()">🔊 सुनें (Audio Summary)</button>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="window.print()">🖨️ Print / PDF</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="window.speakStockSummary()">🔊 सुनें</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="window.print()">🖨️ PDF / Print</button>
         </div>
       </div>
 
       <!-- EASY TABS NAVIGATION -->
       <div id="proTabsBar_${symbol}" style="display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--border-color);padding-bottom:8px;">
-        <button type="button" class="btn btn-primary btn-sm" onclick="window.switchProTab('${symbol}','tab_overview',this)">📊 Overview &amp; Pros/Cons</button>
-        <button type="button" class="btn btn-secondary btn-sm" onclick="window.switchProTab('${symbol}','tab_tech',this)">🎯 Technical, EMA &amp; Targets</button>
-        <button type="button" class="btn btn-secondary btn-sm" onclick="window.switchProTab('${symbol}','tab_news',this)">📰 News, Future Plan &amp; Funds</button>
-        <button type="button" class="btn btn-secondary btn-sm" onclick="window.switchProTab('${symbol}','tab_fin',this)">📑 Results, BS &amp; Cash Flow</button>
-        <button type="button" class="btn btn-secondary btn-sm" onclick="window.switchProTab('${symbol}','tab_peers',this)">🏢 Peers &amp; Investors</button>
+        <button type="button" id="btn_${symbol}_tab_overview" class="btn btn-primary btn-sm" onclick="window.switchProTab('${symbol}','tab_overview',this)">📊 Overview &amp; Pros/Cons</button>
+        <button type="button" id="btn_${symbol}_tab_tech" class="btn btn-secondary btn-sm" onclick="window.switchProTab('${symbol}','tab_tech',this)">🎯 Technical, EMA &amp; Targets</button>
+        <button type="button" id="btn_${symbol}_tab_news" class="btn btn-secondary btn-sm" onclick="window.switchProTab('${symbol}','tab_news',this)">📰 News, Plans, Dividends &amp; Funds</button>
+        <button type="button" id="btn_${symbol}_tab_fin" class="btn btn-secondary btn-sm" onclick="window.switchProTab('${symbol}','tab_fin',this)">📑 Results, BS &amp; Cash Flow</button>
+        <button type="button" id="btn_${symbol}_tab_peers" class="btn btn-secondary btn-sm" onclick="window.switchProTab('${symbol}','tab_peers',this)">🏢 Peers &amp; Investors</button>
       </div>
 
       <!-- TAB 1: OVERVIEW, VISUAL CHART, KEY RATIOS & PROS/CONS -->
@@ -244,8 +266,8 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
           <div class="stat-card"><div class="stat-label">ROE (%)</div><div class="stat-val">${formatNum(ratios.roe, "%")}</div></div>
           <div class="stat-card"><div class="stat-label">ROCE / ROA (%)</div><div class="stat-val">${formatNum(ratios.roce, "%")}</div></div>
           <div class="stat-card"><div class="stat-label">Debt / Equity</div><div class="stat-val">${formatNum(ratios.debtToEquity)}</div></div>
-          <div class="stat-card"><div class="stat-label">Book Value</div><div class="stat-val">₹${formatNum(ratios.bookValue)}</div></div>
-          <div class="stat-card"><div class="stat-label">EPS (TTM)</div><div class="stat-val">₹${formatNum(ratios.eps)}</div></div>
+          <div class="stat-card"><div class="stat-label">3Y Sales CAGR</div><div class="stat-val">${safeData.growth?.salesCagr ?? "-"}%</div></div>
+          <div class="stat-card"><div class="stat-label">3Y Profit CAGR</div><div class="stat-val">${safeData.growth?.profitCagr ?? "-"}%</div></div>
           <div class="stat-card"><div class="stat-label">Graham Fair Value</div><div class="stat-val">₹${formatNum(safeData.grahamFairValue)}</div></div>
           <div class="stat-card"><div class="stat-label">52W High / Low</div><div class="stat-val">₹${formatNum(ratios.fiftyTwoWeekHigh)} / ₹${formatNum(ratios.fiftyTwoWeekLow)}</div></div>
         </div>
@@ -294,19 +316,43 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
         </div>
       </div>
 
-      <!-- TAB 3: MORNING 6 AM NEWS, FUTURE PLANS & FUND COMMENTARY -->
+      <!-- TAB 3: LIVE NEWS, FUTURE PLANS, UPCOMING RESULTS, DIVIDENDS & FUNDS -->
       <div id="${symbol}_tab_news" style="display:none;flex-direction:column;gap:12px;">
         <div class="fin-block">
-          <h3>🚀 कंपनी का भविष्य का प्लान (Expansion, Capex &amp; Orders)</h3>
-          ${buildNewsList(safeData.futurePlans, "भविष्य की योजनाओं से जुड़ी हालिया खबर अगले 6:00 AM अपडेट में दिखेगी।")}
+          <h3>📅 अपकमिंग रिजल्ट्स व डिविडेंड इतिहास (Upcoming Results &amp; Dividends)</h3>
+          <div class="modal-grid">
+            <div class="stat-card"><div class="stat-label">अगला तिमाही रिजल्ट (Earnings)</div><div class="stat-val" style="color:#f59e0b;">${events.nextEarningsDate || "घोषणा प्रतीक्षित"}</div></div>
+            <div class="stat-card"><div class="stat-label">Ex-Dividend Date</div><div class="stat-val">${events.exDividendDate || "-"}</div></div>
+            <div class="stat-card"><div class="stat-label">पिछला डिविडेंड</div><div class="stat-val" style="color:#10b981;">${events.lastDividendAmount || "-"}</div></div>
+            <div class="stat-card"><div class="stat-label">Dividend Yield</div><div class="stat-val">${ratios.dividendYield || 0}%</div></div>
+          </div>
+          ${(events.dividendHistory && events.dividendHistory.length) ? `
+            <div class="fin-table-wrap" style="margin-top:10px;">
+              <table class="fin-table">
+                <thead><tr><th>डिविडेंड तारीख (Ex-Date)</th><th>प्रति शेयर राशि (₹)</th></tr></thead>
+                <tbody>${events.dividendHistory.map(d => `<tr><td>${d.date}</td><td><strong>₹${d.amount}</strong></td></tr>`).join("")}</tbody>
+              </table>
+            </div>` : ""}
         </div>
+
+        <div class="fin-block">
+          <h3>🚀 कंपनी का भविष्य का प्लान (Expansion, Capex &amp; Orders)</h3>
+          <div id="${symbol}_future_box">${renderNewsCards(safeData.futurePlans)}</div>
+        </div>
+
+        <div class="fin-block">
+          <h3>🏛️ कॉर्पोरेट न्यूज़, Concall व डिविडेंड अपडेट्स</h3>
+          <div id="${symbol}_corp_box">${renderNewsCards(safeData.corporateNews)}</div>
+        </div>
+
         <div class="fin-block">
           <h3>🏦 फंड हाउस व ब्रोकरेज कमेंट्री (Analyst &amp; Mutual Fund Views)</h3>
-          ${buildNewsList(safeData.fundHouseCommentary, "हालिया ब्रोकरेज या फंड हाउस कमेंट्री अगले 6:00 AM अपडेट में दिखेगी।")}
+          <div id="${symbol}_fund_box">${renderNewsCards(safeData.fundHouseCommentary)}</div>
         </div>
+
         <div class="fin-block">
-          <h3>🌅 मॉर्निंग अपडेटेड न्यूज़ (6:00 AM Auto-Feed)</h3>
-          ${buildNewsList(safeData.morningNews, "आज की ताज़ा खबर अगले 6:00 AM अपडेट में दिखेगी।")}
+          <h3>📰 ताज़ा मार्केट न्यूज़ (Latest News)</h3>
+          <div id="${symbol}_news_box">${renderNewsCards(safeData.morningNews)}</div>
         </div>
       </div>
 
@@ -330,15 +376,35 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
         </div>
       </div>
 
-      <!-- TAB 5: PEERS & INVESTORS -->
+      <!-- TAB 5: PEERS & INVESTORS (100% इन-साइट) -->
       <div id="${symbol}_tab_peers" style="display:none;flex-direction:column;gap:12px;">
         <div class="fin-block">
           <h3>👥 इन्वेस्टर्स व शेयरहोल्डिंग पैटर्न (Investors Breakdown)</h3>
           <div class="modal-grid">
-            <div class="stat-card"><div class="stat-label">Promoters</div><div class="stat-val" style="color:#f59e0b;">${sh.promoter || "-"}%</div></div>
-            <div class="stat-card"><div class="stat-label">FII / DII / Institutions</div><div class="stat-val" style="color:#38bdf8;">${sh.institutions || "-"}%</div></div>
+            <div class="stat-card"><div class="stat-label">Promoters (प्रमोटर)</div><div class="stat-val" style="color:#f59e0b;">${sh.promoter || "-"}%</div></div>
+            <div class="stat-card"><div class="stat-label">FII / DII / Mutual Funds</div><div class="stat-val" style="color:#38bdf8;">${sh.institutions || "-"}%</div></div>
             <div class="stat-card"><div class="stat-label">Public / Retail</div><div class="stat-val" style="color:#10b981;">${sh.public || "-"}%</div></div>
           </div>
+
+          ${hasShBar ? `
+          <div style="display:flex;height:12px;border-radius:6px;overflow:hidden;margin-top:10px;background:#1e293b;">
+            <div title="Promoter: ${pVal}%" style="width:${pVal}%;background:#f59e0b;"></div>
+            <div title="FII/DII: ${iVal}%" style="width:${iVal}%;background:#38bdf8;"></div>
+            <div title="Public: ${rVal}%" style="width:${rVal}%;background:#10b981;"></div>
+          </div>` : ""}
+
+          ${topInvestors.length ? `
+          <div style="margin-top:12px;">
+            <div style="font-size:12.5px;font-weight:600;color:var(--text-muted);margin-bottom:6px;">🏦 प्रमुख बड़े निवेशक (Top Institutional / Mutual Fund Holders):</div>
+            <div class="fin-table-wrap">
+              <table class="fin-table">
+                <thead><tr><th>निवेशक / फंड हाउस का नाम</th><th>हिस्सेदारी (%)</th></tr></thead>
+                <tbody>
+                  ${topInvestors.map(inv => `<tr><td><strong>${inv.name}</strong></td><td>${inv.pct}%</td></tr>`).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>` : ""}
         </div>
 
         <div class="fin-block">
@@ -377,6 +443,33 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
 
     </div>
   `;
+
+  // यदि किसी स्टॉक की न्यूज़/फ्यूचर प्लान JSON में खाली है, तो बैकग्राउंड में तुरंत लाइव खींचकर भर दें
+  const cleanComp = (safeData.name || symbol).replace(/Limited|Ltd\.?/gi, "").trim();
+  if (!safeData.futurePlans || !safeData.futurePlans.length) {
+    fetchLiveNewsFallback(`${cleanComp} expansion capex order future plan`).then(items => {
+      const el = document.getElementById(`${symbol}_future_box`);
+      if (el && items.length) el.innerHTML = renderNewsCards(items);
+    });
+  }
+  if (!safeData.corporateNews || !safeData.corporateNews.length) {
+    fetchLiveNewsFallback(`${cleanComp} dividend quarterly results concall`).then(items => {
+      const el = document.getElementById(`${symbol}_corp_box`);
+      if (el && items.length) el.innerHTML = renderNewsCards(items);
+    });
+  }
+  if (!safeData.fundHouseCommentary || !safeData.fundHouseCommentary.length) {
+    fetchLiveNewsFallback(`${cleanComp} brokerage target mutual fund`).then(items => {
+      const el = document.getElementById(`${symbol}_fund_box`);
+      if (el && items.length) el.innerHTML = renderNewsCards(items);
+    });
+  }
+  if (!safeData.morningNews || !safeData.morningNews.length) {
+    fetchLiveNewsFallback(`${cleanComp} ${symbol} NSE share news`).then(items => {
+      const el = document.getElementById(`${symbol}_news_box`);
+      if (el && items.length) el.innerHTML = renderNewsCards(items);
+    });
+  }
 };
 
 window.switchProTab = function (symbol, tabKey, btnEl) {
@@ -394,6 +487,11 @@ window.switchProTab = function (symbol, tabKey, btnEl) {
   if (btnEl) {
     btnEl.className = "btn btn-primary btn-sm";
   }
+};
+
+window.jumpToProSection = function (symbol, tabKey) {
+  const btn = document.getElementById(`btn_${symbol}_${tabKey}`);
+  window.switchProTab(symbol, tabKey, btn);
 };
 
 window.speakStockSummary = function () {
