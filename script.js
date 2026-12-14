@@ -98,6 +98,7 @@ async function loadStocksData() {
       patternSignal: s.patternSignal || "Neutral",
       volRatio: s.avgVolume > 0 ? +(s.volume / s.avgVolume).toFixed(2) : 0,
     }));
+    window.allStocks = allStocks;
 
     const updated = allStocks.length > 0 ? allStocks[0].lastUpdated || "" : "";
     badge.textContent = `● ${allStocks.length} NSE Stocks • IST: ${updated}`;
@@ -428,79 +429,13 @@ function drawTradingViewLive(symbol) {
     ></iframe>`;
 }
 
-function buildStatementTableHTML(statementObj) {
-  const years = Object.keys(statementObj || {});
-  if (!years.length) {
-    return `<p style="font-size:12px; color:var(--text-muted);">डेटा उपलब्ध नहीं है।</p>`;
-  }
-  const allRows = new Set();
-  years.forEach((y) => Object.keys(statementObj[y] || {}).forEach((k) => allRows.add(k)));
-
-  const headerHTML = `<tr><th>Particulars (₹ Cr)</th>${years.map((y) => `<th>${y}</th>`).join("")}</tr>`;
-  const bodyHTML = Array.from(allRows)
-    .map((rowKey) => {
-      const cells = years
-        .map((y) => {
-          const v = statementObj[y]?.[rowKey];
-          return `<td>${v !== undefined ? Number(v).toLocaleString("en-IN", { maximumFractionDigits: 2 }) : "-"}</td>`;
-        })
-        .join("");
-      return `<tr><td><strong>${rowKey}</strong></td>${cells}</tr>`;
-    })
-    .join("");
-
-  return `<div class="fin-table-wrap"><table class="fin-table"><thead>${headerHTML}</thead><tbody>${bodyHTML}</tbody></table></div>`;
-}
-
 async function loadFinancialsTab(s) {
-  const box = document.getElementById("financials-content");
-  box.innerHTML = `<div style="padding:20px; text-align:center; color:var(--text-muted);">${s.symbol} की बैलेंस शीट और वित्तीय विवरण लोड हो रहे हैं...</div>`;
-
-  try {
-    const res = await fetch(`fundamentals/${encodeURIComponent(s.symbol)}.json?t=${Date.now()}`);
-    if (!res.ok) throw new Error("Not found");
-    const data = await res.json();
-    const r = data.ratios || {};
-
-    box.innerHTML = `
-      <div class="fin-block">
-        <h3>🏢 Company Overview (${data.sector || s.sector || "NSE"} • ${data.industry || ""})</h3>
-        <div class="fin-summary">${data.summary || "कंपनी का विवरण उपलब्ध नहीं है।"}</div>
-      </div>
-
-      <div class="fin-block">
-        <h3>📊 Valuation &amp; Return Ratios</h3>
-        <div class="modal-grid">
-          <div class="stat-card"><div class="stat-label">Market Cap</div><div class="stat-val">₹${formatNum(r.marketCap || s.marketCap)} Cr</div></div>
-          <div class="stat-card"><div class="stat-label">P/E Ratio</div><div class="stat-val">${formatNum(r.pe || s.pe)}</div></div>
-          <div class="stat-card"><div class="stat-label">Price / Book (P/B)</div><div class="stat-val">${formatNum(r.pb)}</div></div>
-          <div class="stat-card"><div class="stat-label">Book Value</div><div class="stat-val">₹${formatNum(r.bookValue)}</div></div>
-          <div class="stat-card"><div class="stat-label">ROE (%)</div><div class="stat-val">${formatNum(r.roe || s.roe, "%")}</div></div>
-          <div class="stat-card"><div class="stat-label">ROCE / ROA (%)</div><div class="stat-val">${formatNum(r.roce || s.roce, "%")}</div></div>
-          <div class="stat-card"><div class="stat-label">Debt / Equity</div><div class="stat-val">${formatNum(r.debtToEquity ?? s.debtToEquity)}</div></div>
-          <div class="stat-card"><div class="stat-label">EPS (TTM)</div><div class="stat-val">₹${formatNum(r.eps)}</div></div>
-          <div class="stat-card"><div class="stat-label">Dividend Yield</div><div class="stat-val">${formatNum(r.dividendYield, "%")}</div></div>
-          <div class="stat-card"><div class="stat-label">52W High / Low</div><div class="stat-val">₹${formatNum(r.fiftyTwoWeekHigh)} / ₹${formatNum(r.fiftyTwoWeekLow)}</div></div>
-        </div>
-      </div>
-
-      <div class="fin-block">
-        <h3>⚖️ Balance Sheet (Annual — ₹ Crore)</h3>
-        ${buildStatementTableHTML(data.balanceSheet)}
-      </div>
-
-      <div class="fin-block" style="margin-bottom:0;">
-        <h3>💰 Profit &amp; Loss Statement (Annual — ₹ Crore)</h3>
-        ${buildStatementTableHTML(data.profitLoss)}
-      </div>
-    `;
-  } catch {
-    box.innerHTML = `
-      <div style="padding:24px; text-align:center; color:var(--text-muted);">
-        <b>${s.symbol}</b> की अलग बैलेंस शीट फ़ाइल (<code>fundamentals/${s.symbol}.json</code>) अभी जनरेट नहीं हुई है।<br/>
-        कृपया GitHub Actions में <b>Daily Fundamentals Update</b> वर्कफ़्लो चलाएं।
-      </div>`;
+  if (typeof window.renderProResearch === "function") {
+    await window.renderProResearch(s.symbol, "financials-content", allStocks);
+    return;
   }
+  const box = document.getElementById("financials-content");
+  box.innerHTML = `<div style="padding:20px; text-align:center; color:var(--text-muted);">${s.symbol} का डेटा लोड हो रहा है...</div>`;
 }
 
 async function renderCandlestickChart(s) {
@@ -758,15 +693,17 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   document.getElementById("close-modal").addEventListener("click", () => {
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
     document.getElementById("detail-modal").style.display = "none";
   });
 
   document.getElementById("detail-modal").addEventListener("click", (e) => {
     if (e.target.id === "detail-modal") {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
       document.getElementById("detail-modal").style.display = "none";
     }
   });
 
   loadStocksData();
-  setInterval(loadStocksData, 1200000); // 20 मिनट ऑटो-रीफ्रेश
+  setInterval(loadStocksData, 1200000);
 });
