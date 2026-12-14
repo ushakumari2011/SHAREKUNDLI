@@ -24,12 +24,11 @@ def normalize_company_name(name):
     return s
 
 def sync_zero_duplicate_nse_bse(existing_stocks):
-    """NSE और BSE की सभी कंपनियों को जोड़ता है, लेकिन एक ही कंपनी को दोबारा रिपीट नहीं होने देता"""
+    """NSE और BSE की सभी कंपनियों को जोड़ता है, पुराने पैटर्न सुरक्षित रखता है और डुप्लिकेट नहीं होने देता"""
     by_sym = {}
     isin_to_sym = {}
     name_to_sym = {}
 
-    # पहले मौजूदा stocks_data.json से डेटा लोड करें और डुप्लिकेट साफ़ करें
     for s in existing_stocks:
         sym = (s.get("symbol") or "").strip().upper()
         if not sym:
@@ -83,11 +82,12 @@ def sync_zero_duplicate_nse_bse(existing_stocks):
                         "ema20": 0,
                         "ema50": 0,
                         "ema200": 0,
-                        "pattern": "Synced Equity",
+                        "pattern": "Consolidation",
                         "patternSignal": "Neutral"
                     }
                     added_nse += 1
                 else:
+                    # पुराने pattern और patternSignal को सुरक्षित रखें
                     by_sym[sym]["exchange"] = "NSE"
                     by_sym[sym]["yfSymbol"] = f"{sym}.NS"
                     if isin:
@@ -124,8 +124,6 @@ def sync_zero_duplicate_nse_bse(existing_stocks):
                         continue
 
                     norm_n = normalize_company_name(comp_name)
-
-                    # जाँचें कि क्या यह कंपनी पहले से NSE पर मौजूद है (ISIN, Symbol या Name से)
                     matched_sym = None
                     if isin and isin in isin_to_sym:
                         matched_sym = isin_to_sym[isin]
@@ -135,13 +133,11 @@ def sync_zero_duplicate_nse_bse(existing_stocks):
                         matched_sym = name_to_sym[norm_n]
 
                     if matched_sym:
-                        # पहले से मौजूद कंपनी में केवल उसका BSE कोड जोड़ दें (दोबारा एंट्री न बनाएं!)
                         by_sym[matched_sym]["bseCode"] = scrip_cd
                         by_sym[matched_sym]["listedOn"] = "NSE + BSE"
                         if isin and not by_sym[matched_sym].get("isin"):
                             by_sym[matched_sym]["isin"] = isin
                     else:
-                        # यह कंपनी केवल BSE पर लिस्टेड है, इसलिए इसे एक यूनिक कंपनी के रूप में जोड़ें
                         by_sym[scrip_id] = {
                             "symbol": scrip_id,
                             "isin": isin,
@@ -171,7 +167,7 @@ def sync_zero_duplicate_nse_bse(existing_stocks):
     updated_list = list(by_sym.values())
     with open("stocks_data.json", "w", encoding="utf-8") as f:
         json.dump(updated_list, f, ensure_ascii=False)
-    print(f"Zero-Duplicate Sync Complete: +{added_nse} NSE, +{added_bse} BSE-Only added! Total Unique Companies: {len(updated_list)}")
+    print(f"Zero-Duplicate Sync Complete: +{added_nse} NSE, +{added_bse} BSE-Only added! Total Unique: {len(updated_list)}")
     return updated_list
 
 stocks = []
@@ -200,7 +196,7 @@ def clean_html_text(raw_html):
     text = re.sub(r"\s+", " ", text).strip()
     return text[:380]
 
-def safe_df_to_dict(df, max_cols=14):
+def safe_df_to_dict(df, max_cols=16):
     if df is None or df.empty:
         return {}
     out = {}
@@ -214,56 +210,53 @@ def safe_df_to_dict(df, max_cols=14):
         out[year_label] = col_data
     return out
 
-def fetch_deep_yahoo_timeseries(yf_sym):
+def fetch_deep_yahoo_timeseries(tk, yf_sym):
+    """yfinance के ऑथेंटिकेटेड सेशन से 12-16 क्वार्टर और 8-10 साल का पूरा इतिहास निकालता है"""
     q_hist = {}
     a_hist = {}
-    try:
-        headers = {"User-Agent": "Mozilla/5.0"}
-        q_types = ",".join([
-            "quarterlyTotalRevenue", "quarterlyOperatingRevenue", "quarterlyTotalExpenses",
-            "quarterlyEBITDA", "quarterlyOperatingIncome", "quarterlyPretaxIncome",
-            "quarterlyTaxProvision", "quarterlyNetIncome", "quarterlyBasicEPS",
-            "quarterlyInterestExpense", "quarterlyReconciledDepreciation"
-        ])
-        q_url = f"https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/{yf_sym}?symbol={yf_sym}&type={q_types}&period1=1546300800&period2=1893456000"
-        rq = requests.get(q_url, headers=headers, timeout=6)
-        if rq.status_code == 200:
-            res_list = rq.json().get("timeseries", {}).get("result", [])
-            for item in res_list:
-                meta_types = item.get("meta", {}).get("type", [])
-                if not meta_types:
-                    continue
-                raw_key = meta_types[0].replace("quarterly", "")
-                for entry in item.get(meta_types[0], []) or []:
-                    dt = entry.get("asOfDate", "")[:10]
-                    val = entry.get("reportedValue", {}).get("raw")
-                    if dt and val is not None:
-                        q_hist.setdefault(dt, {})
-                        q_hist[dt][raw_key] = round(float(val), 2) if "EPS" in raw_key else round(float(val) / 1e7, 2)
 
-        a_types = ",".join([
-            "annualTotalRevenue", "annualOperatingRevenue", "annualTotalExpenses",
-            "annualEBITDA", "annualOperatingIncome", "annualPretaxIncome",
-            "annualTaxProvision", "annualNetIncome", "annualBasicEPS",
-            "annualInterestExpense", "annualReconciledDepreciation"
-        ])
-        a_url = f"https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/{yf_sym}?symbol={yf_sym}&type={a_types}&period1=1451606400&period2=1893456000"
-        ra = requests.get(a_url, headers=headers, timeout=6)
-        if ra.status_code == 200:
-            res_list = ra.json().get("timeseries", {}).get("result", [])
-            for item in res_list:
-                meta_types = item.get("meta", {}).get("type", [])
-                if not meta_types:
-                    continue
-                raw_key = meta_types[0].replace("annual", "")
-                for entry in item.get(meta_types[0], []) or []:
-                    dt = entry.get("asOfDate", "")[:10]
-                    val = entry.get("reportedValue", {}).get("raw")
-                    if dt and val is not None:
-                        a_hist.setdefault(dt, {})
-                        a_hist[dt][raw_key] = round(float(val), 2) if "EPS" in raw_key else round(float(val) / 1e7, 2)
+    def parse_ts_response(resp_json, prefix, target_dict):
+        res_list = (resp_json or {}).get("timeseries", {}).get("result", [])
+        for item in res_list:
+            meta_types = item.get("meta", {}).get("type", [])
+            if not meta_types:
+                continue
+            full_type = meta_types[0]
+            raw_key = full_type.replace(prefix, "")
+            for entry in item.get(full_type, []) or []:
+                dt = (entry.get("asOfDate") or "")[:10]
+                val = (entry.get("reportedValue") or {}).get("raw")
+                if dt and val is not None:
+                    target_dict.setdefault(dt, {})
+                    target_dict[dt][raw_key] = round(float(val), 2) if "EPS" in raw_key else round(float(val) / 1e7, 2)
+
+    q_types = ",".join([
+        "quarterlyTotalRevenue", "quarterlyOperatingRevenue", "quarterlyTotalExpenses",
+        "quarterlyEBITDA", "quarterlyOperatingIncome", "quarterlyPretaxIncome",
+        "quarterlyTaxProvision", "quarterlyNetIncome", "quarterlyBasicEPS",
+        "quarterlyInterestExpense", "quarterlyReconciledDepreciation"
+    ])
+    a_types = ",".join([
+        "annualTotalRevenue", "annualOperatingRevenue", "annualTotalExpenses",
+        "annualEBITDA", "annualOperatingIncome", "annualPretaxIncome",
+        "annualTaxProvision", "annualNetIncome", "annualBasicEPS",
+        "annualInterestExpense", "annualReconciledDepreciation"
+    ])
+
+    q_url = f"https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/{yf_sym}?symbol={yf_sym}&type={q_types}&period1=1514764800&period2=1893456000"
+    a_url = f"https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/{yf_sym}?symbol={yf_sym}&type={a_types}&period1=1388534400&period2=1893456000"
+
+    try:
+        rq = tk._data.get(q_url)
+        if rq is not None and rq.status_code == 200:
+            parse_ts_response(rq.json(), "quarterly", q_hist)
+
+        ra = tk._data.get(a_url)
+        if ra is not None and ra.status_code == 200:
+            parse_ts_response(ra.json(), "annual", a_hist)
     except Exception:
         pass
+
     return q_hist, a_hist
 
 def analyze_sales_trajectory(q_pl, a_pl, sales_cagr, profit_cagr, roe, de, future_news):
@@ -305,13 +298,9 @@ def analyze_sales_trajectory(q_pl, a_pl, sales_cagr, profit_cagr, roe, de, futur
         badge_color = "#f59e0b"
 
     if qoq_change is not None:
-        drivers.append(
-            f"तिमाही आधार (QoQ) पर बिक्री में {'+' if qoq_change > 0 else ''}{qoq_change}% का बदलाव दर्ज हुआ है।"
-        )
+        drivers.append(f"तिमाही आधार (QoQ) पर बिक्री में {'+' if qoq_change > 0 else ''}{qoq_change}% का बदलाव दर्ज हुआ है।")
     if yoy_change is not None:
-        drivers.append(
-            f"पिछले साल की समान तिमाही (YoY) के मुकाबले राजस्व {'+' if yoy_change > 0 else ''}{yoy_change}% रहा है।"
-        )
+        drivers.append(f"पिछले साल की समान तिमाही (YoY) के मुकाबले राजस्व {'+' if yoy_change > 0 else ''}{yoy_change}% रहा है।")
     if len(q_opm) >= 2:
         opm_diff = round(q_opm[-1][1] - q_opm[-2][1], 1)
         if opm_diff > 0.5:
@@ -434,8 +423,8 @@ def analyze_technical_levels(hist_df, stock_row):
 
     support = round(cmp_val * 0.94, 2)
     resistance = round(cmp_val * 1.08, 2)
-    pattern = "Sideways / Consolidation"
-    trend = "Neutral"
+    pattern = stock_row.get("pattern") or "Consolidation"
+    trend = stock_row.get("patternSignal") or "Neutral"
 
     if hist_df is not None and not hist_df.empty and len(hist_df) >= 20:
         recent = hist_df.tail(30)
@@ -444,16 +433,16 @@ def analyze_technical_levels(hist_df, stock_row):
         resistance = round(float(recent["High"].max()), 2)
 
         if cmp_val > ema20 > ema50 > ema200 and ema200 > 0:
-            pattern = "Strong Bullish Uptrend (All EMAs Aligned)"
+            pattern = "Strong Bullish Uptrend"
             trend = "Bullish"
         elif cmp_val >= resistance * 0.985 and rsi > 55:
-            pattern = "Resistance Breakout Zone"
+            pattern = "Resistance Breakout"
             trend = "Bullish"
         elif rsi < 35 and cmp_val <= support * 1.03:
-            pattern = "Oversold Support Reversal Zone"
+            pattern = "Support Reversal"
             trend = "Potential Bounce"
         elif cmp_val < ema50 < ema200 and ema200 > 0:
-            pattern = "Bearish Downtrend (Below Major EMAs)"
+            pattern = "Bearish Downtrend"
             trend = "Bearish"
 
     risk = max(cmp_val - support, cmp_val * 0.04)
@@ -613,7 +602,7 @@ def process_stock(s):
             except Exception:
                 existing_data = {}
 
-        def merge_periods(old_dict, new_dict, limit=14):
+        def merge_periods(old_dict, new_dict, limit=16):
             merged = dict(old_dict or {})
             for k, v in (new_dict or {}).items():
                 if k in merged and isinstance(merged[k], dict) and isinstance(v, dict):
@@ -623,11 +612,12 @@ def process_stock(s):
             sorted_keys = sorted(merged.keys(), reverse=True)[:limit]
             return {k: merged[k] for k in sorted_keys}
 
-        deep_q, deep_a = fetch_deep_yahoo_timeseries(yf_sym)
+        # tk ऑथेंटिकेटेड सेशन से 12-16 क्वार्टर और 8-10 साल का इतिहास निकालें
+        deep_q, deep_a = fetch_deep_yahoo_timeseries(tk, yf_sym)
 
         bs = merge_periods(existing_data.get("balanceSheet"), safe_df_to_dict(bs_df, 12), 10)
         pl = merge_periods(deep_a, merge_periods(existing_data.get("profitLoss"), safe_df_to_dict(fin_df, 12), 10), 10)
-        q_pl = merge_periods(deep_q, merge_periods(existing_data.get("quarterlyResults"), safe_df_to_dict(q_fin_df, 14), 14), 14)
+        q_pl = merge_periods(deep_q, merge_periods(existing_data.get("quarterlyResults"), safe_df_to_dict(q_fin_df, 16), 16), 16)
         cf = merge_periods(existing_data.get("cashFlow"), safe_df_to_dict(cf_df, 12), 10)
 
         mcap = round((info.get("marketCap") or s.get("marketCap") or 0) / 1e7, 2) if (info.get("marketCap") or 0) > 1e5 else round(float(s.get("marketCap") or 0), 2)
@@ -693,6 +683,13 @@ def process_stock(s):
         sales_cagr = calc_cagr(fin_df, ["Total Revenue", "Operating Revenue"])
         profit_cagr = calc_cagr(fin_df, ["Net Income", "Net Income Common Stockholders"])
         tech_data = analyze_technical_levels(hist_df, s)
+
+        # stocks_data.json में भी अपडेटेड पैटर्न और CMP सुरक्षित रखें
+        if tech_data.get("cmp"):
+            s["cmp"] = tech_data["cmp"]
+        if tech_data.get("pattern"):
+            s["pattern"] = tech_data["pattern"]
+            s["patternSignal"] = tech_data["trend"]
 
         health_score = 5.0
         if f_score >= 7: health_score += 1.5
@@ -823,7 +820,10 @@ with ThreadPoolExecutor(max_workers=4) as executor:
         if entry:
             cache[sym] = entry
 
+with open("stocks_data.json", "w", encoding="utf-8") as f:
+    json.dump(stocks, f, ensure_ascii=False)
+
 with open("fundamentals_cache.json", "w", encoding="utf-8") as f:
     json.dump(cache, f, ensure_ascii=False)
 
-print(f"Batch Completed! Updated 250 unique NSE/BSE stocks. Total cached: {len(cache)}")
+print(f"Batch Completed! Updated 250 unique NSE/BSE stocks with 12-16Q history. Total cached: {len(cache)}")
