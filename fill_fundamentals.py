@@ -198,19 +198,25 @@ def fetch_google_news_items(query_str, limit=4):
         pass
     return items
 
-missing_stocks = [
-    s for s in stocks
-    if not os.path.exists(f"fundamentals/{s['symbol']}.json")
-    or os.path.getsize(f"fundamentals/{s['symbol']}.json") <= 750
-]
-batch = missing_stocks[:250] if missing_stocks else stocks[:250]
+# Smart Oldest-First Priority:
+# 1. जो फ़ाइलें अभी तक नहीं बनी हैं (timestamp = 0)
+# 2. जो फ़ाइलें सबसे पहले अपडेट हुई थीं (सबसे पुराना mtime)
+# इससे 24 घंटे में 10 बार चलकर सभी 2200+ स्टॉक्स हर दिन अपडेट होंगे।
+def get_priority(s):
+    path = f"fundamentals/{s['symbol']}.json"
+    if not os.path.exists(path) or os.path.getsize(path) <= 750:
+        return 0
+    return os.path.getmtime(path)
+
+sorted_stocks = sorted(stocks, key=get_priority)
+batch = sorted_stocks[:250]
 
 def process_stock(s):
     sym = s["symbol"]
     comp_name = s.get("name", sym)
     out_file = f"fundamentals/{sym}.json"
     try:
-        time.sleep(0.35)
+        time.sleep(0.3)
         tk = yf.Ticker(f"{sym}.NS")
         info = tk.info or {}
 
@@ -239,19 +245,61 @@ def process_stock(s):
         sector = info.get("sector") or s.get("sector") or "NSE Equity"
         industry = info.get("industry") or ""
 
-        # प्रीमियम वैल्यूएशन इंडिकेटर: Graham Fair Value
         graham_value = round(math.sqrt(22.5 * eps * bv), 2) if (eps > 0 and bv > 0) else 0
 
+        # Shareholding व Top Investors
         promoter_hold = round((info.get("heldPercentInsiders") or 0) * 100, 2)
         inst_hold = round((info.get("heldPercentInstitutions") or 0) * 100, 2)
         public_hold = round(max(0, 100 - promoter_hold - inst_hold), 2) if (promoter_hold or inst_hold) else 0
+
+        top_investors = []
+        try:
+            ih_df = tk.institutional_holders
+            if ih_df is not None and not ih_df.empty:
+                for _, row in ih_df.head(6).iterrows():
+                    holder_name = str(row.get("Holder") or "")
+                    pct_held = row.get("pctHeld") or row.get("% Out") or 0
+                    if holder_name:
+                        top_investors.append({
+                            "name": holder_name,
+                            "pct": round(float(pct_held) * 100, 2) if float(pct_held) < 1 else round(float(pct_held), 2)
+                        })
+        except Exception:
+            pass
+
+        # Upcoming Results (Earnings Date) और Dividend इतिहास
+        upcoming_events = {
+            "nextEarningsDate": "घोषणा प्रतीक्षित",
+            "exDividendDate": "-",
+            "lastDividendAmount": "-",
+            "dividendHistory": []
+        }
+        try:
+            cal = tk.calendar
+            if isinstance(cal, dict) and cal.get("Earnings Date"):
+                ed = cal["Earnings Date"]
+                upcoming_events["nextEarningsDate"] = str(ed[0])[:10] if isinstance(ed, list) else str(ed)[:10]
+            if info.get("exDividendDate"):
+                upcoming_events["exDividendDate"] = time.strftime("%Y-%m-%d", time.gmtime(info["exDividendDate"]))
+            if info.get("lastDividendValue"):
+                upcoming_events["lastDividendAmount"] = f"₹{info['lastDividendValue']}"
+
+            divs = tk.dividends
+            if divs is not None and not divs.empty:
+                recent_divs = divs.tail(4)[::-1]
+                for dt_idx, div_val in recent_divs.items():
+                    upcoming_events["dividendHistory"].append({
+                        "date": str(dt_idx)[:10],
+                        "amount": round(float(div_val), 2)
+                    })
+        except Exception:
+            pass
 
         f_score, f_reasons = calculate_piotroski_score(bs_df, fin_df, cf_df)
         sales_cagr = calc_cagr(fin_df, ["Total Revenue", "Operating Revenue"])
         profit_cagr = calc_cagr(fin_df, ["Net Income", "Net Income Common Stockholders"])
         tech_data = analyze_technical_levels(hist_df, s)
 
-        # समग्र हेल्थ स्कोर (10 में से)
         health_score = 5.0
         if f_score >= 7: health_score += 1.5
         elif f_score <= 3: health_score -= 1.0
@@ -285,18 +333,12 @@ def process_stock(s):
         elif profit_cagr and profit_cagr < 0:
             cons.append({"title": f"मुनाफ़े में गिरावट (3Y CAGR: {profit_cagr}%)", "detail": "पिछले वर्षों की तुलना में कंपनी के शुद्ध लाभ में कमी आई है।"})
 
-        latest_news = fetch_google_news_items(f"{comp_name} OR {sym} share news", 4)
-        future_plans = fetch_google_news_items(f"{comp_name} expansion OR capex OR future plan OR order win", 3)
-        fund_commentary = fetch_google_news_items(f"{comp_name} brokerage target OR mutual fund OR analyst view", 3)
-
-        research_links = {
-            "nseFilings": f"https://www.nseindia.com/get-quotes/equity?symbol={sym}",
-            "concallsAndDocs": f"https://www.screener.in/company/{sym}/consolidated/#documents",
-            "quarterlyResults": f"https://www.screener.in/company/{sym}/consolidated/#quarters",
-            "annualReports": f"https://www.screener.in/company/{sym}/consolidated/#profit-loss",
-            "shareholding": f"https://www.screener.in/company/{sym}/consolidated/#shareholding",
-            "companyWebsite": info.get("website", "")
-        }
+        # ताज़ा खबरें, भविष्य की योजनाएं, फंड हाउस कमेंट्री व कॉर्पोरेट एक्शन
+        clean_name = comp_name.replace("Limited", "").replace("Ltd.", "").replace("Ltd", "").strip()
+        latest_news = fetch_google_news_items(f"{clean_name} OR {sym} NSE share news", 4)
+        future_plans = fetch_google_news_items(f"{clean_name} expansion capex order future plan", 3)
+        fund_commentary = fetch_google_news_items(f"{clean_name} target price brokerage mutual fund", 3)
+        corporate_actions = fetch_google_news_items(f"{clean_name} dividend bonus split quarterly results concall", 3)
 
         cache_entry = {
             "sector": sector,
@@ -316,8 +358,10 @@ def process_stock(s):
             "sector": sector,
             "industry": industry,
             "businessOverview": info.get("longBusinessSummary", ""),
+            "companyWebsite": info.get("website", ""),
             "healthScore": health_score,
             "grahamFairValue": graham_value,
+            "upcomingEvents": upcoming_events,
             "technicalAnalysis": tech_data,
             "piotroski": {
                 "score": f_score,
@@ -332,14 +376,15 @@ def process_stock(s):
             "shareholding": {
                 "promoter": promoter_hold,
                 "institutions": inst_hold,
-                "public": public_hold
+                "public": public_hold,
+                "topInvestors": top_investors
             },
             "pros": pros,
             "cons": cons,
             "morningNews": latest_news,
             "futurePlans": future_plans,
             "fundHouseCommentary": fund_commentary,
-            "researchLinks": research_links,
+            "corporateNews": corporate_actions,
             "ratios": {
                 "marketCap": mcap,
                 "pe": pe,
@@ -366,7 +411,7 @@ def process_stock(s):
     except Exception:
         return sym, None
 
-with ThreadPoolExecutor(max_workers=3) as executor:
+with ThreadPoolExecutor(max_workers=4) as executor:
     futures = [executor.submit(process_stock, s) for s in batch]
     for fut in as_completed(futures):
         sym, entry = fut.result()
@@ -376,4 +421,4 @@ with ThreadPoolExecutor(max_workers=3) as executor:
 with open("fundamentals_cache.json", "w", encoding="utf-8") as f:
     json.dump(cache, f, ensure_ascii=False)
 
-print(f"Morning Batch Completed! Cached: {len(cache)} | Remaining: {max(0, len(missing_stocks) - len(batch))}")
+print(f"Batch Completed! Updated 250 oldest/missing stocks. Total cached: {len(cache)}")
