@@ -1,232 +1,630 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="hi" data-theme="dark">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>BharatStock Screener — Live NSE Technical &amp; Fundamental</title>
-    <link rel="stylesheet" href="style.css?v=9" />
-    <script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
-  </head>
-  <body>
-    <header class="topbar">
-      <div class="brand">
-        <div class="logo-box">📈</div>
-        <div>
-          <h1>BharatStock Screener</h1>
-          <div class="sub-brand">NSE Live Technical, Pattern &amp; Fundamental Analytics</div>
-        </div>
-      </div>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BharatStock Screener Pro — Institutional NSE &amp; BSE Analytics</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0f172a" />
+  <script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
+  <style>
+    :root, [data-theme="dark"] {
+      --bg-body: #090e1a;
+      --bg-card: #111827;
+      --bg-input: #1e293b;
+      --bg-hover: rgba(56, 189, 248, 0.08);
+      --border-color: #1f2937;
+      --border-strong: #334155;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-green: #10b981;
+      --accent-red: #ef4444;
+      --accent-amber: #f59e0b;
+    }
+    [data-theme="light"] {
+      --bg-body: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-input: #f8fafc;
+      --bg-hover: rgba(2, 132, 199, 0.06);
+      --border-color: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #0284c7;
+      --accent-green: #059669;
+      --accent-red: #dc2626;
+      --accent-amber: #d97706;
+    }
+    [data-theme="bw"] {
+      --bg-body: #000000;
+      --bg-card: #0a0a0a;
+      --bg-input: #171717;
+      --bg-hover: #262626;
+      --border-color: #262626;
+      --border-strong: #525252;
+      --text-main: #fafafa;
+      --text-muted: #a3a3a3;
+      --accent: #ffffff;
+      --accent-green: #e5e5e5;
+      --accent-red: #737373;
+      --accent-amber: #d4d4d4;
+    }
+    [data-theme="colorful"] {
+      --bg-body: #130924;
+      --bg-card: #1e1138;
+      --bg-input: #2b184f;
+      --bg-hover: rgba(168, 85, 247, 0.14);
+      --border-color: #3b216b;
+      --border-strong: #6d28d9;
+      --text-main: #f5f3ff;
+      --text-muted: #c4b5fd;
+      --accent: #c084fc;
+      --accent-green: #34d399;
+      --accent-red: #fb7185;
+      --accent-amber: #fbbf24;
+    }
 
-      <div class="header-right">
-        <span id="status-badge" class="badge live-badge">● Loading NSE Data...</span>
-        <div class="theme-picker-wrap">
-          <label for="theme-select" class="theme-label">🎨 Theme:</label>
-          <select id="theme-select" class="theme-select" title="वेबसाइट का कलर थीम बदलें">
-            <option value="dark">🌑 Dark Mode</option>
-            <option value="light">☀️ White (Light)</option>
-            <option value="bw">🏁 Black &amp; White</option>
-            <option value="colorful">🎨 Colorful Vibrant</option>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.45;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 22px;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-logo {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: linear-gradient(135deg, #0ea5e9, #10b981);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 18px; color: #0f172a;
+    }
+    .brand h1 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.3px; }
+    .brand small { display: block; font-size: 11.5px; color: var(--text-muted); }
+
+    .top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .badge-live {
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: var(--accent-green);
+      padding: 5px 11px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 10px 22px;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-color);
+    }
+    .nav-tab {
+      background: var(--bg-input);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+    .nav-tab.active {
+      background: var(--accent);
+      color: #090e1a;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .container { max-width: 1440px; margin: 16px auto; padding: 0 18px; }
+    .panel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    label { display: block; font-size: 11px; font-weight: 700; color: var(--text-muted); margin-bottom: 5px; text-transform: uppercase; }
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-input);
+      color: var(--text-main);
+      font-size: 13px;
+      outline: none;
+    }
+    input:focus, select:focus { border-color: var(--accent); }
+
+    .presets-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin: 12px 0; }
+    .chip {
+      background: var(--bg-input);
+      color: var(--text-main);
+      border: 1px solid var(--border-strong);
+      padding: 5px 11px;
+      border-radius: 18px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active, .chip:hover {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+    }
+
+    .rule-builder {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-strong);
+    }
+    .rule-builder select, .rule-builder input { width: auto; min-width: 130px; }
+
+    .btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+    }
+    .btn-sm { padding: 5px 10px; font-size: 12px; }
+    .btn-primary { background: #10b981; color: #06281e; }
+    .btn-secondary { background: var(--bg-input); color: var(--text-main); border-color: var(--border-strong); }
+    .btn-accent { background: #0284c7; color: #ffffff; }
+    .btn-danger { background: rgba(239, 68, 68, 0.16); color: #f87171; border-color: rgba(239, 68, 68, 0.4); }
+
+    .active-rules { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .rule-tag {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 16px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .rule-tag button { background: none; border: none; color: #f87171; cursor: pointer; font-weight: 800; }
+
+    .table-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border-color); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; white-space: nowrap; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border-color); text-align: left; }
+    th { background: var(--bg-input); color: var(--text-muted); font-size: 11.5px; cursor: pointer; user-select: none; }
+    th:hover { color: var(--accent); }
+    tbody tr:hover { background: var(--bg-hover); }
+
+    .chg-pill { padding: 3px 8px; border-radius: 6px; font-weight: 700; font-size: 12px; }
+    .pos { background: rgba(16, 185, 129, 0.16); color: #10b981; }
+    .neg { background: rgba(239, 68, 68, 0.16); color: #ef4444; }
+    .pat-pill { padding: 3px 8px; border-radius: 12px; font-size: 11.5px; font-weight: 700; }
+    .pat-bullish { background: rgba(16, 185, 129, 0.16); color: #10b981; }
+    .pat-bearish { background: rgba(239, 68, 68, 0.16); color: #ef4444; }
+    .pat-neutral { background: rgba(148, 163, 184, 0.14); color: var(--text-muted); }
+
+    .dvm-pill { font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 6px; }
+    .btn-mini-chart {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Heatmap Grid */
+    .heatmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 10px;
+    }
+    .heat-tile {
+      padding: 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.1);
+      transition: transform 0.15s;
+    }
+    .heat-tile:hover { transform: translateY(-2px); }
+
+    /* Modal & Command Palette */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.82);
+      z-index: 100;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px;
+      overflow-y: auto;
+    }
+    .modal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 1140px;
+      padding: 20px;
+      margin: auto;
+    }
+    .modal-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+    .modal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .stat-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: 9px;
+      padding: 10px 12px;
+    }
+    .stat-label { font-size: 10.5px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; }
+    .stat-val { font-size: 15px; font-weight: 800; margin-top: 3px; }
+    .fin-block {
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .fin-block h3 { margin: 0 0 8px 0; font-size: 14.5px; color: var(--accent); }
+    .fin-summary { font-size: 12.5px; color: var(--text-main); line-height: 1.55; }
+    .fin-table-wrap { overflow-x: auto; }
+    .fin-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .fin-table th, .fin-table td { padding: 8px 10px; border-bottom: 1px solid var(--border-color); }
+
+    footer {
+      text-align: center;
+      padding: 22px;
+      color: var(--text-muted);
+      font-size: 12px;
+      border-top: 1px solid var(--border-color);
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP HEADER -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">BS</div>
+      <div>
+        <h1>BharatStock Screener <span style="font-size:11px;background:#38bdf8;color:#090e1a;padding:2px 7px;border-radius:6px;vertical-align:middle;">PRO 360°</span></h1>
+        <small>NSE &amp; BSE Institutional Screener • DVM Scores • Zero-Pledge • 16Q Financials</small>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="btn btn-secondary btn-sm" onclick="window.openCommandPalette()">🔍 Quick Search (Ctrl+K)</button>
+      <span id="status-badge" class="badge-live">● Loading NSE &amp; BSE...</span>
+      <select id="theme-select" style="width:auto;padding:5px 10px;font-size:12px;">
+        <option value="dark">🌙 Dark Pro</option>
+        <option value="light">☀️ White (Light)</option>
+        <option value="bw">⚫ High Contrast B&amp;W</option>
+        <option value="colorful">🟣 Royal Violet</option>
+      </select>
+    </div>
+  </header>
+
+  <!-- INSTITUTIONAL MODULE TABS -->
+  <nav class="nav-tabs">
+    <button type="button" class="nav-tab active" data-view="screener" onclick="window.switchMainView('screener', this)">🔎 Multi-Condition Screener</button>
+    <button type="button" class="nav-tab" data-view="heatmap" onclick="window.switchMainView('heatmap', this)">🗺️ Sector &amp; Market Heatmap</button>
+    <button type="button" class="nav-tab" data-view="watchlist" onclick="window.switchMainView('watchlist', this)">⭐ My Watchlist &amp; Portfolio (<span id="wl-count">0</span>)</button>
+    <button type="button" class="nav-tab" data-view="compare" onclick="window.switchMainView('compare', this)">⚖️ Head-to-Head Compare (<span id="cmp-count">0</span>)</button>
+    <button type="button" class="nav-tab" data-view="superstars" onclick="window.switchMainView('superstars', this)">🏆 DVM Toppers &amp; Zero-Pledge Gems</button>
+  </nav>
+
+  <main class="container">
+
+    <!-- VIEW 1: SCREENER VIEW -->
+    <section id="view-screener">
+      <div class="panel-card">
+        <div class="grid-3">
+          <div>
+            <label>Stock / Company / BSE Code Search</label>
+            <input type="text" id="search-input" placeholder="नाम, NSE Symbol या BSE Code लिखें (जैसे RELIANCE, 500325)..." />
+          </div>
+          <div>
+            <label>Sector / Industry</label>
+            <select id="sector-filter"><option value="ALL">All Sectors</option></select>
+          </div>
+          <div>
+            <label>Candlestick &amp; Technical Pattern</label>
+            <select id="pattern-filter">
+              <option value="ALL">All Patterns</option>
+              <option value="ANY_BULLISH">▲ All Bullish Patterns</option>
+              <option value="ANY_BEARISH">▼ All Bearish Patterns</option>
+              <option value="Morning Star">Morning Star (Bullish)</option>
+              <option value="Bullish Engulfing">Bullish Engulfing</option>
+              <option value="Hammer">Hammer (Bullish)</option>
+              <option value="Piercing Line">Piercing Line (Bullish)</option>
+              <option value="Evening Star">Evening Star (Bearish)</option>
+              <option value="Bearish Engulfing">Bearish Engulfing</option>
+              <option value="Shooting Star">Shooting Star (Bearish)</option>
+              <option value="Dark Cloud Cover">Dark Cloud Cover</option>
+              <option value="Doji">Doji (Reversal Watch)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- QUICK SCANS (SCREENER + TRENDLYNE + CHARTINK PRESETS) -->
+        <div class="presets-bar">
+          <span style="font-size:12px;font-weight:700;color:var(--accent);">⚡ Smart Scans:</span>
+          <button type="button" class="chip" data-preset="zero_pledge_quality">🛡️ Zero Pledge &amp; High ROE</button>
+          <button type="button" class="chip" data-preset="dvm_champions">🏆 High DVM Score (&gt;65)</button>
+          <button type="button" class="chip" data-preset="bullish_ema">📈 Above 20/50/200 EMA</button>
+          <button type="button" class="chip" data-preset="weekly_breakout">🔥 Weekly + Daily Momentum</button>
+          <button type="button" class="chip" data-preset="rsi_oversold">💎 RSI Oversold (&lt;35)</button>
+          <button type="button" class="chip" data-preset="volume_breakout">🚀 Volume Breakout (&gt;1.5x)</button>
+          <button type="button" class="chip" data-preset="value_graham">💰 Low P/E &amp; Low Debt</button>
+        </div>
+
+        <!-- CHARTINK-STYLE AND/OR + FIELD-TO-FIELD RULE BUILDER -->
+        <form id="rule-form" class="rule-builder">
+          <select id="rule-logic" title="Match ALL (AND) or ANY (OR)">
+            <option value="AND">Match ALL (AND)</option>
+            <option value="OR">Match ANY (OR)</option>
           </select>
-        </div>
-      </div>
-    </header>
 
-    <section class="filter-panel">
-      <div class="controls-grid">
-        <div class="field-group search-group">
-          <label for="search-input">Stock / Company Search</label>
-          <input
-            type="text"
-            id="search-input"
-            placeholder="नाम या सिंबल लिखें (जैसे RELIANCE, TCS, TATA)..."
-            autocomplete="off"
-          />
-        </div>
-
-        <div class="field-group">
-          <label for="sector-filter">Sector</label>
-          <select id="sector-filter">
-            <option value="ALL">All Sectors</option>
-          </select>
-        </div>
-
-        <div class="field-group">
-          <label for="pattern-filter">Candlestick Pattern</label>
-          <select id="pattern-filter">
-            <option value="ALL">All Patterns</option>
-            <option value="ANY_BULLISH">🟢 Any Bullish Pattern</option>
-            <option value="ANY_BEARISH">🔴 Any Bearish Pattern</option>
-            <option value="Bullish Engulfing">🟢 Bullish Engulfing</option>
-            <option value="Hammer">🟢 Hammer</option>
-            <option value="Morning Star">🟢 Morning Star</option>
-            <option value="Piercing Line">🟢 Piercing Line</option>
-            <option value="Bearish Engulfing">🔴 Bearish Engulfing</option>
-            <option value="Shooting Star">🔴 Shooting Star</option>
-            <option value="Evening Star">🔴 Evening Star</option>
-            <option value="Dark Cloud Cover">🔴 Dark Cloud Cover</option>
-            <option value="Doji">🟡 Doji (Indecision)</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="presets-bar">
-        <span class="label">⚡ Quick Scans:</span>
-        <button type="button" class="chip" data-preset="bullish_ema">
-          Above 20/50/200 EMA
-        </button>
-        <button type="button" class="chip" data-preset="rsi_oversold">
-          RSI Oversold (&lt;35)
-        </button>
-        <button type="button" class="chip" data-preset="rsi_momentum">
-          RSI Momentum (55–75)
-        </button>
-        <button type="button" class="chip" data-preset="quality_fundamentals">
-          High ROE (&gt;15%) &amp; Low Debt
-        </button>
-        <button type="button" class="chip" data-preset="volume_breakout">
-          Volume Breakout (&gt;1.5x)
-        </button>
-      </div>
-
-      <div class="builder-row">
-        <form id="rule-form" class="rule-form">
           <select id="rule-field">
             <option value="cmp">Price (CMP)</option>
+            <option value="promoterPledge">Promoter Pledge %</option>
+            <option value="dvmScore">DVM Total Score (0-100)</option>
+            <option value="durabilityScore">Durability Score</option>
+            <option value="valuationScore">Valuation Score</option>
+            <option value="momentumScore">Momentum Score</option>
+            <option value="pe">P/E Ratio</option>
+            <option value="peg">PEG Ratio</option>
+            <option value="roe">ROE %</option>
+            <option value="roce">ROCE %</option>
+            <option value="debtToEquity">Debt / Equity</option>
+            <option value="piotroski">Piotroski F-Score (0-9)</option>
+            <option value="rsi">Daily RSI (14)</option>
+            <option value="weeklyRsi">Weekly RSI (14)</option>
             <option value="ema20">20 EMA</option>
             <option value="ema50">50 EMA</option>
             <option value="ema200">200 EMA</option>
-            <option value="rsi">RSI (14)</option>
+            <option value="volRatio">Volume Ratio (Vol/Avg)</option>
             <option value="marketCap">Market Cap (Cr)</option>
-            <option value="pe">P/E Ratio</option>
-            <option value="roe">ROE (%)</option>
-            <option value="roce">ROCE (%)</option>
-            <option value="debtToEquity">Debt / Equity</option>
-            <option value="volume">Volume</option>
           </select>
+
           <select id="rule-op">
             <option value=">">&gt; (Greater than)</option>
-            <option value=">=">&gt;=</option>
+            <option value=">=">&gt;= (Greater or Equal)</option>
             <option value="<">&lt; (Less than)</option>
-            <option value="<=">&lt;=</option>
-            <option value="==">==</option>
+            <option value="<=">&lt;= (Less or Equal)</option>
+            <option value="==">== (Equal to)</option>
           </select>
-          <input
-            type="number"
-            step="any"
-            id="rule-val"
-            placeholder="मान लिखें (जैसे 50)"
-            required
-          />
+
+          <select id="rule-target-type" onchange="window.toggleRuleTargetInput()">
+            <option value="value">Number Value</option>
+            <option value="field">Compare Field (Chartink)</option>
+          </select>
+
+          <input type="number" step="any" id="rule-val" placeholder="मान लिखें (जैसे 0 या 50)" />
+
+          <select id="rule-target-field" style="display:none;">
+            <option value="ema20">20 EMA</option>
+            <option value="ema50">50 EMA</option>
+            <option value="ema200">200 EMA</option>
+            <option value="weeklyEma20">Weekly 20 EMA</option>
+            <option value="cmp">Price (CMP)</option>
+          </select>
+
           <button type="submit" class="btn btn-secondary">+ Add Rule</button>
+
+          <div style="margin-left:auto;display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" id="btn-save-scan" class="btn btn-secondary">💾 Save Scan</button>
+            <button type="button" id="btn-run-scan" class="btn btn-primary">🔍 Run Scan / Search</button>
+            <button type="button" id="btn-show-all" class="btn btn-accent">📋 Show All Stocks</button>
+            <button type="button" id="btn-clear" class="btn btn-danger">↺ Reset</button>
+          </div>
         </form>
 
-        <div class="action-buttons">
-          <button type="button" id="btn-run-scan" class="btn btn-scan">
-            🔍 Run Scan / Search
-          </button>
-          <button type="button" id="btn-show-all" class="btn btn-primary">
-            📋 Show All Stocks
-          </button>
-          <button type="button" id="btn-clear" class="btn btn-danger">
-            🔄 Reset
-          </button>
-        </div>
+        <div id="active-rules" class="active-rules"></div>
+        <div id="saved-scans-bar" class="presets-bar" style="margin-top:8px;"></div>
       </div>
 
-      <div id="active-rules" class="active-rules"></div>
+      <!-- RESULTS TABLE -->
+      <div class="panel-card">
+        <div class="table-toolbar">
+          <div>
+            <span id="match-count" class="badge-live">0 stocks shown</span>
+            <span id="active-filter-summary" style="font-size:12px;color:var(--text-muted);margin-left:8px;"></span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            <select id="exchange-quick-filter" style="width:auto;padding:5px 10px;font-size:12px;" onchange="applyFilters()">
+              <option value="ALL">🏛️ All (NSE + BSE)</option>
+              <option value="NSE">NSE Listed</option>
+              <option value="BSE">BSE Only</option>
+            </select>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="window.exportFilteredCSV()">📥 Export Excel / CSV</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>⭐ / ⚖️</th>
+                <th data-sort="symbol">Stock ⇅</th>
+                <th data-sort="cmp">CMP (₹) ⇅</th>
+                <th data-sort="changePct">Chg % ⇅</th>
+                <th data-sort="dvmScore">DVM Score ⇅</th>
+                <th data-sort="pattern">Pattern ⇅</th>
+                <th data-sort="ema20">20 / 50 EMA ⇅</th>
+                <th data-sort="rsi">RSI (D/W) ⇅</th>
+                <th data-sort="marketCap">M.Cap (Cr) ⇅</th>
+                <th data-sort="pe">P/E ⇅</th>
+                <th data-sort="roe">ROE % ⇅</th>
+                <th data-sort="promoterPledge">Pledge % ⇅</th>
+                <th>360° Analysis</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </div>
     </section>
 
-    <main class="table-wrap">
-      <div class="table-meta">
-        <div class="meta-left">
-          <span id="match-count" class="count-pill">0 stocks found</span>
-          <span id="active-filter-summary" class="filter-summary"></span>
-        </div>
-        <span class="hint">किसी भी स्टॉक पर क्लिक करें — चार्ट, बैलेंस शीट व पूरी वित्तीय जानकारी देखें</span>
-      </div>
-
-      <div class="table-scroll">
-        <table>
-          <thead>
-            <tr>
-              <th data-sort="symbol">Stock ⇅</th>
-              <th data-sort="cmp">CMP (₹) ⇅</th>
-              <th data-sort="changePct">Chg % ⇅</th>
-              <th data-sort="pattern">Pattern ⇅</th>
-              <th data-sort="ema20">20 / 50 EMA ⇅</th>
-              <th data-sort="rsi">RSI (14) ⇅</th>
-              <th data-sort="volume">Volume ⇅</th>
-              <th data-sort="marketCap">M.Cap (Cr) ⇅</th>
-              <th data-sort="pe">P/E ⇅</th>
-              <th data-sort="roe">ROE % ⇅</th>
-              <th data-sort="debtToEquity">D/E ⇅</th>
-              <th>Details</th>
-            </tr>
-          </thead>
-          <tbody id="rows"></tbody>
-        </table>
-      </div>
-    </main>
-
-    <div id="detail-modal" class="modal" style="display: none">
-      <div class="modal-card">
-        <div class="modal-head">
+    <!-- VIEW 2: SECTOR HEATMAP -->
+    <section id="view-heatmap" style="display:none;">
+      <div class="panel-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
           <div>
-            <div class="modal-title-row">
-              <h2 id="modal-title">Stock Details</h2>
-              <span id="modal-pattern-badge" class="pattern-badge"></span>
-            </div>
-            <div id="modal-subtitle" class="modal-subtitle"></div>
-          </div>
-          <div class="modal-head-actions">
-            <a id="tv-external-link" href="#" target="_blank" rel="noopener" class="btn btn-secondary">
-              TradingView ↗
-            </a>
-            <button type="button" id="close-modal" class="btn btn-danger">✕</button>
+            <h2 style="margin:0;font-size:16px;">🗺️ Sector &amp; Market Performance Heatmap</h2>
+            <small style="color:var(--text-muted);">किसी भी सेक्टर बॉक्स पर क्लिक करके सीधे उस सेक्टर के सभी स्टॉक्स स्कैन करें</small>
           </div>
         </div>
+        <div id="heatmap-container" class="heatmap-grid"></div>
+      </div>
+    </section>
 
-        <div class="chart-toolbar" style="margin-bottom: 12px;">
-          <div class="chart-tabs">
-            <button type="button" id="tab-nse-chart" class="btn btn-primary btn-sm">
-              📊 NSE Listing-to-Date
-            </button>
-            <button type="button" id="tab-tv-live" class="btn btn-secondary btn-sm">
-              📈 TradingView Chart (D/W/M)
-            </button>
-            <button type="button" id="tab-financials" class="btn btn-secondary btn-sm">
-              📑 360° Pro Research &amp; Financials
-            </button>
+    <!-- VIEW 3: MY WATCHLIST & PORTFOLIO TRACKER -->
+    <section id="view-watchlist" style="display:none;">
+      <div class="panel-card">
+        <h2 style="margin:0 0 10px 0;font-size:16px;">⭐ My Watchlist &amp; Personal Portfolio Tracker</h2>
+        <p style="font-size:12.5px;color:var(--text-muted);margin-bottom:12px;">मुख्य टेबल में किसी भी स्टॉक के आगे <b>☆</b> दबाकर उसे अपनी वॉचलिस्ट में जोड़ें और अपना Buy Price व Quantity डालकर लाइव मुनाफ़ा/नुकसान ट्रैक करें।</p>
+        <div id="watchlist-container"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: HEAD-TO-HEAD COMPARISON -->
+    <section id="view-compare" style="display:none;">
+      <div class="panel-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <div>
+            <h2 style="margin:0;font-size:16px;">⚖️ Head-to-Head Stock Comparison (2 से 4 कंपनियों की सीधी तुलना)</h2>
+            <small style="color:var(--text-muted);">टेबल में <b>⚖️</b> आइकन दबाकर किन्हीं भी 4 कंपनियों को तुलना के लिए चुनें</small>
           </div>
-          <div id="nse-tf-buttons" class="tf-buttons">
-            <button type="button" class="chip active" data-tf="1D">1D</button>
-            <button type="button" class="chip" data-tf="1W">1W</button>
-            <button type="button" class="chip" data-tf="1M">1M</button>
-            <button type="button" class="chip" data-tf="3M">3M</button>
-            <span class="tf-divider"></span>
-            <button type="button" class="chip" data-zoom="in" title="Zoom In">➕</button>
-            <button type="button" class="chip" data-zoom="out" title="Zoom Out">➖</button>
-            <button type="button" class="chip" data-range="6M">6M</button>
-            <button type="button" class="chip" data-range="1Y">1Y</button>
-            <button type="button" class="chip" data-range="5Y">5Y</button>
-            <button type="button" class="chip" data-range="ALL">ALL</button>
-          </div>
+          <button type="button" class="btn btn-danger btn-sm" onclick="window.clearCompareList()">Clear All</button>
         </div>
+        <div id="compare-container"></div>
+      </div>
+    </section>
 
-        <div id="chart-view-section" class="chart-section">
-          <div id="chart-ohlc-readout" class="ohlc-readout">चार्ट लोड हो रहा है...</div>
-          <div id="tv-chart-container" class="chart-box"></div>
+    <!-- VIEW 5: DVM TOPPERS & ZERO PLEDGE GEMS -->
+    <section id="view-superstars" style="display:none;">
+      <div class="panel-card">
+        <h2 style="margin:0 0 10px 0;font-size:16px;">🏆 Institutional DVM Champions &amp; Zero-Pledge Quality Leaders</h2>
+        <p style="font-size:12.5px;color:var(--text-muted);margin-bottom:12px;">उच्च Durability, उचित Valuation, मज़बूत Momentum और 0% Promoter Pledge वाले शीर्ष भारतीय स्टॉक्स।</p>
+        <div id="superstars-container"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 360° STOCK DETAIL & RESEARCH MODAL -->
+  <div id="detail-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h2 id="modal-title" style="margin:0;font-size:18px;">Stock Name</h2>
+          <div id="modal-subtitle" style="font-size:12.5px;color:var(--text-muted);margin-top:3px;"></div>
         </div>
-
-        <div id="financials-view-section" class="financials-section" style="display: none;">
-          <div id="financials-content"></div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+          <span id="modal-pattern-badge" class="pat-pill pat-neutral">Pattern</span>
+          <a id="tv-external-link" href="#" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">TradingView ↗</a>
+          <button type="button" id="close-modal" class="btn btn-danger btn-sm">✕ बंद करें</button>
         </div>
+      </div>
 
+      <!-- MODAL TOP TABS -->
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+        <button type="button" id="tab-nse-chart" class="btn btn-primary btn-sm">🕯️ Exchange Listing-to-Date Chart</button>
+        <button type="button" id="tab-tv-live" class="btn btn-secondary btn-sm">📈 TradingView Live Chart</button>
+        <button type="button" id="tab-financials" class="btn btn-secondary btn-sm">🏢 360° Pro Research, DVM, SWOT &amp; 16Q Financials</button>
+      </div>
+
+      <!-- CHART VIEW -->
+      <div id="chart-view-section">
+        <div id="nse-tf-buttons" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;align-items:center;">
+          <button type="button" class="chip active" data-tf="1D">1D</button>
+          <button type="button" class="chip" data-tf="1W">1W</button>
+          <button type="button" class="chip" data-tf="1M">1M</button>
+          <button type="button" class="chip" data-tf="3M">3M</button>
+          <span style="color:var(--border-strong);">|</span>
+          <button type="button" class="chip" data-range="6M">6M</button>
+          <button type="button" class="chip" data-range="1Y">1Y</button>
+          <button type="button" class="chip" data-range="5Y">5Y</button>
+          <button type="button" class="chip" data-range="ALL">MAX</button>
+          <button type="button" class="chip" data-zoom="in">➕ Zoom In</button>
+          <button type="button" class="chip" data-zoom="out">➖ Zoom Out</button>
+        </div>
+        <div id="chart-ohlc-readout" style="font-size:12px;color:var(--text-muted);margin-bottom:6px;"></div>
+        <div id="tv-chart-container" style="width:100%;height:390px;border-radius:10px;overflow:hidden;border:1px solid var(--border-color);"></div>
         <div id="modal-body" class="modal-grid"></div>
       </div>
-    </div>
 
-    <script src="research_panel.js?v=2"></script>
-    <script src="script.js?v=10"></script>
-  </body>
+      <!-- 360 PRO RESEARCH VIEW -->
+      <div id="financials-view-section" style="display:none;">
+        <div id="financials-content"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTRL+K COMMAND PALETTE MODAL -->
+  <div id="cmd-modal" class="modal-backdrop" onclick="if(event.target.id==='cmd-modal') this.style.display='none'">
+    <div class="modal-box" style="max-width:600px;margin-top:60px;">
+      <input type="text" id="cmd-input" placeholder="तुरंत किसी भी कंपनी, सिंबल या BSE कोड को खोजें..." oninput="window.filterCommandPalette(this.value)" style="font-size:15px;padding:12px;" />
+      <div id="cmd-results" style="max-height:340px;overflow-y:auto;margin-top:10px;display:flex;flex-direction:column;gap:6px;"></div>
+    </div>
+  </div>
+
+  <footer>
+    <strong>BharatStock Screener Pro</strong> — NSE &amp; BSE All-India Equity Analytics • केवल शैक्षणिक एवं शोध (Research) उद्देश्य हेतु निर्मित (SEBI-पंजीकृत निवेश सलाह नहीं)।
+  </footer>
+
+  <script src="research_panel.js"></script>
+  <script src="script.js"></script>
+</body>
 </html>
