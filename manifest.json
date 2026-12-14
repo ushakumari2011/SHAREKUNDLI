@@ -1,0 +1,9 @@
+{
+  "name": "BharatStock Screener Pro",
+  "short_name": "BharatStock",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#090e1a",
+  "theme_color": "#0f172a",
+  "description": "All-India NSE & BSE Institutional Stock Screener, DVM Analytics & 16Q Financials"
+}
