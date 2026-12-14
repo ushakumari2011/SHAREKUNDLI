@@ -1,8 +1,10 @@
-name: Daily Fundamentals & Morning News (6 AM IST)
+name: Daily All-Stocks Fundamentals & News Sync
 
 on:
   schedule:
-    - cron: '30 0 * * *' # रोज़ सुबह 6:00 AM IST (00:30 UTC)
+    # भारतीय समय (IST) रात 12:30 AM से सुबह 6:30 AM तक हर 30 मिनट में (कुल ~12 रन × 250 स्टॉक्स = सभी 2200+ स्टॉक्स रोज़ अपडेट)
+    - cron: '*/30 19-23 * * *'
+    - cron: '0,30 0 * * *'
   workflow_dispatch:
 
 permissions:
@@ -23,7 +25,7 @@ jobs:
       - name: Install dependencies
         run: pip install yfinance pandas requests
 
-      - name: Run fundamentals, technical patterns & morning news script
+      - name: Run 250-stock oldest-first update batch
         run: python fill_fundamentals.py
 
       - name: Commit and push updated data
@@ -31,5 +33,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add fundamentals/ fundamentals_cache.json
-          git diff --staged --quiet || git commit -m "Morning 6 AM Update: Fundamentals, Patterns & News"
+          git diff --staged --quiet || git commit -m "Auto Sync: Fundamentals, Upcoming Results, Dividends & News"
           git push
