@@ -26,7 +26,7 @@ if os.path.exists("fundamentals_cache.json"):
     except Exception:
         cache = {}
 
-def safe_df_to_dict(df, max_cols=4):
+def safe_df_to_dict(df, max_cols=12):
     if df is None or df.empty:
         return {}
     out = {}
@@ -175,36 +175,76 @@ def analyze_technical_levels(hist_df, stock_row):
         "illustrativeTarget2": target_2
     }
 
-def fetch_google_news_items(query_str, limit=4):
+def fetch_strict_company_news(clean_name, sym, extra_keywords="", limit=4):
     items = []
     try:
+        query_str = f'("{clean_name}" OR "{sym}") {extra_keywords}'.strip()
         q = urllib.parse.quote(query_str)
         url = f"https://news.google.com/rss/search?q={q}&hl=en-IN&gl=IN&ceid=IN:en"
         resp = requests.get(url, timeout=6, headers={"User-Agent": "Mozilla/5.0"})
         if resp.status_code == 200:
             root = ET.fromstring(resp.text)
-            for item in root.findall("./channel/item")[:limit]:
+            first_word = clean_name.split()[0].lower() if clean_name else sym.lower()
+            sym_low = sym.lower()
+
+            for item in root.findall("./channel/item"):
                 title = item.findtext("title") or ""
-                link = item.findtext("link") or ""
-                pub_date = (item.findtext("pubDate") or "")[:16]
-                source = item.findtext("source") or "Market News"
-                items.append({
-                    "title": title,
-                    "link": link,
-                    "date": pub_date,
-                    "source": source
-                })
+                title_low = title.lower()
+                if (len(first_word) >= 3 and first_word in title_low) or (len(sym_low) >= 3 and sym_low in title_low):
+                    link = item.findtext("link") or ""
+                    pub_date = (item.findtext("pubDate") or "")[:16]
+                    source = item.findtext("source") or "Market News"
+                    items.append({
+                        "title": title,
+                        "link": link,
+                        "date": pub_date,
+                        "source": source
+                    })
+                    if len(items) >= limit:
+                        break
     except Exception:
         pass
     return items
 
-# Smart Oldest-First Priority:
-# 1. जो फ़ाइलें अभी तक नहीं बनी हैं (timestamp = 0)
-# 2. जो फ़ाइलें सबसे पहले अपडेट हुई थीं (सबसे पुराना mtime)
-# इससे 24 घंटे में 10 बार चलकर सभी 2200+ स्टॉक्स हर दिन अपडेट होंगे।
+def fetch_nse_concalls_and_filings(sym):
+    filings = []
+    try:
+        session = requests.Session()
+        headers = {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+            "Accept": "application/json, text/plain, */*",
+            "Referer": f"https://www.nseindia.com/get-quotes/equity?symbol={sym}"
+        }
+        session.get("https://www.nseindia.com", headers=headers, timeout=5)
+        api_url = f"https://www.nseindia.com/api/corporate-announcements?index=equities&symbol={urllib.parse.quote(sym)}"
+        r = session.get(api_url, headers=headers, timeout=6)
+        if r.status_code == 200:
+            data = r.json()
+            if isinstance(data, list):
+                priority_kw = ("concall", "transcript", "earnings call", "investor presentation", "financial result", "outcome of board", "dividend")
+                sorted_ann = sorted(
+                    data[:35],
+                    key=lambda x: 0 if any(k in (x.get("desc", "") + " " + x.get("attchmntText", "")).lower() for k in priority_kw) else 1
+                )
+                for ann in sorted_ann[:6]:
+                    desc = ann.get("desc") or ann.get("attchmntText") or "NSE Announcement"
+                    pdf_url = ann.get("attchmntFile") or f"https://www.nseindia.com/get-quotes/equity?symbol={sym}"
+                    dt = (ann.get("an_dt") or "")[:16]
+                    is_concall = any(k in (desc + " " + (ann.get("attchmntText") or "")).lower() for k in ("concall", "transcript", "earnings call", "presentation"))
+                    filings.append({
+                        "title": desc,
+                        "detail": (ann.get("attchmntText") or "")[:140],
+                        "pdfUrl": pdf_url,
+                        "date": dt,
+                        "type": "Concall / PPT" if is_concall else "NSE Filing"
+                    })
+    except Exception:
+        pass
+    return filings
+
 def get_priority(s):
     path = f"fundamentals/{s['symbol']}.json"
-    if not os.path.exists(path) or os.path.getsize(path) <=2200 :
+    if not os.path.exists(path) or os.path.getsize(path) <= 2200:
         return 0
     return os.path.getmtime(path)
 
@@ -226,10 +266,24 @@ def process_stock(s):
         cf_df = tk.cashflow
         hist_df = tk.history(period="3mo", interval="1d")
 
-        bs = safe_df_to_dict(bs_df, 4)
-        pl = safe_df_to_dict(fin_df, 4)
-        q_pl = safe_df_to_dict(q_fin_df, 4)
-        cf = safe_df_to_dict(cf_df, 4)
+        existing_data = {}
+        if os.path.exists(out_file):
+            try:
+                with open(out_file, "r", encoding="utf-8") as ef:
+                    existing_data = json.load(ef)
+            except Exception:
+                existing_data = {}
+
+        def merge_periods(old_dict, new_dict, limit=12):
+            merged = dict(old_dict or {})
+            merged.update(new_dict or {})
+            sorted_keys = sorted(merged.keys(), reverse=True)[:limit]
+            return {k: merged[k] for k in sorted_keys}
+
+        bs = merge_periods(existing_data.get("balanceSheet"), safe_df_to_dict(bs_df, 12), 10)
+        pl = merge_periods(existing_data.get("profitLoss"), safe_df_to_dict(fin_df, 12), 10)
+        q_pl = merge_periods(existing_data.get("quarterlyResults"), safe_df_to_dict(q_fin_df, 12), 12)
+        cf = merge_periods(existing_data.get("cashFlow"), safe_df_to_dict(cf_df, 12), 10)
 
         if not info and not bs and not pl:
             return sym, None
@@ -247,7 +301,6 @@ def process_stock(s):
 
         graham_value = round(math.sqrt(22.5 * eps * bv), 2) if (eps > 0 and bv > 0) else 0
 
-        # Shareholding व Top Investors
         promoter_hold = round((info.get("heldPercentInsiders") or 0) * 100, 2)
         inst_hold = round((info.get("heldPercentInstitutions") or 0) * 100, 2)
         public_hold = round(max(0, 100 - promoter_hold - inst_hold), 2) if (promoter_hold or inst_hold) else 0
@@ -267,7 +320,6 @@ def process_stock(s):
         except Exception:
             pass
 
-        # Upcoming Results (Earnings Date) और Dividend इतिहास
         upcoming_events = {
             "nextEarningsDate": "घोषणा प्रतीक्षित",
             "exDividendDate": "-",
@@ -286,7 +338,7 @@ def process_stock(s):
 
             divs = tk.dividends
             if divs is not None and not divs.empty:
-                recent_divs = divs.tail(4)[::-1]
+                recent_divs = divs.tail(5)[::-1]
                 for dt_idx, div_val in recent_divs.items():
                     upcoming_events["dividendHistory"].append({
                         "date": str(dt_idx)[:10],
@@ -333,12 +385,12 @@ def process_stock(s):
         elif profit_cagr and profit_cagr < 0:
             cons.append({"title": f"मुनाफ़े में गिरावट (3Y CAGR: {profit_cagr}%)", "detail": "पिछले वर्षों की तुलना में कंपनी के शुद्ध लाभ में कमी आई है।"})
 
-        # ताज़ा खबरें, भविष्य की योजनाएं, फंड हाउस कमेंट्री व कॉर्पोरेट एक्शन
         clean_name = comp_name.replace("Limited", "").replace("Ltd.", "").replace("Ltd", "").strip()
-        latest_news = fetch_google_news_items(f"{clean_name} OR {sym} NSE share news", 4)
-        future_plans = fetch_google_news_items(f"{clean_name} expansion capex order future plan", 3)
-        fund_commentary = fetch_google_news_items(f"{clean_name} target price brokerage mutual fund", 3)
-        corporate_actions = fetch_google_news_items(f"{clean_name} dividend bonus split quarterly results concall", 3)
+        latest_news = fetch_strict_company_news(clean_name, sym, "share news OR results", 4)
+        future_plans = fetch_strict_company_news(clean_name, sym, "expansion OR capex OR order OR future plan", 3)
+        fund_commentary = fetch_strict_company_news(clean_name, sym, "target price OR brokerage OR mutual fund", 3)
+        corporate_actions = fetch_strict_company_news(clean_name, sym, "dividend OR concall OR transcript OR quarterly", 3)
+        nse_filings_list = fetch_nse_concalls_and_filings(sym)
 
         cache_entry = {
             "sector": sector,
@@ -362,6 +414,7 @@ def process_stock(s):
             "healthScore": health_score,
             "grahamFairValue": graham_value,
             "upcomingEvents": upcoming_events,
+            "nseFilings": nse_filings_list,
             "technicalAnalysis": tech_data,
             "piotroski": {
                 "score": f_score,
@@ -421,4 +474,4 @@ with ThreadPoolExecutor(max_workers=4) as executor:
 with open("fundamentals_cache.json", "w", encoding="utf-8") as f:
     json.dump(cache, f, ensure_ascii=False)
 
-print(f"Batch Completed! Updated 250 oldest/missing stocks. Total cached: {len(cache)}")
+print(f"Batch Completed! Updated 250 stocks. Total cached: {len(cache)}")
