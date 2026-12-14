@@ -87,7 +87,7 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
       ema50: liveStock.ema50 || 0,
       ema200: liveStock.ema200 || 0,
       rsi: liveStock.rsi || 50,
-      pattern: liveStock.pattern || "Normal Trend",
+      pattern: liveStock.pattern || "Consolidation",
       trend: liveStock.patternSignal || "Neutral",
       support: liveStock.cmp ? +(liveStock.cmp * 0.94).toFixed(2) : "-",
       resistance: liveStock.cmp ? +(liveStock.cmp * 1.07).toFixed(2) : "-",
@@ -370,7 +370,7 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
   container.innerHTML = `
     <div style="display:flex;flex-direction:column;gap:14px;">
 
-      <!-- LISTING & IDENTITY BAR (NSE + BSE UNIQUE IDENTIFIER) -->
+      <!-- LISTING & IDENTITY BAR -->
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;border-radius:8px;background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.25);font-size:12px;">
         <div>
           <span style="background:#38bdf8;color:#0f172a;font-weight:700;padding:2px 8px;border-radius:12px;font-size:11px;">🏛️ Listed: ${listedBadge}</span>
@@ -483,7 +483,7 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
         </div>
       </div>
 
-      <!-- TAB 2: 12 QUARTERS & 6-8 YEARS FINANCIALS -->
+      <!-- TAB 2: 12-16 QUARTERS & 8-10 YEARS FINANCIALS -->
       <div id="${symbol}_tab_fin" style="display:none;flex-direction:column;gap:14px;">
         ${buildVisualChart(safeData.quarterlyResults, "📊 तिमाही Sales vs Net Profit विज़ुअल ग्राफ़ (₹ Cr)")}
         <div class="fin-block">
