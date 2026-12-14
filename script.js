@@ -94,6 +94,8 @@ async function loadStocksData() {
 
     allStocks = raw.map((s) => ({
       ...s,
+      exchange: s.exchange || "NSE",
+      listedOn: s.listedOn || s.exchange || "NSE",
       pattern: s.pattern || "None",
       patternSignal: s.patternSignal || "Neutral",
       volRatio: s.avgVolume > 0 ? +(s.volume / s.avgVolume).toFixed(2) : 0,
@@ -101,7 +103,9 @@ async function loadStocksData() {
     window.allStocks = allStocks;
 
     const updated = allStocks.length > 0 ? allStocks[0].lastUpdated || "" : "";
-    badge.textContent = `● ${allStocks.length} NSE Stocks • IST: ${updated}`;
+    const bseOnlyCount = allStocks.filter((s) => s.exchange === "BSE").length;
+    const labelPrefix = bseOnlyCount > 0 ? "NSE & BSE Stocks" : "NSE Stocks";
+    badge.textContent = `● ${allStocks.length} ${labelPrefix} • IST: ${updated}`;
     populateSectors();
 
     if (state.scanned || state.showAll) {
@@ -171,7 +175,8 @@ function applyFilters() {
     if (q) {
       const sym = (s.symbol || "").toLowerCase();
       const name = (s.name || "").toLowerCase();
-      if (!sym.includes(q) && !name.includes(q)) return false;
+      const bse = String(s.bseCode || "").toLowerCase();
+      if (!sym.includes(q) && !name.includes(q) && !bse.includes(q)) return false;
     }
     if (state.sector !== "ALL" && s.sector !== state.sector) return false;
 
@@ -225,12 +230,12 @@ function renderTable(rows) {
   const summaryEl = document.getElementById("active-filter-summary");
 
   if (!state.scanned && !state.showAll) {
-    countEl.textContent = `0 stocks shown (${allStocks.length} ready)`;
+    countEl.textContent = `0 stocks shown (${allStocks.length} NSE + BSE ready)`;
     summaryEl.textContent = "";
     body.innerHTML = `
       <tr>
         <td colspan="12" style="text-align:center; padding:44px; color:var(--text-muted);">
-          ऊपर सर्च बॉक्स, पैटर्न या फ़िल्टर नियम चुनें और हरा बटन <b>🔍 Run Scan / Search</b> दबाएं।
+          ऊपर सर्च बॉक्स (NSE/BSE नाम, सिंबल या BSE कोड), पैटर्न या फ़िल्टर नियम चुनें और हरा बटन <b>🔍 Run Scan / Search</b> दबाएं।
         </td>
       </tr>`;
     return;
@@ -243,7 +248,7 @@ function renderTable(rows) {
   if (state.rules.length) tags.push(`${state.rules.length} Custom Rule(s)`);
   summaryEl.textContent = tags.length ? `Active: ${tags.join(" | ")}` : "Showing All Stocks";
 
-  countEl.textContent = `✔ ${rows.length} Stocks Found`;
+  countEl.textContent = `✔ ${rows.length} Unique Stocks Found`;
 
   if (!rows.length) {
     body.innerHTML = `
@@ -262,11 +267,14 @@ function renderTable(rows) {
       const chg = Number(s.changePct || 0);
       const cls = chg >= 0 ? "pos" : "neg";
       const sign = chg >= 0 ? "+" : "";
+      const exTag = s.exchange === "BSE"
+        ? `<span style="font-size:9.5px;background:rgba(245,158,11,0.2);color:#f59e0b;padding:1px 5px;border-radius:4px;margin-left:4px;">BSE</span>`
+        : (s.listedOn === "NSE + BSE" ? `<span style="font-size:9.5px;background:rgba(56,189,248,0.18);color:#38bdf8;padding:1px 5px;border-radius:4px;margin-left:4px;">NSE+BSE</span>` : "");
       return `
       <tr data-symbol="${s.symbol}" style="cursor:pointer;">
         <td>
-          <strong>${s.symbol}</strong>
-          <div style="font-size:11px; color:var(--text-muted); max-width:200px; overflow:hidden; text-overflow:ellipsis;">${s.name || ""}</div>
+          <strong>${s.symbol}</strong>${exTag}
+          <div style="font-size:11px; color:var(--text-muted); max-width:210px; overflow:hidden; text-overflow:ellipsis;">${s.name || ""}</div>
         </td>
         <td><strong>₹${Number(s.cmp || 0).toLocaleString("en-IN")}</strong></td>
         <td><span class="chg-pill ${cls}">${sign}${chg}%</span></td>
@@ -357,7 +365,7 @@ function drawNSEChart() {
   if (!currentHistoryRaw.length || typeof LightweightCharts === "undefined") {
     container.innerHTML = `
       <div style="display:flex; align-items:center; justify-content:center; height:100%; color:var(--text-muted); text-align:center; padding:20px;">
-        इस स्टॉक का पूरा इतिहास अभी लोड नहीं हुआ है। ऊपर <b>📈 TradingView Chart</b> पर क्लिक करके चार्ट देखें।
+        इस स्टॉक का चार्ट इतिहास अभी लोड नहीं हुआ है। ऊपर <b>📈 TradingView Chart</b> पर क्लिक करके लाइव चार्ट देखें।
       </div>`;
     return;
   }
@@ -365,7 +373,7 @@ function drawNSEChart() {
   const c = getChartThemeColors();
   const chart = LightweightCharts.createChart(container, {
     width: container.clientWidth || 800,
-    height: 360,
+    height: 390,
     layout: {
       background: { color: c.bg },
       textColor: c.text,
@@ -374,13 +382,21 @@ function drawNSEChart() {
       vertLines: { color: c.grid },
       horzLines: { color: c.grid },
     },
+    crosshair: {
+      mode: LightweightCharts.CrosshairMode.Normal,
+    },
+    rightPriceScale: {
+      borderColor: c.border,
+      scaleMargins: { top: 0.08, bottom: 0.22 },
+    },
     timeScale: {
       borderColor: c.border,
-      rightOffset: 5,
-      barSpacing: 8,
+      rightOffset: 6,
+      barSpacing: 9,
+      minBarSpacing: 1.5,
     },
-    handleScroll: { mouseWheel: true, pressedMouseMove: true, horzTouchDrag: true },
-    handleScale: { axisPressedMouseMove: true, mouseWheel: true, pinch: true },
+    handleScroll: { mouseWheel: true, pressedMouseMove: true, horzTouchDrag: true, vertTouchDrag: true },
+    handleScale: { axisPressedMouseMove: { time: true, price: true }, axisDoubleClickReset: { time: true, price: true }, mouseWheel: true, pinch: true },
   });
 
   const candleSeries = chart.addCandlestickSeries({
@@ -393,17 +409,56 @@ function drawNSEChart() {
 
   const candles = aggregateCandles(currentHistoryRaw, currentTF);
   candleSeries.setData(candles);
-  chart.timeScale().fitContent();
 
-  const firstDate = candles[0]?.time || "";
-  const lastDate = candles[candles.length - 1]?.time || "";
-  readout.textContent = `NSE ${currentTF} Chart (${firstDate} से ${lastDate} तक • कुल ${candles.length} कैंडल्स)`;
+  const hasVol = currentHistoryRaw.some((row) => row.length >= 6 && Number(row[5]) > 0);
+  if (hasVol && currentTF === "1D") {
+    const volSeries = chart.addHistogramSeries({
+      priceFormat: { type: "volume" },
+      priceScaleId: "",
+      scaleMargins: { top: 0.82, bottom: 0 },
+    });
+    const volData = currentHistoryRaw.map((d) => {
+      const o = Number(d[1]);
+      const cl = Number(d[4]);
+      return {
+        time: d[0],
+        value: Number(d[5] || 0),
+        color: cl >= o ? "rgba(16, 185, 129, 0.45)" : "rgba(239, 68, 68, 0.45)",
+      };
+    });
+    volSeries.setData(volData);
+  }
+
+  const calcEMA = (arr, period) => {
+    const k = 2 / (period + 1);
+    let ema = arr[0]?.close || 0;
+    return arr.map((pt) => {
+      ema = pt.close * k + ema * (1 - k);
+      return { time: pt.time, value: +ema.toFixed(2) };
+    });
+  };
+
+  chart.addLineSeries({ color: "#38bdf8", lineWidth: 1.8, priceLineVisible: false, lastValueVisible: false }).setData(calcEMA(candles, 20));
+  chart.addLineSeries({ color: "#f59e0b", lineWidth: 1.8, priceLineVisible: false, lastValueVisible: false }).setData(calcEMA(candles, 50));
+  chart.addLineSeries({ color: "#a855f7", lineWidth: 2, priceLineVisible: false, lastValueVisible: false }).setData(calcEMA(candles, 200));
+
+  if (candles.length > 130 && currentTF === "1D") {
+    chart.timeScale().setVisibleLogicalRange({ from: candles.length - 130, to: candles.length + 5 });
+  } else {
+    chart.timeScale().fitContent();
+  }
+
+  const exLabel = currentModalStock?.exchange || "NSE";
+  const lastC = candles[candles.length - 1];
+  readout.innerHTML = lastC
+    ? `<b>${exLabel} Original (${currentTF})</b> | ${lastC.time} | O: <b>₹${lastC.open}</b> H: <b>₹${lastC.high}</b> L: <b>₹${lastC.low}</b> C: <b>₹${lastC.close}</b> &nbsp;•&nbsp; <span style="color:#38bdf8;">━ 20 EMA</span> <span style="color:#f59e0b;">━ 50 EMA</span> <span style="color:#a855f7;">━ 200 EMA</span>`
+    : "";
 
   chart.subscribeCrosshairMove((param) => {
     if (!param || !param.time || !param.seriesData) return;
     const data = param.seriesData.get(candleSeries);
     if (data) {
-      readout.textContent = `${param.time} (${currentTF}) | O: ₹${data.open}  H: ₹${data.high}  L: ₹${data.low}  C: ₹${data.close}`;
+      readout.innerHTML = `<b>${exLabel} (${currentTF})</b> | ${param.time} | O: <b>₹${data.open}</b> H: <b>₹${data.high}</b> L: <b>₹${data.low}</b> C: <b>₹${data.close}</b> &nbsp;•&nbsp; <span style="color:#38bdf8;">━ 20 EMA</span> <span style="color:#f59e0b;">━ 50 EMA</span> <span style="color:#a855f7;">━ 200 EMA</span>`;
     }
   });
 
@@ -423,7 +478,7 @@ function drawTradingViewLive(symbol) {
   container.innerHTML = `
     <iframe
       src="https://s.tradingview.com/widgetembed/?frameElementId=tv_embed&symbol=BSE%3A${encodeURIComponent(symbol)}&interval=D&hidetoptoolbar=1&hidesidetoolbar=0&symboledit=1&saveimage=0&toolbarbg=f1f3f6&studies=MASimple%40tv-basicstudies&theme=${c.tvTheme}&style=1&timezone=Asia%2FKolkata&withdateranges=1&showpopupbutton=1"
-      style="width:100%; height:360px; border:none; border-radius:8px;"
+      style="width:100%; height:390px; border:none; border-radius:8px;"
       allowtransparency="true"
       scrolling="no"
     ></iframe>`;
@@ -486,10 +541,12 @@ function showModal(symbol) {
 
   const chg = Number(s.changePct || 0);
   const sign = chg >= 0 ? "+" : "";
+  const exch = s.exchange || "NSE";
+  const bseInfo = s.bseCode ? ` • BSE: ${s.bseCode}` : "";
 
   document.getElementById("modal-title").textContent = `${s.name} (${s.symbol})`;
   document.getElementById("modal-subtitle").textContent =
-    `NSE CMP: ₹${Number(s.cmp || 0).toLocaleString("en-IN")} (${sign}${chg}%) • Sector: ${s.sector || "NSE Equity"}`;
+    `${exch} CMP: ₹${Number(s.cmp || 0).toLocaleString("en-IN")} (${sign}${chg}%) • Sector: ${s.sector || "Equity"}${bseInfo}`;
 
   const patBadge = document.getElementById("modal-pattern-badge");
   if (s.pattern && s.pattern !== "None") {
@@ -506,8 +563,9 @@ function showModal(symbol) {
     patBadge.textContent = "Pattern: Normal Trend";
   }
 
+  const tvPrefix = exch === "BSE" ? "BSE" : "NSE";
   document.getElementById("tv-external-link").href =
-    `https://www.tradingview.com/chart/?symbol=NSE%3A${encodeURIComponent(s.symbol)}`;
+    `https://www.tradingview.com/chart/?symbol=${tvPrefix}%3A${encodeURIComponent(s.symbol)}`;
 
   document.getElementById("modal-body").innerHTML = `
     <div class="stat-card"><div class="stat-label">20 EMA</div><div class="stat-val">₹${formatNum(s.ema20)}</div></div>
