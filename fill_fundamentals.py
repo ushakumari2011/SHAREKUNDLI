@@ -1,8 +1,12 @@
 import os
 import json
+import math
 import time
+import urllib.parse
+import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import pandas as pd
+import requests
 import yfinance as yf
 
 os.makedirs("fundamentals", exist_ok=True)
@@ -22,11 +26,11 @@ if os.path.exists("fundamentals_cache.json"):
     except Exception:
         cache = {}
 
-def safe_df_to_dict(df):
+def safe_df_to_dict(df, max_cols=4):
     if df is None or df.empty:
         return {}
     out = {}
-    cols = list(df.columns)[:4]
+    cols = list(df.columns)[:max_cols]
     for col in cols:
         year_label = str(col)[:10]
         col_data = {}
@@ -36,13 +40,193 @@ def safe_df_to_dict(df):
         out[year_label] = col_data
     return out
 
+def get_val(df, keys, col_idx=0):
+    if df is None or df.empty or df.shape[1] <= col_idx:
+        return None
+    for k in keys:
+        if k in df.index:
+            val = df.iloc[df.index.get_loc(k), col_idx]
+            if pd.notna(val):
+                return float(val)
+    return None
+
+def calculate_piotroski_score(bs, fin, cf):
+    score = 0
+    reasons = []
+    try:
+        ni_curr = get_val(fin, ["Net Income", "Net Income Common Stockholders"], 0)
+        ta_curr = get_val(bs, ["Total Assets"], 0)
+        if ni_curr is not None and ni_curr > 0:
+            score += 1
+            reasons.append("सकारात्मक शुद्ध मुनाफ़ा")
+
+        ocf_curr = get_val(cf, ["Operating Cash Flow", "Total Cash From Operating Activities"], 0)
+        if ocf_curr is not None and ocf_curr > 0:
+            score += 1
+            reasons.append("मज़बूत ऑपरेटिंग कैश फ़्लो")
+
+        ni_prev = get_val(fin, ["Net Income", "Net Income Common Stockholders"], 1)
+        ta_prev = get_val(bs, ["Total Assets"], 1)
+        if all(x is not None and x != 0 for x in [ni_curr, ta_curr, ni_prev, ta_prev]):
+            if (ni_curr / ta_curr) > (ni_prev / ta_prev):
+                score += 1
+                reasons.append("ROA में सुधार")
+
+        if ocf_curr is not None and ni_curr is not None and ocf_curr > ni_curr:
+            score += 1
+            reasons.append("उच्च कमाई गुणवत्ता (OCF > Net Profit)")
+
+        debt_curr = get_val(bs, ["Long Term Debt", "Total Debt"], 0) or 0
+        debt_prev = get_val(bs, ["Long Term Debt", "Total Debt"], 1) or 0
+        if debt_curr <= debt_prev:
+            score += 1
+            reasons.append("कर्ज़ स्थिर या कम हुआ")
+
+        ca_curr = get_val(bs, ["Current Assets", "Total Current Assets"], 0)
+        cl_curr = get_val(bs, ["Current Liabilities", "Total Current Liabilities"], 0)
+        ca_prev = get_val(bs, ["Current Assets", "Total Current Assets"], 1)
+        cl_prev = get_val(bs, ["Current Liabilities", "Total Current Liabilities"], 1)
+        if all(x is not None and x > 0 for x in [ca_curr, cl_curr, ca_prev, cl_prev]):
+            if (ca_curr / cl_curr) > (ca_prev / cl_prev):
+                score += 1
+                reasons.append("Current Ratio में सुधार")
+
+        sh_curr = get_val(bs, ["Ordinary Shares Number", "Share Issued"], 0)
+        sh_prev = get_val(bs, ["Ordinary Shares Number", "Share Issued"], 1)
+        if sh_curr is not None and sh_prev is not None and sh_curr <= sh_prev:
+            score += 1
+            reasons.append("इक्विटी डाइल्यूशन नहीं")
+
+        gp_curr = get_val(fin, ["Gross Profit"], 0)
+        rev_curr = get_val(fin, ["Total Revenue", "Operating Revenue"], 0)
+        gp_prev = get_val(fin, ["Gross Profit"], 1)
+        rev_prev = get_val(fin, ["Total Revenue", "Operating Revenue"], 1)
+        if all(x is not None and x > 0 for x in [gp_curr, rev_curr, gp_prev, rev_prev]):
+            if (gp_curr / rev_curr) > (gp_prev / rev_prev):
+                score += 1
+                reasons.append("ग्रॉस मार्जिन बढ़ा")
+
+        if all(x is not None and x > 0 for x in [rev_curr, ta_curr, rev_prev, ta_prev]):
+            if (rev_curr / ta_curr) > (rev_prev / ta_prev):
+                score += 1
+                reasons.append("एसेट टर्नओवर बढ़ा")
+    except Exception:
+        pass
+    return score, reasons
+
+def calc_cagr(fin, keys):
+    if fin is None or fin.empty or fin.shape[1] < 2:
+        return None
+    years = min(fin.shape[1] - 1, 3)
+    latest = get_val(fin, keys, 0)
+    oldest = get_val(fin, keys, years)
+    if latest and oldest and latest > 0 and oldest > 0:
+        return round(((latest / oldest) ** (1 / years) - 1) * 100, 2)
+    return None
+
+def analyze_technical_levels(hist_df, stock_row):
+    cmp_val = float(stock_row.get("cmp") or stock_row.get("price") or 0)
+    ema20 = float(stock_row.get("ema20") or 0)
+    ema50 = float(stock_row.get("ema50") or 0)
+    ema200 = float(stock_row.get("ema200") or 0)
+    rsi = float(stock_row.get("rsi") or 50)
+
+    support = round(cmp_val * 0.94, 2)
+    resistance = round(cmp_val * 1.08, 2)
+    pattern = "Sideways / Consolidation"
+    trend = "Neutral"
+
+    if hist_df is not None and not hist_df.empty and len(hist_df) >= 20:
+        recent = hist_df.tail(30)
+        cmp_val = round(float(hist_df["Close"].iloc[-1]), 2)
+        support = round(float(recent["Low"].min()), 2)
+        resistance = round(float(recent["High"].max()), 2)
+
+        if cmp_val > ema20 > ema50 > ema200 and ema200 > 0:
+            pattern = "Strong Bullish Uptrend (All EMAs Aligned)"
+            trend = "Bullish"
+        elif cmp_val >= resistance * 0.985 and rsi > 55:
+            pattern = "Resistance Breakout Zone"
+            trend = "Bullish"
+        elif rsi < 35 and cmp_val <= support * 1.03:
+            pattern = "Oversold Support Reversal Zone"
+            trend = "Potential Bounce"
+        elif cmp_val < ema50 < ema200 and ema200 > 0:
+            pattern = "Bearish Downtrend (Below Major EMAs)"
+            trend = "Bearish"
+
+    risk = max(cmp_val - support, cmp_val * 0.04)
+    stop_loss = round(max(cmp_val - risk, 1), 2)
+    target_1 = round(cmp_val + (risk * 1.5), 2)
+    target_2 = round(cmp_val + (risk * 2.5), 2)
+
+    return {
+        "cmp": cmp_val,
+        "ema20": ema20,
+        "ema50": ema50,
+        "ema200": ema200,
+        "rsi": rsi,
+        "pattern": pattern,
+        "trend": trend,
+        "support": support,
+        "resistance": resistance,
+        "illustrativeStopLoss": stop_loss,
+        "illustrativeTarget1": target_1,
+        "illustrativeTarget2": target_2
+    }
+
+def fetch_google_news_items(query_str, limit=4):
+    items = []
+    try:
+        q = urllib.parse.quote(query_str)
+        url = f"https://news.google.com/rss/search?q={q}&hl=en-IN&gl=IN&ceid=IN:en"
+        resp = requests.get(url, timeout=6, headers={"User-Agent": "Mozilla/5.0"})
+        if resp.status_code == 200:
+            root = ET.fromstring(resp.text)
+            for item in root.findall("./channel/item")[:limit]:
+                title = item.findtext("title") or ""
+                link = item.findtext("link") or ""
+                pub_date = (item.findtext("pubDate") or "")[:16]
+                source = item.findtext("source") or "Market News"
+                items.append({
+                    "title": title,
+                    "link": link,
+                    "date": pub_date,
+                    "source": source
+                })
+    except Exception:
+        pass
+    return items
+
+missing_stocks = [
+    s for s in stocks
+    if not os.path.exists(f"fundamentals/{s['symbol']}.json")
+    or os.path.getsize(f"fundamentals/{s['symbol']}.json") <= 750
+]
+batch = missing_stocks[:250] if missing_stocks else stocks[:250]
+
 def process_stock(s):
     sym = s["symbol"]
+    comp_name = s.get("name", sym)
     out_file = f"fundamentals/{sym}.json"
     try:
-        time.sleep(0.1)
+        time.sleep(0.35)
         tk = yf.Ticker(f"{sym}.NS")
         info = tk.info or {}
+
+        bs_df = tk.balance_sheet
+        fin_df = tk.financials
+        q_fin_df = tk.quarterly_financials
+        cf_df = tk.cashflow
+        hist_df = tk.history(period="3mo", interval="1d")
+
+        bs = safe_df_to_dict(bs_df, 4)
+        pl = safe_df_to_dict(fin_df, 4)
+        q_pl = safe_df_to_dict(q_fin_df, 4)
+        cf = safe_df_to_dict(cf_df, 4)
+
+        if not info and not bs and not pl:
+            return sym, None
 
         mcap = round((info.get("marketCap") or 0) / 1e7, 2)
         pe = round(info.get("trailingPE") or 0, 2)
@@ -50,30 +234,112 @@ def process_stock(s):
         roe = round((info.get("returnOnEquity") or 0) * 100, 2)
         roce = round((info.get("returnOnAssets") or 0) * 100, 2)
         de = round((info.get("debtToEquity") or 0) / 100, 2)
+        bv = round(info.get("bookValue") or 0, 2)
+        eps = round(info.get("trailingEps") or 0, 2)
         sector = info.get("sector") or s.get("sector") or "NSE Equity"
+        industry = info.get("industry") or ""
 
-        bs = safe_df_to_dict(tk.balance_sheet)
-        pl = safe_df_to_dict(tk.financials)
+        # प्रीमियम वैल्यूएशन इंडिकेटर: Graham Fair Value
+        graham_value = round(math.sqrt(22.5 * eps * bv), 2) if (eps > 0 and bv > 0) else 0
 
-        if not info and not bs:
-            return sym, cache.get(sym)
+        promoter_hold = round((info.get("heldPercentInsiders") or 0) * 100, 2)
+        inst_hold = round((info.get("heldPercentInstitutions") or 0) * 100, 2)
+        public_hold = round(max(0, 100 - promoter_hold - inst_hold), 2) if (promoter_hold or inst_hold) else 0
+
+        f_score, f_reasons = calculate_piotroski_score(bs_df, fin_df, cf_df)
+        sales_cagr = calc_cagr(fin_df, ["Total Revenue", "Operating Revenue"])
+        profit_cagr = calc_cagr(fin_df, ["Net Income", "Net Income Common Stockholders"])
+        tech_data = analyze_technical_levels(hist_df, s)
+
+        # समग्र हेल्थ स्कोर (10 में से)
+        health_score = 5.0
+        if f_score >= 7: health_score += 1.5
+        elif f_score <= 3: health_score -= 1.0
+        if roe >= 15: health_score += 1.5
+        elif roe < 8: health_score -= 0.5
+        if 0 <= de <= 0.5: health_score += 1.0
+        elif de > 1.5: health_score -= 1.0
+        if profit_cagr and profit_cagr > 12: health_score += 1.0
+        health_score = round(min(10.0, max(1.0, health_score)), 1)
+
+        pros, cons = [], []
+        if f_score >= 7:
+            pros.append({"title": f"मज़बूत Piotroski F-Score ({f_score}/9)", "detail": "कंपनी की लाभप्रदता, कैश फ़्लो और बैलेंस शीट के अधिकांश मानक सकारात्मक हैं।"})
+        elif f_score <= 3:
+            cons.append({"title": f"कमज़ोर Piotroski F-Score ({f_score}/9)", "detail": "मार्जिन, कैश फ़्लो या कर्ज़ के मोर्चे पर वित्तीय कमज़ोरी दिख रही है।"})
+
+        if roe >= 15:
+            pros.append({"title": f"उच्च ROE ({roe}%)", "detail": "कंपनी अपने शेयरधारकों की पूंजी पर बेहतरीन रिटर्न कमा रही है।"})
+        elif 0 < roe < 8:
+            cons.append({"title": f"कम ROE ({roe}%)", "detail": "पूंजी पर मिलने वाला रिटर्न अपेक्षाकृत कम है।"})
+
+        if 0 <= de < 0.5:
+            pros.append({"title": f"लगभग कर्ज़-मुक्त (Debt/Equity: {de})", "detail": "ब्याज खर्च कम होने से कंपनी का मुनाफ़ा सुरक्षित रहता है।"})
+        elif de > 1.2:
+            cons.append({"title": f"उच्च कर्ज़ स्तर (Debt/Equity: {de})", "detail": "कर्ज़ अधिक होने से ब्याज दरों में बदलाव का असर मुनाफ़े पर पड़ सकता है।"})
+
+        if sales_cagr and sales_cagr > 12:
+            pros.append({"title": f"तेज़ सेल्स ग्रोथ (3Y CAGR: {sales_cagr}%)", "detail": "कंपनी के उत्पादों/सेवाओं की मांग लगातार बढ़ रही है।"})
+        if profit_cagr and profit_cagr > 15:
+            pros.append({"title": f"मज़बूत प्रॉफ़िट ग्रोथ (3Y CAGR: {profit_cagr}%)", "detail": "शुद्ध मुनाफ़े में सालाना तेज़ बढ़ोतरी दर्ज की गई है।"})
+        elif profit_cagr and profit_cagr < 0:
+            cons.append({"title": f"मुनाफ़े में गिरावट (3Y CAGR: {profit_cagr}%)", "detail": "पिछले वर्षों की तुलना में कंपनी के शुद्ध लाभ में कमी आई है।"})
+
+        latest_news = fetch_google_news_items(f"{comp_name} OR {sym} share news", 4)
+        future_plans = fetch_google_news_items(f"{comp_name} expansion OR capex OR future plan OR order win", 3)
+        fund_commentary = fetch_google_news_items(f"{comp_name} brokerage target OR mutual fund OR analyst view", 3)
+
+        research_links = {
+            "nseFilings": f"https://www.nseindia.com/get-quotes/equity?symbol={sym}",
+            "concallsAndDocs": f"https://www.screener.in/company/{sym}/consolidated/#documents",
+            "quarterlyResults": f"https://www.screener.in/company/{sym}/consolidated/#quarters",
+            "annualReports": f"https://www.screener.in/company/{sym}/consolidated/#profit-loss",
+            "shareholding": f"https://www.screener.in/company/{sym}/consolidated/#shareholding",
+            "companyWebsite": info.get("website", "")
+        }
 
         cache_entry = {
             "sector": sector,
+            "industry": industry,
             "marketCap": mcap,
             "pe": pe,
             "roe": roe,
             "roce": roce,
             "debtToEquity": de,
+            "piotroski": f_score,
+            "healthScore": health_score
         }
 
         detail_data = {
             "symbol": sym,
-            "name": info.get("longName") or s.get("name", sym),
+            "name": info.get("longName") or comp_name,
             "sector": sector,
-            "industry": info.get("industry", ""),
-            "website": info.get("website", ""),
-            "summary": info.get("longBusinessSummary", ""),
+            "industry": industry,
+            "businessOverview": info.get("longBusinessSummary", ""),
+            "healthScore": health_score,
+            "grahamFairValue": graham_value,
+            "technicalAnalysis": tech_data,
+            "piotroski": {
+                "score": f_score,
+                "maxScore": 9,
+                "rating": "Strong" if f_score >= 7 else ("Average" if f_score >= 4 else "Weak"),
+                "points": f_reasons
+            },
+            "growth": {
+                "salesCagr": sales_cagr,
+                "profitCagr": profit_cagr
+            },
+            "shareholding": {
+                "promoter": promoter_hold,
+                "institutions": inst_hold,
+                "public": public_hold
+            },
+            "pros": pros,
+            "cons": cons,
+            "morningNews": latest_news,
+            "futurePlans": future_plans,
+            "fundHouseCommentary": fund_commentary,
+            "researchLinks": research_links,
             "ratios": {
                 "marketCap": mcap,
                 "pe": pe,
@@ -82,13 +348,15 @@ def process_stock(s):
                 "roce": roce,
                 "debtToEquity": de,
                 "dividendYield": round((info.get("dividendYield") or 0) * 100, 2),
-                "bookValue": round(info.get("bookValue") or 0, 2),
-                "eps": round(info.get("trailingEps") or 0, 2),
+                "bookValue": bv,
+                "eps": eps,
                 "fiftyTwoWeekHigh": info.get("fiftyTwoWeekHigh", 0),
                 "fiftyTwoWeekLow": info.get("fiftyTwoWeekLow", 0),
             },
-            "balanceSheet": bs,
+            "quarterlyResults": q_pl,
             "profitLoss": pl,
+            "balanceSheet": bs,
+            "cashFlow": cf
         }
 
         with open(out_file, "w", encoding="utf-8") as out:
@@ -96,10 +364,10 @@ def process_stock(s):
 
         return sym, cache_entry
     except Exception:
-        return sym, cache.get(sym)
+        return sym, None
 
-with ThreadPoolExecutor(max_workers=10) as executor:
-    futures = [executor.submit(process_stock, s) for s in stocks]
+with ThreadPoolExecutor(max_workers=3) as executor:
+    futures = [executor.submit(process_stock, s) for s in batch]
     for fut in as_completed(futures):
         sym, entry = fut.result()
         if entry:
@@ -108,4 +376,4 @@ with ThreadPoolExecutor(max_workers=10) as executor:
 with open("fundamentals_cache.json", "w", encoding="utf-8") as f:
     json.dump(cache, f, ensure_ascii=False)
 
-print(f"Completed! Updated {len(cache)} stocks.")
+print(f"Morning Batch Completed! Cached: {len(cache)} | Remaining: {max(0, len(missing_stocks) - len(batch))}")
