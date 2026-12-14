@@ -204,7 +204,7 @@ def fetch_google_news_items(query_str, limit=4):
 # इससे 24 घंटे में 10 बार चलकर सभी 2200+ स्टॉक्स हर दिन अपडेट होंगे।
 def get_priority(s):
     path = f"fundamentals/{s['symbol']}.json"
-    if not os.path.exists(path) or os.path.getsize(path) <= 750:
+    if not os.path.exists(path) or os.path.getsize(path) <=2200 :
         return 0
     return os.path.getmtime(path)
 
