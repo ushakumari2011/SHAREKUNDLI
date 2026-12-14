@@ -1,8 +1,8 @@
-name: Daily Fundamentals Update (Once a Day)
+name: Daily Fundamentals & Morning News (6 AM IST)
 
 on:
   schedule:
-    - cron: '30 13 * * 1-5'
+    - cron: '30 0 * * *' # रोज़ सुबह 6:00 AM IST (00:30 UTC)
   workflow_dispatch:
 
 permissions:
@@ -12,7 +12,7 @@ jobs:
   update-fundamentals:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      - name: Checkout repo
         uses: actions/checkout@v4
 
       - name: Set up Python
@@ -23,14 +23,13 @@ jobs:
       - name: Install dependencies
         run: pip install yfinance pandas requests
 
-      - name: Run fundamentals & balance sheet script
+      - name: Run fundamentals, technical patterns & morning news script
         run: python fill_fundamentals.py
 
-      - name: Commit and push fundamentals folder & cache
+      - name: Commit and push updated data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add fundamentals/ fundamentals_cache.json
-          git diff --staged --quiet || git commit -m "Update fundamentals & balance sheets"
-          git pull --rebase origin main || true
+          git diff --staged --quiet || git commit -m "Morning 6 AM Update: Fundamentals, Patterns & News"
           git push
