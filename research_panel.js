@@ -302,7 +302,7 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
       <!-- TOP INSTITUTIONAL BAR -->
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;border-radius:8px;background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.25);font-size:12px;">
         <div>
-          <span style="background:#38bdf8;color:#0f172a;font-weight:700;padding:2px 8px;border-radius:12px;">🏛️ ${safeData.listedOn || safeData.exchange}</span>
+          <span style="background:#38bdf8;color:#0f172a;font-weight:700;padding:2px 8px;border-radius:12px;">🏛️ ${safeData.listedOn || safeData.exchange || liveStock.exchange || "NSE"}</span>
           <span style="margin-left:6px;font-weight:700;">Symbol: ${symbol}</span>
           <span style="margin-left:8px;padding:2px 8px;border-radius:12px;background:${pledgePct === 0 ? 'rgba(16,185,129,0.2)' : 'rgba(239,68,68,0.2)'};color:${pledgePct === 0 ? '#10b981' : '#ef4444'};font-weight:700;">
             ${pledgePct === 0 ? "🛡️ Zero Promoter Pledge (0%)" : `⚠️ Promoter Pledge: ${pledgePct}%`}
