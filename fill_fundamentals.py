@@ -29,6 +29,25 @@ if os.path.exists("fundamentals_cache.json"):
     except Exception:
         cache = {}
 
+def get_yahoo_session_and_crumb():
+    """Yahoo Finance से 10-साल और 16-क्वार्टर इतिहास खींचने के लिए वैध Crumb सेशन बनाता है"""
+    sess = requests.Session()
+    sess.headers.update({
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+        "Accept": "*/*"
+    })
+    crumb = ""
+    try:
+        sess.get("https://fc.yahoo.com", timeout=6)
+        r = sess.get("https://query1.finance.yahoo.com/v1/test/getcrumb", timeout=6)
+        if r.status_code == 200 and len(r.text.strip()) > 3:
+            crumb = r.text.strip()
+    except Exception:
+        pass
+    return sess, crumb
+
+YF_SESS, YF_CRUMB = get_yahoo_session_and_crumb()
+
 def clean_html_text(raw_html):
     if not raw_html:
         return ""
@@ -49,6 +68,7 @@ def safe_df_to_dict(df, max_cols=16):
     return out
 
 def fetch_deep_yahoo_timeseries(tk, yf_sym):
+    """2014 से आज तक के अधिकतम 12-16 क्वार्टर और 8-10 साल के रिजल्ट्स खींचता है"""
     q_hist, a_hist = {}, {}
     def parse_ts_response(resp_json, prefix, target_dict):
         for item in (resp_json or {}).get("timeseries", {}).get("result", []):
@@ -66,26 +86,80 @@ def fetch_deep_yahoo_timeseries(tk, yf_sym):
 
     q_types = "quarterlyTotalRevenue,quarterlyOperatingRevenue,quarterlyTotalExpenses,quarterlyEBITDA,quarterlyOperatingIncome,quarterlyPretaxIncome,quarterlyTaxProvision,quarterlyNetIncome,quarterlyBasicEPS,quarterlyInterestExpense,quarterlyReconciledDepreciation"
     a_types = "annualTotalRevenue,annualOperatingRevenue,annualTotalExpenses,annualEBITDA,annualOperatingIncome,annualPretaxIncome,annualTaxProvision,annualNetIncome,annualBasicEPS,annualInterestExpense,annualReconciledDepreciation"
+    crumb_param = f"&crumb={urllib.parse.quote(YF_CRUMB)}" if YF_CRUMB else ""
 
-    try:
-        rq = tk._data.get(f"https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/{yf_sym}?symbol={yf_sym}&type={q_types}&period1=1514764800&period2=1893456000")
-        if rq is not None and rq.status_code == 200:
-            parse_ts_response(rq.json(), "quarterly", q_hist)
-        ra = tk._data.get(f"https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/{yf_sym}?symbol={yf_sym}&type={a_types}&period1=1388534400&period2=1893456000")
-        if ra is not None and ra.status_code == 200:
-            parse_ts_response(ra.json(), "annual", a_hist)
-    except Exception:
-        pass
+    for prefix, types_str, target_d, p1 in [
+        ("quarterly", q_types, q_hist, 1514764800),
+        ("annual", a_types, a_hist, 1388534400)
+    ]:
+        url = f"https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/{yf_sym}?symbol={yf_sym}&type={types_str}&period1={p1}&period2=1893456000{crumb_param}"
+        try:
+            resp = YF_SESS.get(url, timeout=8)
+            if resp.status_code == 200:
+                parse_ts_response(resp.json(), prefix, target_d)
+            elif hasattr(tk, "_data"):
+                resp2 = tk._data.get(url)
+                if resp2 is not None and resp2.status_code == 200:
+                    parse_ts_response(resp2.json(), prefix, target_d)
+        except Exception:
+            pass
     return q_hist, a_hist
 
-def fetch_nse_pledge_and_filings(sym, exchange="NSE", bse_code=""):
-    """NSE/BSE से Promoter Pledge % तथा Concall / Results PDF लिंक निकालता है"""
-    pledge_pct = 0.0
+def parse_float_safe(val):
+    if val is None:
+        return None
+    s = re.sub(r"[^0-9.\-]", "", str(val))
+    if not s or s in (".", "-"):
+        return None
+    try:
+        return float(s)
+    except Exception:
+        return None
+
+def fetch_real_pledge_and_filings(sym, exchange="NSE", bse_code=""):
+    """BSE Shareholding API (बिना IP ब्लॉक) + NSE API से असली Promoter Pledge % व Concall PDFs निकालता है"""
+    pledge_pct = None
+    promoter_pct = None
+    inst_pct = None
     filings = []
-    if exchange == "BSE" and bse_code:
+
+    # 1. BSE Shareholding Pattern API (GitHub Actions से सबसे विश्वसनीय)
+    if bse_code:
         try:
-            bse_url = f"https://api.bseindia.com/BseIndiaAPI/api/AnnSubCategoryGetData/w?pageno=1&strCat=-1&strPrevDate=&strScrip={bse_code}&strSearch=P&strToDate=&strType=C&subcategory=-1"
-            rb = requests.get(bse_url, headers={"User-Agent": "Mozilla/5.0", "Referer": "https://www.bseindia.com/"}, timeout=6)
+            bse_headers = {
+                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+                "Referer": "https://www.bseindia.com/",
+                "Origin": "https://www.bseindia.com"
+            }
+            sh_bse_url = f"https://api.bseindia.com/BseIndiaAPI/api/ShareholdingPattern/w?scripcode={urllib.parse.quote(str(bse_code))}&flag=7"
+            r_sh = requests.get(sh_bse_url, headers=bse_headers, timeout=7)
+            if r_sh.status_code == 200:
+                txt = r_sh.text
+                # BSE JSON/HTML से प्रमोटर होल्डिंग और प्लेज % पार्स करें
+                try:
+                    j = r_sh.json()
+                    rows = j if isinstance(j, list) else (j.get("Table") or j.get("Table1") or [])
+                    for row in rows:
+                        row_str = json.dumps(row).lower()
+                        if "promoter" in row_str and "total" in row_str:
+                            for k, v in row.items():
+                                kl = k.lower()
+                                if any(w in kl for w in ("encumb", "pledg", "col_xiii", "col13")):
+                                    pv = parse_float_safe(v)
+                                    if pv is not None and 0 <= pv <= 100:
+                                        pledge_pct = round(pv, 2)
+                                if any(w in kl for w in ("tot_share", "holding", "col_vii", "col7")):
+                                    hv = parse_float_safe(v)
+                                    if hv is not None and 0 < hv <= 100:
+                                        promoter_pct = round(hv, 2)
+                except Exception:
+                    m_pl = re.search(r"(?:encumbered|pledged)[^0-9]{0,40}([0-9]{1,2}(?:\.[0-9]+)?)", txt, re.I)
+                    if m_pl:
+                        pledge_pct = round(float(m_pl.group(1)), 2)
+
+            # BSE Corporate Announcements / Concall PDFs
+            bse_ann_url = f"https://api.bseindia.com/BseIndiaAPI/api/AnnSubCategoryGetData/w?pageno=1&strCat=-1&strPrevDate=&strScrip={urllib.parse.quote(str(bse_code))}&strSearch=P&strToDate=&strType=C&subcategory=-1"
+            rb = requests.get(bse_ann_url, headers=bse_headers, timeout=7)
             if rb.status_code == 200:
                 for ann in (rb.json().get("Table", []) or [])[:8]:
                     att = ann.get("ATTACHMENTNAME") or ""
@@ -99,47 +173,50 @@ def fetch_nse_pledge_and_filings(sym, exchange="NSE", bse_code=""):
                         })
         except Exception:
             pass
-        return pledge_pct, filings
 
-    try:
-        session = requests.Session()
-        headers = {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-            "Accept": "application/json, text/plain, */*",
-            "Referer": f"https://www.nseindia.com/get-quotes/equity?symbol={sym}"
-        }
-        session.get("https://www.nseindia.com", headers=headers, timeout=5)
+    # 2. NSE Corporate Shareholding & Announcements API
+    if exchange == "NSE":
+        try:
+            session = requests.Session()
+            headers = {
+                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+                "Accept": "application/json, text/plain, */*",
+                "Referer": f"https://www.nseindia.com/get-quotes/equity?symbol={sym}"
+            }
+            session.get("https://www.nseindia.com", headers=headers, timeout=5)
+            sh_url = f"https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol={urllib.parse.quote(sym)}"
+            rs = session.get(sh_url, headers=headers, timeout=6)
+            if rs.status_code == 200 and isinstance(rs.json(), list) and len(rs.json()) > 0:
+                latest_sh = rs.json()[0]
+                for key_cand in ("pr_and_prgrp_encumbered", "encumberedShares", "pledgedPercentage", "pledged"):
+                    if latest_sh.get(key_cand) is not None:
+                        pv = parse_float_safe(latest_sh.get(key_cand))
+                        if pv is not None and 0 <= pv <= 100:
+                            pledge_pct = round(pv, 2)
+                            break
+                if promoter_pct is None and latest_sh.get("pr_and_prgrp") is not None:
+                    promoter_pct = parse_float_safe(latest_sh.get("pr_and_prgrp"))
 
-        # 1. Promoter Pledge % (Shareholding Pattern API)
-        sh_url = f"https://www.nseindia.com/api/corporate-share-holdings-master?index=equities&symbol={urllib.parse.quote(sym)}"
-        rs = session.get(sh_url, headers=headers, timeout=6)
-        if rs.status_code == 200:
-            sh_data = rs.json()
-            if isinstance(sh_data, list) and len(sh_data) > 0:
-                latest_sh = sh_data[0]
-                raw_pledge = latest_sh.get("pr_and_prgrp_encumbered") or latest_sh.get("pledgedPercentage") or 0
-                pledge_pct = round(float(str(raw_pledge).replace("%", "").strip() or 0), 2)
+            api_url = f"https://www.nseindia.com/api/corporate-announcements?index=equities&symbol={urllib.parse.quote(sym)}"
+            r = session.get(api_url, headers=headers, timeout=6)
+            if r.status_code == 200 and isinstance(r.json(), list):
+                priority_kw = ("concall", "transcript", "earnings call", "investor presentation", "financial result", "dividend")
+                sorted_ann = sorted(r.json()[:40], key=lambda x: 0 if any(k in (x.get("desc", "") + " " + x.get("attchmntText", "")).lower() for k in priority_kw) else 1)
+                for ann in sorted_ann[:8]:
+                    pdf_url = ann.get("attchmntFile") or ""
+                    if not pdf_url:
+                        continue
+                    desc = ann.get("desc") or ann.get("attchmntText") or "NSE Corporate Filing"
+                    full_txt = (desc + " " + (ann.get("attchmntText") or "")).lower()
+                    tag = "Concall / Transcript" if any(k in full_txt for k in ("concall", "transcript", "earnings call")) else ("Investor PPT" if "presentation" in full_txt else "NSE Filing PDF")
+                    filings.insert(0, {
+                        "title": desc, "detail": (ann.get("attchmntText") or "")[:180],
+                        "pdfUrl": pdf_url, "date": (ann.get("an_dt") or "")[:16], "type": tag
+                    })
+        except Exception:
+            pass
 
-        # 2. Direct Concall / Result PDFs
-        api_url = f"https://www.nseindia.com/api/corporate-announcements?index=equities&symbol={urllib.parse.quote(sym)}"
-        r = session.get(api_url, headers=headers, timeout=6)
-        if r.status_code == 200 and isinstance(r.json(), list):
-            priority_kw = ("concall", "transcript", "earnings call", "investor presentation", "financial result", "dividend")
-            sorted_ann = sorted(r.json()[:40], key=lambda x: 0 if any(k in (x.get("desc", "") + " " + x.get("attchmntText", "")).lower() for k in priority_kw) else 1)
-            for ann in sorted_ann[:8]:
-                pdf_url = ann.get("attchmntFile") or ""
-                if not pdf_url:
-                    continue
-                desc = ann.get("desc") or ann.get("attchmntText") or "NSE Corporate Filing"
-                full_txt = (desc + " " + (ann.get("attchmntText") or "")).lower()
-                tag = "Concall / Transcript" if any(k in full_txt for k in ("concall", "transcript", "earnings call")) else ("Investor PPT" if "presentation" in full_txt else "NSE Filing PDF")
-                filings.append({
-                    "title": desc, "detail": (ann.get("attchmntText") or "")[:180],
-                    "pdfUrl": pdf_url, "date": (ann.get("an_dt") or "")[:16], "type": tag
-                })
-    except Exception:
-        pass
-    return pledge_pct, filings
+    return pledge_pct, promoter_pct, inst_pct, filings[:10]
 
 def analyze_sales_trajectory(q_pl, sales_cagr, profit_cagr, future_news):
     periods = sorted((q_pl or {}).keys())
@@ -192,7 +269,6 @@ def calculate_piotroski_score(bs, fin, cf):
     score, reasons = 0, []
     try:
         ni_curr = get_val(fin, ["Net Income", "Net Income Common Stockholders"], 0)
-        ta_curr = get_val(bs, ["Total Assets"], 0)
         if ni_curr and ni_curr > 0:
             score += 1; reasons.append("सकारात्मक शुद्ध मुनाफ़ा")
         ocf_curr = get_val(cf, ["Operating Cash Flow", "Total Cash From Operating Activities"], 0)
@@ -220,14 +296,16 @@ def calc_cagr(fin, keys):
 def fetch_strict_company_news(clean_name, sym, extra_keywords="", limit=4):
     items = []
     try:
-        q = urllib.parse.quote(f'("{clean_name}" OR "{sym}") {extra_keywords}'.strip())
+        search_entity = f'"{clean_name}"' if len(sym) <= 4 else f'("{clean_name}" OR "{sym}")'
+        q = urllib.parse.quote(f'{search_entity} {extra_keywords}'.strip())
         resp = requests.get(f"https://news.google.com/rss/search?q={q}&hl=en-IN&gl=IN&ceid=IN:en", timeout=6, headers={"User-Agent": "Mozilla/5.0"})
         if resp.status_code == 200:
             root = ET.fromstring(resp.text)
             fw = clean_name.split()[0].lower() if clean_name else sym.lower()
             for item in root.findall("./channel/item"):
                 title = item.findtext("title") or ""
-                if (len(fw) >= 3 and fw in title.lower()) or (len(sym) >= 3 and sym.lower() in title.lower()):
+                words = re.findall(r"[a-z0-9]+", title.lower())
+                if (len(fw) >= 2 and fw in words) or (len(sym) >= 3 and sym.lower() in words):
                     items.append({
                         "title": title,
                         "summary": clean_html_text(item.findtext("description") or "") or title,
@@ -281,8 +359,6 @@ def process_stock(s):
         mcap = round((info.get("marketCap") or s.get("marketCap") or 0) / 1e7, 2) if (info.get("marketCap") or 0) > 1e5 else round(float(s.get("marketCap") or 0), 2)
         pe = round(info.get("trailingPE") or s.get("pe") or 0, 2)
         pb = round(info.get("priceToBook") or 0, 2)
-        peg = round(info.get("pegRatio") or 0, 2)
-        ev_ebitda = round(info.get("enterpriseToEbitda") or 0, 2)
         roe = round((info.get("returnOnEquity") or 0) * 100, 2) or round(float(s.get("roe") or 0), 2)
         roce = round((info.get("returnOnAssets") or 0) * 100, 2) or round(float(s.get("roce") or 0), 2)
         de = round((info.get("debtToEquity") or 0) / 100, 2)
@@ -291,20 +367,36 @@ def process_stock(s):
         sector = info.get("sector") or s.get("sector") or f"{exch} Equity"
         graham_value = round(math.sqrt(22.5 * eps * bv), 2) if (eps > 0 and bv > 0) else 0
 
-        pledge_pct, exchange_filings_list = fetch_nse_pledge_and_filings(sym, exch, bse_code)
-        f_score, f_reasons = calculate_piotroski_score(bs_df, fin_df, cf_df)
         sales_cagr = calc_cagr(fin_df, ["Total Revenue", "Operating Revenue"])
         profit_cagr = calc_cagr(fin_df, ["Net Income", "Net Income Common Stockholders"])
 
+        peg = round(info.get("pegRatio") or 0, 2)
+        if peg <= 0 and pe > 0 and profit_cagr and profit_cagr > 0:
+            peg = round(pe / profit_cagr, 2)
+
+        ev_ebitda = round(info.get("enterpriseToEbitda") or 0, 2)
+        if ev_ebitda <= 0 and mcap > 0:
+            latest_ebitda = get_val(fin_df, ["EBITDA", "Normalized EBITDA", "Operating Income"], 0)
+            tot_debt = get_val(bs_df, ["Total Debt", "Long Term Debt"], 0) or 0
+            tot_cash = get_val(bs_df, ["Cash And Cash Equivalents", "Cash Cash Equivalents And Short Term Investments"], 0) or 0
+            if latest_ebitda and latest_ebitda > 0:
+                ev_ebitda = round((mcap + (tot_debt / 1e7) - (tot_cash / 1e7)) / (latest_ebitda / 1e7), 2)
+
+        raw_pledge, bse_prom, bse_inst, exchange_filings_list = fetch_real_pledge_and_filings(sym, exch, bse_code)
+        pledge_pct = raw_pledge if raw_pledge is not None else 0.0
+        pledge_verified = raw_pledge is not None
+
+        f_score, f_reasons = calculate_piotroski_score(bs_df, fin_df, cf_df)
         dvm_score = min(98, max(15, int(45 + (15 if roe >= 15 else 0) + (15 if de <= 0.4 else 0) + (10 if pledge_pct == 0 else -15) + (10 if 0 < pe <= 25 else 0))))
         s["promoterPledge"] = pledge_pct
+        s["pledgeVerified"] = pledge_verified
         s["dvmScore"] = dvm_score
 
         pros, cons = [], []
-        if pledge_pct == 0:
-            pros.append({"title": "Zero Promoter Pledge (0% गिरवी)", "detail": "प्रमोटरों के एक भी शेयर गिरवी नहीं हैं—यह स्वच्छ कॉर्पोरेट गवर्नेंस का संकेत है।"})
-        elif pledge_pct > 10:
-            cons.append({"title": f"उच्च Promoter Pledge ({pledge_pct}%)", "detail": "प्रमोटरों ने अपने शेयर गिरवी रखे हैं, जो बाज़ार गिरावट में जोखिम बढ़ा सकता है।"})
+        if pledge_verified and pledge_pct == 0:
+            pros.append({"title": "Zero Promoter Pledge (0% गिरवी)", "detail": "एक्सचेंज फाइलिंग के अनुसार प्रमोटरों के एक भी शेयर गिरवी नहीं हैं।"})
+        elif pledge_pct > 5:
+            cons.append({"title": f"Promoter Pledge चेतावनी ({pledge_pct}%)", "detail": "प्रमोटरों द्वारा शेयर गिरवी रखे गए हैं, जो गिरावट में जोखिम बढ़ा सकता है।"})
 
         if roe >= 15:
             pros.append({"title": f"उच्च ROE ({roe}%)", "detail": "शेयरधारकों की पूंजी पर बेहतरीन रिटर्न।"})
@@ -319,15 +411,15 @@ def process_stock(s):
         fund_commentary = fetch_strict_company_news(clean_name, sym, "target price OR brokerage OR mutual fund", 3)
         sales_outlook = analyze_sales_trajectory(q_pl, sales_cagr, profit_cagr, future_plans)
 
-        promoter_hold = round((info.get("heldPercentInsiders") or 0) * 100, 2)
-        inst_hold = round((info.get("heldPercentInstitutions") or 0) * 100, 2)
+        promoter_hold = round(bse_prom, 2) if bse_prom is not None else round((info.get("heldPercentInsiders") or 0) * 100, 2)
+        inst_hold = round(bse_inst, 2) if bse_inst is not None else round((info.get("heldPercentInstitutions") or 0) * 100, 2)
         public_hold = round(max(0, 100 - promoter_hold - inst_hold), 2) if (promoter_hold or inst_hold) else 0
 
         cache_entry = {
             "exchange": exch, "listedOn": s.get("listedOn", exch), "bseCode": bse_code,
             "sector": sector, "marketCap": mcap, "pe": pe, "peg": peg, "evEbitda": ev_ebitda,
             "roe": roe, "roce": roce, "debtToEquity": de, "promoterPledge": pledge_pct,
-            "dvmScore": dvm_score, "piotroski": f_score
+            "pledgeVerified": pledge_verified, "dvmScore": dvm_score, "piotroski": f_score
         }
 
         detail_data = {
@@ -338,7 +430,7 @@ def process_stock(s):
             "grahamFairValue": graham_value, "salesOutlook": sales_outlook, "nseFilings": exchange_filings_list,
             "piotroski": {"score": f_score, "maxScore": 9, "rating": "Strong" if f_score >= 7 else "Average", "points": f_reasons},
             "growth": {"salesCagr": sales_cagr, "profitCagr": profit_cagr},
-            "shareholding": {"promoter": promoter_hold, "institutions": inst_hold, "public": public_hold, "pledgePct": pledge_pct, "topInvestors": []},
+            "shareholding": {"promoter": promoter_hold, "institutions": inst_hold, "public": public_hold, "pledgePct": pledge_pct, "pledgeVerified": pledge_verified, "topInvestors": []},
             "pros": pros, "cons": cons, "morningNews": latest_news, "futurePlans": future_plans, "fundHouseCommentary": fund_commentary,
             "ratios": {
                 "marketCap": mcap, "pe": pe, "pb": pb, "peg": peg, "evEbitda": ev_ebitda,
@@ -364,4 +456,4 @@ with open("stocks_data.json", "w", encoding="utf-8") as f:
     json.dump(stocks, f, ensure_ascii=False)
 with open("fundamentals_cache.json", "w", encoding="utf-8") as f:
     json.dump(cache, f, ensure_ascii=False)
-print(f"Batch Completed! Updated 250 stocks with Pledge %, DVM & 16Q data. Total cached: {len(cache)}")
+print(f"Batch Completed! Updated 250 stocks with BSE/NSE Pledge %, 16Q History & PEG/EV-EBITDA.")
