@@ -1,6 +1,7 @@
 async function fetchLiveNewsFallback(cleanComp, sym, keywords) {
   try {
-    const query = `("${cleanComp}" OR "${sym}") ${keywords}`.trim();
+    const searchEntity = sym.length <= 4 ? `"${cleanComp}"` : `("${cleanComp}" OR "${sym}")`;
+    const query = `${searchEntity} ${keywords}`.trim();
     const rssUrl = `https://news.google.com/rss/search?q=${encodeURIComponent(query)}&hl=en-IN&gl=IN&ceid=IN:en`;
     const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`;
     const res = await fetch(apiUrl);
@@ -13,8 +14,8 @@ async function fetchLiveNewsFallback(cleanComp, sym, keywords) {
 
     return json.items
       .filter(it => {
-        const t = (it.title || "").toLowerCase();
-        return (firstWord.length >= 3 && t.includes(firstWord)) || (symLow.length >= 3 && t.includes(symLow));
+        const words = (it.title || "").toLowerCase().match(/[a-z0-9]+/g) || [];
+        return (firstWord.length >= 2 && words.includes(firstWord)) || (symLow.length >= 3 && words.includes(symLow));
       })
       .slice(0, 4)
       .map(it => ({
@@ -98,8 +99,23 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
 
   const pScore = safeData.piotroski?.score ?? "-";
   const pColor = typeof pScore === "number" ? (pScore >= 7 ? "#10b981" : pScore >= 4 ? "#f59e0b" : "#ef4444") : "#38bdf8";
-  const tech = safeData.technicalAnalysis || {};
-  const ratios = safeData.ratios || {};
+  const ratios = { ...(safeData.ratios || {}) };
+
+  // PEG Ratio और EV/EBITDA के लिए लाइव ऑटो-गणना फ़ॉलबैक
+  if ((!ratios.peg || ratios.peg === 0) && ratios.pe > 0 && (safeData.growth?.profitCagr || 0) > 0) {
+    ratios.peg = +(ratios.pe / safeData.growth.profitCagr).toFixed(2);
+  }
+  if ((!ratios.evEbitda || ratios.evEbitda === 0) && ratios.marketCap > 0 && safeData.profitLoss) {
+    const plKeys = Object.keys(safeData.profitLoss).sort((a, b) => b.localeCompare(a));
+    if (plKeys.length > 0) {
+      const latestPl = safeData.profitLoss[plKeys[0]] || {};
+      const ebitdaVal = latestPl["EBITDA"] ?? latestPl["Normalized EBITDA"] ?? latestPl["Operating Income"] ?? latestPl["OperatingIncome"] ?? 0;
+      if (ebitdaVal > 0) {
+        ratios.evEbitda = +(ratios.marketCap / ebitdaVal).toFixed(2);
+      }
+    }
+  }
+
   const sh = safeData.shareholding || {};
   const pledgePct = sh.pledgePct ?? liveStock.promoterPledge ?? 0;
   const topInvestors = sh.topInvestors || [];
@@ -113,11 +129,11 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
   const vScore = liveStock.valuationScore || 55;
   const mScore = liveStock.momentumScore || 55;
 
-  // Valuation Gauge Status
+  // Valuation Meter
   const peVal = Number(ratios.pe || 0);
   const valZone = peVal <= 0 ? "N/A" : peVal < 18 ? "🟢 Undervalued Zone" : peVal <= 35 ? "🟡 Fairly Valued" : "🔴 Expensive / High P/E";
 
-  // Sub-Industry Median Calculation (Screener.in Style)
+  // Sub-Industry Median Benchmark (Screener.in Style)
   const targetSector = safeData.sector || liveStock.sector || "";
   const sectorPeers = (allStocksList || []).filter(s => (s.sector === targetSector) || (fundCache[s.symbol]?.sector === targetSector));
   const peerPEs = sectorPeers.map(x => Number(x.pe || 0)).filter(v => v > 0 && v < 150).sort((a, b) => a - b);
@@ -128,6 +144,11 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
   const exchangeDirectUrl = (safeData.exchange === "BSE" && safeData.bseCode)
     ? `https://www.bseindia.com/stock-share-price/x/y/${encodeURIComponent(safeData.bseCode)}/corp-announcements/`
     : `https://www.nseindia.com/companies-listing/corporate-filings-announcements?symbol=${encodeURIComponent(symbol)}`;
+
+  const formatNumLocal = (val, suffix = "") => {
+    if (val === null || val === undefined || val === 0 || val === "-") return "-";
+    return `${Number(val).toLocaleString("en-IN", { maximumFractionDigits: 2 })}${suffix}`;
+  };
 
   const buildVisualChart = (plObj, headingTitle = "📊 Sales vs Net Profit विज़ुअल ट्रेंड (₹ Cr)") => {
     const periods = Object.keys(plObj || {}).sort((a, b) => a.localeCompare(b));
@@ -268,6 +289,13 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
   const rVal = Number(sh.public) || 0;
   const savedCustomNote = localStorage.getItem(`bharatstock_custom_${symbol}`) || "";
 
+  // केवल उसी कंपनी की वैध न्यूज़ फ़िल्टर करके SWOT Opportunities में दिखाना
+  const validFutureTitle = (safeData.futurePlans || []).find(fp => {
+    const words = (fp.title || "").toLowerCase().match(/[a-z0-9]+/g) || [];
+    const fw = (cleanComp.split(/\s+/)[0] || symbol).toLowerCase();
+    return words.includes(fw) || words.includes(symbol.toLowerCase());
+  })?.title;
+
   container.innerHTML = `
     <div style="display:flex;flex-direction:column;gap:14px;">
 
@@ -338,25 +366,25 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
         <!-- SCREENER.IN SUB-INDUSTRY BENCHMARK BAR -->
         <div style="padding:10px 14px;border-radius:8px;background:var(--bg-input);border:1px solid var(--border-color);font-size:12.5px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;">
           <span>🏭 <b>Sub-Industry Benchmark (${targetSector}):</b></span>
-          <span>Industry Median P/E: <b style="color:#38bdf8;">${medianPE}</b> (Stock P/E: <b>${formatNum(ratios.pe)}</b>)</span>
-          <span>Industry Median ROE: <b style="color:#10b981;">${medianROE}</b> (Stock ROE: <b>${formatNum(ratios.roe, "%")}</b>)</span>
+          <span>Industry Median P/E: <b style="color:#38bdf8;">${medianPE}</b> (Stock P/E: <b>${formatNumLocal(ratios.pe)}</b>)</span>
+          <span>Industry Median ROE: <b style="color:#10b981;">${medianROE}</b> (Stock ROE: <b>${formatNumLocal(ratios.roe, "%")}</b>)</span>
         </div>
 
         ${buildVisualChart(safeData.profitLoss, "📊 सालाना Sales vs Net Profit ट्रेंड (₹ Cr)")}
 
         <div class="modal-grid">
-          <div class="stat-card"><div class="stat-label">Market Cap</div><div class="stat-val">₹${formatNum(ratios.marketCap)} Cr</div></div>
-          <div class="stat-card"><div class="stat-label">Stock P/E</div><div class="stat-val">${formatNum(ratios.pe)}</div></div>
-          <div class="stat-card"><div class="stat-label">PEG Ratio</div><div class="stat-val">${formatNum(ratios.peg)}</div></div>
-          <div class="stat-card"><div class="stat-label">EV / EBITDA</div><div class="stat-val">${formatNum(ratios.evEbitda)}</div></div>
-          <div class="stat-card"><div class="stat-label">Price / Book</div><div class="stat-val">${formatNum(ratios.pb)}</div></div>
-          <div class="stat-card"><div class="stat-label">ROE (%)</div><div class="stat-val">${formatNum(ratios.roe, "%")}</div></div>
-          <div class="stat-card"><div class="stat-label">ROCE (%)</div><div class="stat-val">${formatNum(ratios.roce, "%")}</div></div>
-          <div class="stat-card"><div class="stat-label">Debt / Equity</div><div class="stat-val">${formatNum(ratios.debtToEquity)}</div></div>
+          <div class="stat-card"><div class="stat-label">Market Cap</div><div class="stat-val">₹${formatNumLocal(ratios.marketCap)} Cr</div></div>
+          <div class="stat-card"><div class="stat-label">Stock P/E</div><div class="stat-val">${formatNumLocal(ratios.pe)}</div></div>
+          <div class="stat-card"><div class="stat-label">PEG Ratio</div><div class="stat-val">${formatNumLocal(ratios.peg)}</div></div>
+          <div class="stat-card"><div class="stat-label">EV / EBITDA</div><div class="stat-val">${formatNumLocal(ratios.evEbitda)}</div></div>
+          <div class="stat-card"><div class="stat-label">Price / Book</div><div class="stat-val">${formatNumLocal(ratios.pb)}</div></div>
+          <div class="stat-card"><div class="stat-label">ROE (%)</div><div class="stat-val">${formatNumLocal(ratios.roe, "%")}</div></div>
+          <div class="stat-card"><div class="stat-label">ROCE (%)</div><div class="stat-val">${formatNumLocal(ratios.roce, "%")}</div></div>
+          <div class="stat-card"><div class="stat-label">Debt / Equity</div><div class="stat-val">${formatNumLocal(ratios.debtToEquity)}</div></div>
           <div class="stat-card"><div class="stat-label">3Y Sales CAGR</div><div class="stat-val">${safeData.growth?.salesCagr ?? "-"}%</div></div>
           <div class="stat-card"><div class="stat-label">3Y Profit CAGR</div><div class="stat-val">${safeData.growth?.profitCagr ?? "-"}%</div></div>
-          <div class="stat-card"><div class="stat-label">Graham Fair Value</div><div class="stat-val">₹${formatNum(safeData.grahamFairValue)}</div></div>
-          <div class="stat-card"><div class="stat-label">52W High / Low</div><div class="stat-val">₹${formatNum(ratios.fiftyTwoWeekHigh)} / ₹${formatNum(ratios.fiftyTwoWeekLow)}</div></div>
+          <div class="stat-card"><div class="stat-label">Graham Fair Value</div><div class="stat-val">₹${formatNumLocal(safeData.grahamFairValue)}</div></div>
+          <div class="stat-card"><div class="stat-label">52W High / Low</div><div class="stat-val">₹${formatNumLocal(ratios.fiftyTwoWeekHigh)} / ₹${formatNumLocal(ratios.fiftyTwoWeekLow)}</div></div>
         </div>
 
         <!-- TRENDLYNE-STYLE 4-BOX SWOT ANALYSIS -->
@@ -371,7 +399,7 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
           </div>
           <div style="background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.35);border-radius:10px;padding:12px;">
             <div style="color:#38bdf8;font-weight:700;margin-bottom:6px;">🚀 Opportunities (भविष्य के अवसर)</div>
-            <div style="font-size:12px;">• ${(safeData.futurePlans?.[0]?.title) || "क्षमता विस्तार (Capex), नए ऑर्डर और मार्जिन सुधार कंपनी के लिए प्रमुख ग्रोथ ट्रिगर बन सकते हैं।"}</div>
+            <div style="font-size:12px;">• ${validFutureTitle || `${cleanComp} के लिए क्षमता विस्तार (Capex), नए ऑर्डर और मार्जिन सुधार प्रमुख ग्रोथ ट्रिगर बन सकते हैं।`}</div>
           </div>
           <div style="background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.35);border-radius:10px;padding:12px;">
             <div style="color:#f59e0b;font-weight:700;margin-bottom:6px;">🛡️ Threats &amp; Governance (जोखिम)</div>
