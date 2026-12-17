@@ -311,10 +311,10 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
         <div style="font-weight:700;color:#38bdf8;">Valuation Meter: ${valZone}</div>
       </div>
 
-      <!-- TRENDLYNE DVM + PIOTROSKI + SALES OUTLOOK SNAPSHOT -->
+      <!-- TRENDLYNE QVM + PIOTROSKI + SALES OUTLOOK SNAPSHOT -->
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;">
         <div class="stat-card" style="border-color:#38bdf8;">
-          <div class="stat-label">TRENDLYNE-STYLE DVM SCORE</div>
+          <div class="stat-label">TRENDLYNE-STYLE QVM SCORE</div>
           <div class="stat-val" style="color:#38bdf8;font-size:18px;">${dvmTotal}/100</div>
           <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">Durability: <b>${dScore}</b> • Valuation: <b>${vScore}</b> • Momentum: <b>${mScore}</b></div>
         </div>
@@ -466,7 +466,7 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
           <h3>🏢 सेक्टर पीयर कंपैरिजन (${targetSector})</h3>
           <div class="fin-table-wrap">
             <table class="fin-table">
-              <thead><tr><th>कंपनी</th><th>CMP</th><th>M.Cap (Cr)</th><th>DVM</th><th>P/E</th><th>ROE %</th><th>Pledge %</th></tr></thead>
+              <thead><tr><th>कंपनी</th><th>CMP</th><th>M.Cap (Cr)</th><th>QVM</th><th>P/E</th><th>ROE %</th><th>Pledge %</th></tr></thead>
               <tbody>
                 ${peerRows.map(p => `<tr style="background:${p.symbol === symbol ? 'rgba(56,189,248,0.14)' : 'transparent'};cursor:pointer;" onclick="window.renderProResearch('${p.symbol}','${containerId}',window.allStocks || [])"><td><strong>${p.symbol}</strong></td><td>₹${p.cmp}</td><td>${p.mcap ? Number(p.mcap).toLocaleString('en-IN') : '-'}</td><td>${p.dvm}/100</td><td>${p.pe}</td><td>${p.roe}</td><td>${p.pledge}%</td></tr>`).join("")}
               </tbody>
