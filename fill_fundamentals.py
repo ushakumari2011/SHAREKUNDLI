@@ -463,11 +463,11 @@ def process_stock(s):
         except Exception:
             pass
         if not roce:
-            roce = round((info.get("returnOnAssets") or 0) * 100, 2) or round(float(s.get("roce") or 0), 2)
+            roce = round(float(s.get("roce") or 0), 2)
             
 
         # सुरक्षित XBRL फ़ॉलबैक (केवल खाली शेयरों के लिए, एक रन में अधिकतम 10 शेयर)
-        if (not roce and not roe) and xbrl_fetch_count < MAX_XBRL_PER_RUN:
+        if (not roce or not roe) and xbrl_fetch_count < MAX_XBRL_PER_RUN:
             if sym and not sym.isdigit():
                 time.sleep(5)
                 xbrl_roce, xbrl_roe = fetch_roce_roe_from_nse_xbrl(sym, nse_session)
