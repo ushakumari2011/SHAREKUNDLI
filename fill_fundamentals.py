@@ -87,25 +87,31 @@ def fetch_roce_roe_from_nse_xbrl(symbol, session):
 
 
 def fetch_roce_roe_from_bse_xbrl(bse_code):
-    """BSE-only शेयरों के लिए सुरक्षित XBRL/फ़ाइनेंशियल फ़ॉलबैक (bseCode आधारित)"""
+    """BSE-only शेयरों के लिए Session + Cookies के साथ सुरक्षित XBRL फ़ॉलबैक"""
     if not bse_code:
         return 0.0, 0.0
     try:
+        session = requests.Session()
         headers = {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+            "Accept": "application/json, text/plain, */*",
+            "Accept-Language": "en-US,en;q=0.9",
             "Referer": "https://www.bseindia.com/",
             "Origin": "https://www.bseindia.com",
-            "Accept": "application/json, text/plain, */*"
+            "Connection": "keep-alive"
         }
-        # BSE की पब्लिक कॉर्पोरेट फ़ाइलिंग/XBRL लिस्ट API
+        # 1. पहले मुख्य पेज से कुकीज़ लें ताकि 403 से बचा जा सके
+        session.get("https://www.bseindia.com/", headers=headers, timeout=10)
+        time.sleep(1)
+
+        # 2. अब कॉर्पोरेट रिज़ल्ट API कॉल करें
         url = f"https://api.bseindia.com/BseIndiaAPI/api/CorpResults/w?scripcode={bse_code}"
-        res = requests.get(url, headers=headers, timeout=15)
+        res = session.get(url, headers=headers, timeout=15)
         if res.status_code != 200:
             print(f"BSE XBRL Skip {bse_code}: Status {res.status_code}")
             return 0.0, 0.0
 
         data = res.json()
-        # यदि डेटा में XBRL URL उपलब्ध हो तो उसे डाउनलोड कर टैग्स पढ़ें
         xbrl_url = None
         if isinstance(data, dict):
             table = data.get("Table") or data.get("Table1") or []
@@ -116,10 +122,12 @@ def fetch_roce_roe_from_bse_xbrl(bse_code):
                     break
 
         if not xbrl_url:
+            print(f"BSE XBRL No Link {bse_code}")
             return 0.0, 0.0
 
-        xres = requests.get(xbrl_url, headers=headers, timeout=15)
+        xres = session.get(xbrl_url, headers=headers, timeout=15)
         if xres.status_code != 200:
+            print(f"BSE XML Fail {bse_code}: Status {xres.status_code}")
             return 0.0, 0.0
 
         import xml.etree.ElementTree as ET
