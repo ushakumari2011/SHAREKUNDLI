@@ -9,6 +9,84 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 import pandas as pd
 import requests
 import yfinance as yf
+# सुरक्षा सीमा: एक बैच में अधिकतम 10 शेयरों के लिए ही XBRL चेक होगा
+MAX_XBRL_PER_RUN = 10
+xbrl_fetch_count = 0
+
+
+def get_nse_session():
+    session = requests.Session()
+    session.headers.update({
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+        "Accept": "application/json, text/plain, */*",
+        "Accept-Language": "en-US,en;q=0.9",
+        "Referer": "https://www.nseindia.com/",
+    })
+    try:
+        session.get("https://www.nseindia.com", timeout=10)
+        time.sleep(2)
+    except Exception:
+        pass
+    return session
+
+
+def fetch_roce_roe_from_nse_xbrl(symbol, session):
+    try:
+        api_url = (
+            f"https://www.nseindia.com/api/corporates-financial-results"
+            f"?index=equities&symbol={symbol}"
+        )
+        res = session.get(api_url, timeout=12)
+        if res.status_code != 200:
+            return 0.0, 0.0
+
+        data = res.json()
+        xbrl_url = None
+        for row in data:
+            link = row.get("xbrl")
+            if link and link.endswith(".xml"):
+                xbrl_url = link
+                break
+
+        if not xbrl_url:
+            return 0.0, 0.0
+
+        time.sleep(3)
+        xml_res = session.get(xbrl_url, timeout=15)
+        if xml_res.status_code != 200:
+            return 0.0, 0.0
+
+        root = ET.fromstring(xml_res.content)
+
+        def get_tag_val(tag_name):
+            for elem in root.iter():
+                clean_tag = elem.tag.split("}")[-1]
+                if clean_tag == tag_name and elem.text:
+                    try:
+                        return float(elem.text.strip())
+                    except ValueError:
+                        continue
+            return 0.0
+
+        pbt = get_tag_val("ProfitBeforeTax")
+        finance_cost = get_tag_val("FinanceCosts")
+        net_profit = get_tag_val("ProfitLossForPeriod")
+
+        ebit = pbt + finance_cost
+        equity = get_tag_val("TotalEquity")
+        debt_nc = get_tag_val("NonCurrentBorrowings")
+        debt_c = get_tag_val("CurrentBorrowings")
+        capital_employed = equity + debt_nc + debt_c
+
+        calc_roce = round((ebit / capital_employed) * 100, 2) if capital_employed > 0 else 0.0
+        calc_roe = round((net_profit / equity) * 100, 2) if equity > 0 else 0.0
+
+        return calc_roce, calc_roe
+    except Exception:
+        return 0.0, 0.0
+
+
+nse_session = get_nse_session()
 
 os.makedirs("fundamentals", exist_ok=True)
 
@@ -335,6 +413,7 @@ def get_priority(s):
 batch = sorted(stocks, key=get_priority)[:250]
 
 def process_stock(s):
+    global xbrl_fetch_count
     sym = s["symbol"]
     exch = s.get("exchange", "NSE")
     bse_code = s.get("bseCode", "")
@@ -385,6 +464,20 @@ def process_stock(s):
             pass
         if not roce:
             roce = round((info.get("returnOnAssets") or 0) * 100, 2) or round(float(s.get("roce") or 0), 2)
+            
+
+        # सुरक्षित XBRL फ़ॉलबैक (केवल खाली शेयरों के लिए, एक रन में अधिकतम 10 शेयर)
+        if (not roce and not roe) and xbrl_fetch_count < MAX_XBRL_PER_RUN:
+            if sym and not sym.isdigit():
+                time.sleep(5)
+                xbrl_roce, xbrl_roe = fetch_roce_roe_from_nse_xbrl(sym, nse_session)
+                xbrl_fetch_count += 1
+                if xbrl_roce:
+                    roce = xbrl_roce
+                if xbrl_roe:
+                    roe = xbrl_roe
+
+       
         de = round((info.get("debtToEquity") or 0) / 100, 2)
         bv = round(info.get("bookValue") or 0, 2)
         eps = round(info.get("trailingEps") or 0, 2)
