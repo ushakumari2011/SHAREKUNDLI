@@ -323,6 +323,13 @@ def get_priority(s):
     path = f"fundamentals/{s['symbol']}.json"
     if not os.path.exists(path) or os.path.getsize(path) <= 2200:
         return 0
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            d = json.load(f)
+            if not d.get("quarterlyResults"):
+                return 0
+    except Exception:
+        return 0
     return os.path.getmtime(path)
 
 batch = sorted(stocks, key=get_priority)[:250]
