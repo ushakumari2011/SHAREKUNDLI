@@ -369,25 +369,28 @@ def process_stock(s):
         roe = round((info.get("returnOnEquity") or 0) * 100, 2) or round(float(s.get("roe") or 0), 2)
         roce = 0.0
         try:
-                if pl and bs:
-                    latest_pl = pl[sorted(pl.keys())[-1]]
-                    latest_bs = bs[sorted(bs.keys())[-1]]
-                    ebit = latest_pl.get("EBIT") or latest_pl.get("Operating Income") or latest_pl.get("Pretax Income") or 0
-                    total_assets = latest_bs.get("Total Assets") or 0
-                    curr_liab = latest_bs.get("Current Liabilities") or 0
-                    cap_employed = total_assets - curr_liab
-                    if cap_employed > 0:
-                        roce = round((ebit / cap_employed) * 100, 2)
+            ebit = get_val(fin_df, ["EBIT", "Operating Income", "Pretax Income"], 0)
+            total_assets = get_val(bs_df, ["Total Assets"], 0)
+            curr_liab = get_val(bs_df, ["Current Liabilities", "Total Current Liabilities"], 0)
+            cap_employed = total_assets - curr_liab
+
+            if cap_employed <= 0:
+                equity = get_val(bs_df, ["Stockholders Equity", "Total Equity Gross Minority Interest", "Common Stock Equity"], 0)
+                debt = get_val(bs_df, ["Total Debt", "Long Term Debt"], 0)
+                cap_employed = equity + debt
+
+            if ebit != 0 and cap_employed > 0:
+                roce = round((ebit / cap_employed) * 100, 2)
         except Exception:
-                pass
+            pass
         if not roce:
-                roce = round((info.get("returnOnAssets") or 0) * 100, 2) or round(float(s.get("roce") or 0), 2)
+            roce = round((info.get("returnOnAssets") or 0) * 100, 2) or round(float(s.get("roce") or 0), 2)
         de = round((info.get("debtToEquity") or 0) / 100, 2)
         bv = round(info.get("bookValue") or 0, 2)
         eps = round(info.get("trailingEps") or 0, 2)
         sector = info.get("sector") or s.get("sector") or f"{exch} Equity"
         graham_value = round(math.sqrt(22.5 * eps * bv), 2) if (eps > 0 and bv > 0) else 0
-
+    
         sales_cagr = calc_cagr(fin_df, ["Total Revenue", "Operating Revenue"])
         profit_cagr = calc_cagr(fin_df, ["Net Income", "Net Income Common Stockholders"])
 
