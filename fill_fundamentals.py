@@ -86,6 +86,72 @@ def fetch_roce_roe_from_nse_xbrl(symbol, session):
         return 0.0, 0.0
 
 
+def fetch_roce_roe_from_bse_xbrl(bse_code):
+    """BSE-only शेयरों के लिए सुरक्षित XBRL/फ़ाइनेंशियल फ़ॉलबैक (bseCode आधारित)"""
+    if not bse_code:
+        return 0.0, 0.0
+    try:
+        headers = {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+            "Referer": "https://www.bseindia.com/",
+            "Origin": "https://www.bseindia.com",
+            "Accept": "application/json, text/plain, */*"
+        }
+        # BSE की पब्लिक कॉर्पोरेट फ़ाइलिंग/XBRL लिस्ट API
+        url = f"https://api.bseindia.com/BseIndiaAPI/api/CorpResults/w?scripcode={bse_code}"
+        res = requests.get(url, headers=headers, timeout=15)
+        if res.status_code != 200:
+            print(f"BSE XBRL Skip {bse_code}: Status {res.status_code}")
+            return 0.0, 0.0
+
+        data = res.json()
+        # यदि डेटा में XBRL URL उपलब्ध हो तो उसे डाउनलोड कर टैग्स पढ़ें
+        xbrl_url = None
+        if isinstance(data, dict):
+            table = data.get("Table") or data.get("Table1") or []
+            for row in table:
+                link = row.get("XBRL_URL") or row.get("xbrl_url") or ""
+                if link and link.endswith(".xml"):
+                    xbrl_url = link
+                    break
+
+        if not xbrl_url:
+            return 0.0, 0.0
+
+        xres = requests.get(xbrl_url, headers=headers, timeout=15)
+        if xres.status_code != 200:
+            return 0.0, 0.0
+
+        import xml.etree.ElementTree as ET
+        root = ET.fromstring(xres.content)
+
+        def find_tag_val(tag_keywords):
+            for elem in root.iter():
+                tag_name = elem.tag.split("}")[-1] if "}" in elem.tag else elem.tag
+                for kw in tag_keywords:
+                    if tag_name.lower() == kw.lower() and elem.text:
+                        try:
+                            return float(elem.text.strip().replace(",", ""))
+                        except ValueError:
+                            continue
+            return 0.0
+
+        pbt = find_tag_val(["ProfitBeforeTax", "ProfitLossBeforeTax"])
+        finance_cost = find_tag_val(["FinanceCosts", "FinanceCost"])
+        pat = find_tag_val(["ProfitLossForPeriod", "ProfitForThePeriod", "NetProfitLossForThePeriod"])
+        equity = find_tag_val(["TotalEquity", "Equity", "ShareholdersFunds"])
+        borrowings = find_tag_val(["Borrowings", "LongTermBorrowings", "TotalDebt"])
+
+        ebit = pbt + finance_cost
+        cap_employed = equity + borrowings
+
+        roce_val = round((ebit / cap_employed) * 100, 2) if (ebit != 0 and cap_employed > 0) else 0.0
+        roe_val = round((pat / equity) * 100, 2) if (pat != 0 and equity > 0) else 0.0
+        return roce_val, roe_val
+
+    except Exception as e:
+        print(f"BSE XBRL Error {bse_code}: {e}")
+        return 0.0, 0.0
 nse_session = get_nse_session()
 
 os.makedirs("fundamentals", exist_ok=True)
@@ -466,16 +532,20 @@ def process_stock(s):
             roce = round(float(s.get("roce") or 0), 2)
             
 
-        # सुरक्षित XBRL फ़ॉलबैक (केवल खाली शेयरों के लिए, एक रन में अधिकतम 10 शेयर)
+        # सुरक्षित XBRL फ़ॉलबैक (NSE और BSE दोनों के लिए, एक रन में अधिकतम 10 शेयर)
         if (not roce or not roe) and xbrl_fetch_count < MAX_XBRL_PER_RUN:
-            if sym and not sym.isdigit():
-                time.sleep(5)
+            time.sleep(5)
+            xbrl_roce, xbrl_roe = 0.0, 0.0
+            if exch == "BSE" or (bse_code and not sym) or (sym and sym.isdigit()):
+                code_to_use = bse_code or sym
+                xbrl_roce, xbrl_roe = fetch_roce_roe_from_bse_xbrl(code_to_use)
+            elif sym and not sym.isdigit():
                 xbrl_roce, xbrl_roe = fetch_roce_roe_from_nse_xbrl(sym, nse_session)
-                xbrl_fetch_count += 1
-                if xbrl_roce:
-                    roce = xbrl_roce
-                if xbrl_roe:
-                    roe = xbrl_roe
+            xbrl_fetch_count += 1
+            if xbrl_roce:
+                roce = xbrl_roce
+            if xbrl_roe:
+                roe = xbrl_roe
 
        
         de = round((info.get("debtToEquity") or 0) / 100, 2)
