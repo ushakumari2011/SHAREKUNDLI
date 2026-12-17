@@ -49,7 +49,7 @@ const PRESETS = {
   ],
 };
 
-function computeStockDVM(s) {
+function computeStockQVM(s) {
   if (typeof s.dvmScore === "number" && s.dvmScore > 0) {
     return {
       total: s.dvmScore,
@@ -165,7 +165,7 @@ async function loadStocksData() {
     const raw = await res.json();
 
     allStocks = raw.map((s) => {
-      const dvm = computeStockDVM(s);
+      const dvm = computeStockQVM(s);
       return {
         ...s,
         exchange: s.exchange || "NSE",
@@ -302,7 +302,7 @@ function renderTable(rows) {
     body.innerHTML = `
       <tr>
         <td colspan="13" style="text-align:center; padding:42px; color:var(--text-muted);">
-          ऊपर सर्च बॉक्स, <b>Zero-Pledge / DVM / Weekly Breakout</b> प्रीसेट या नियम चुनें और <b>🔍 Run Scan / Search</b> दबाएं।
+          ऊपर सर्च बॉक्स, <b>Zero-Pledge / QVM / Weekly Breakout</b> प्रीसेट या नियम चुनें और <b>🔍 Run Scan / Search</b> दबाएं।
         </td>
       </tr>`;
     return;
@@ -421,7 +421,7 @@ window.deleteSavedScan = function (idx) {
 window.exportFilteredCSV = function () {
   const data = lastFilteredRows.length ? lastFilteredRows : allStocks.slice(0, 500);
   if (!data.length) return;
-  const headers = ["Symbol", "Name", "Exchange", "Sector", "CMP", "ChangePct", "DVMScore", "Pattern", "RSI", "WeeklyRSI", "MarketCap", "PE", "ROE", "DebtToEquity", "PromoterPledge"];
+  const headers = ["Symbol", "Name", "Exchange", "Sector", "CMP", "ChangePct", "QVMScore", "Pattern", "RSI", "WeeklyRSI", "MarketCap", "PE", "ROE", "DebtToEquity", "PromoterPledge"];
   const lines = [headers.join(",")];
   data.forEach((s) => {
     lines.push([
@@ -554,7 +554,7 @@ function renderCompareView() {
   const metrics = [
     { label: "Current Price (CMP)", fn: (s) => `₹${formatNum(s.cmp)}` },
     { label: "Market Cap (Cr)", fn: (s) => `₹${formatNum(s.marketCap)}` },
-    { label: "DVM Total Score", fn: (s) => `${s.dvmScore}/100` },
+    { label: "QVM Total Score", fn: (s) => `${s.dvmScore}/100` },
     { label: "P/E Ratio", fn: (s) => formatNum(s.pe) },
     { label: "ROE %", fn: (s) => formatNum(s.roe, "%") },
     { label: "ROCE %", fn: (s) => formatNum(s.roce, "%") },
@@ -579,7 +579,7 @@ function renderSuperstarsView() {
     .slice(0, 30);
   box.innerHTML = `
     <div class="table-wrap"><table>
-      <thead><tr><th>Stock</th><th>CMP</th><th>DVM Score</th><th>ROE %</th><th>P/E</th><th>Pledge %</th><th>Pattern</th></tr></thead>
+      <thead><tr><th>Stock</th><th>CMP</th><th>QVM Score</th><th>ROE %</th><th>P/E</th><th>Pledge %</th><th>Pattern</th></tr></thead>
       <tbody>${gems.map((s) => `
         <tr onclick="showModal('${s.symbol}')" style="cursor:pointer;">
           <td><strong>${s.symbol}</strong><div style="font-size:11px;color:var(--text-muted);">${s.name}</div></td>
@@ -756,7 +756,7 @@ function showModal(symbol) {
 
   document.getElementById("modal-title").textContent = `${s.name} (${s.symbol})`;
   document.getElementById("modal-subtitle").textContent =
-    `${exch} CMP: ₹${Number(s.cmp || 0).toLocaleString("en-IN")} (${sign}${chg}%) • Sector: ${s.sector || "Equity"} • DVM: ${s.dvmScore}/100`;
+    `${exch} CMP: ₹${Number(s.cmp || 0).toLocaleString("en-IN")} (${sign}${chg}%) • Sector: ${s.sector || "Equity"} • QVM: ${s.dvmScore}/100`;
 
   const patBadge = document.getElementById("modal-pattern-badge");
   if (s.pattern && s.pattern !== "None") {
@@ -770,7 +770,7 @@ function showModal(symbol) {
   document.getElementById("tv-external-link").href = `https://www.tradingview.com/chart/?symbol=${exch === "BSE" ? "BSE" : "NSE"}%3A${encodeURIComponent(s.symbol)}`;
 
   document.getElementById("modal-body").innerHTML = `
-    <div class="stat-card"><div class="stat-label">DVM Score (D / V / M)</div><div class="stat-val" style="color:#38bdf8;">${s.dvmScore} (${s.durabilityScore}/${s.valuationScore}/${s.momentumScore})</div></div>
+    <div class="stat-card"><div class="stat-label">QVM Score (D / V / M)</div><div class="stat-val" style="color:#38bdf8;">${s.dvmScore} (${s.durabilityScore}/${s.valuationScore}/${s.momentumScore})</div></div>
     <div class="stat-card"><div class="stat-label">Promoter Pledge %</div><div class="stat-val" style="color:${(s.promoterPledge ?? 0) === 0 ? '#10b981' : '#ef4444'};">${s.promoterPledge ?? 0}%</div></div>
     <div class="stat-card"><div class="stat-label">20 / 50 / 200 EMA</div><div class="stat-val" style="font-size:12.5px;">₹${formatNum(s.ema20)} / ₹${formatNum(s.ema50)} / ₹${formatNum(s.ema200)}</div></div>
     <div class="stat-card"><div class="stat-label">Daily / Weekly RSI</div><div class="stat-val">${formatNum(s.rsi)} / ${formatNum(s.weeklyRsi)}</div></div>
