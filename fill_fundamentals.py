@@ -503,6 +503,20 @@ def process_stock(s):
         tk = yf.Ticker(yf_sym)
         info = tk.info or {}
         bs_df, fin_df, q_fin_df, cf_df = tk.balance_sheet, tk.financials, tk.quarterly_financials, tk.cashflow
+        # अगर .NS में वित्तीय डेटा खाली है और BSE कोड/सिंबल मौजूद है, तो .BO से ट्राई करें
+        if yf_sym.endswith(".NS") and (q_fin_df is None or q_fin_df.empty) and (fin_df is None or fin_df.empty):
+            bo_sym = f"{bse_code}.BO" if bse_code else f"{sym}.BO"
+            tk_bo = yf.Ticker(bo_sym)
+            if tk_bo.quarterly_financials is not None and not tk_bo.quarterly_financials.empty:
+                q_fin_df = tk_bo.quarterly_financials
+            if (fin_df is None or fin_df.empty) and tk_bo.financials is not None and not tk_bo.financials.empty:
+                fin_df = tk_bo.financials
+            if (bs_df is None or bs_df.empty) and tk_bo.balance_sheet is not None and not tk_bo.balance_sheet.empty:
+                bs_df = tk_bo.balance_sheet
+            if (cf_df is None or cf_df.empty) and tk_bo.cashflow is not None and not tk_bo.cashflow.empty:
+                cf_df = tk_bo.cashflow
+            if not info.get("sector") and tk_bo.info:
+                info = tk_bo.info
 
         existing_data = json.load(open(out_file, "r", encoding="utf-8")) if os.path.exists(out_file) else {}
         def merge_periods(old_d, new_d, limit=16):
