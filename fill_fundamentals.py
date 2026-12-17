@@ -111,6 +111,10 @@ def fetch_roce_roe_from_bse_xbrl(bse_code):
             print(f"BSE XBRL Skip {bse_code}: Status {res.status_code}")
             return 0.0, 0.0
 
+        if "application/json" not in res.headers.get("Content-Type", "").lower():
+            print(f"BSE XBRL Not JSON {bse_code}: {res.text[:100].strip()}")
+            return 0.0, 0.0
+
         data = res.json()
         xbrl_url = None
         if isinstance(data, dict):
