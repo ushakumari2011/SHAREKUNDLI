@@ -102,9 +102,9 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
   const ratios = { ...(safeData.ratios || {}) };
 
   // PEG Ratio और EV/EBITDA के लिए लाइव ऑटो-गणना फ़ॉलबैक
-  if ((!ratios.peg || ratios.peg === 0) && ratios.pe > 0 && (safeData.growth?.profitCagr || 0) > 0) {
-    ratios.peg = +(ratios.pe / safeData.growth.profitCagr).toFixed(2);
-  }
+  if (ratios.pe > 0 && (safeData.growth?.profitCagr || 0) > 0) {
+  ratios.peg = +(ratios.pe / safeData.growth.profitCagr).toFixed(2);
+}
   if ((!ratios.evEbitda || ratios.evEbitda === 0) && ratios.marketCap > 0 && safeData.profitLoss) {
     const plKeys = Object.keys(safeData.profitLoss).sort((a, b) => b.localeCompare(a));
     if (plKeys.length > 0) {
