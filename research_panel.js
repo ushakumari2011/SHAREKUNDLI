@@ -346,7 +346,7 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
       <div id="proTabsBar_${symbol}" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;border-bottom:1px solid var(--border-color);padding-bottom:8px;">
         <div style="display:flex;flex-wrap:wrap;gap:6px;">
           <button type="button" id="btn_${symbol}_tab_overview" class="btn btn-primary btn-sm" onclick="window.switchProTab('${symbol}','tab_overview',this)">🚀 Sales Outlook, SWOT &amp; Ratios</button>
-          <button type="button" id="btn_${symbol}_tab_fin" class="btn btn-secondary btn-sm" onclick="window.switchProTab('${symbol}','tab_fin',this)">📑 16Q Results, BS &amp; CF</button>
+          <button type="button" id="btn_${symbol}_tab_fin" class="btn btn-secondary btn-sm" onclick="window.switchProTab('${symbol}','tab_fin',this)">📑 Quarterly Results, BS &amp; CF</button>
           <button type="button" id="btn_${symbol}_tab_news" class="btn btn-secondary btn-sm" onclick="window.switchProTab('${symbol}','tab_news',this)">🎙️ Direct Concall PDFs &amp; News</button>
           <button type="button" id="btn_${symbol}_tab_peers" class="btn btn-secondary btn-sm" onclick="window.switchProTab('${symbol}','tab_peers',this)">🏢 Investors &amp; Sub-Industry Peers</button>
           <button type="button" id="btn_${symbol}_tab_custom" class="btn btn-secondary btn-sm" onclick="window.switchProTab('${symbol}','tab_custom',this)">✍️ Custom Research Note</button>
@@ -412,7 +412,7 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
         </div>
       </div>
 
-      <!-- TAB 2: 16Q & ANNUAL FINANCIALS -->
+      <!-- TAB 2: Quarterly & ANNUAL FINANCIALS -->
       <div id="${symbol}_tab_fin" style="display:none;flex-direction:column;gap:14px;">
         ${buildVisualChart(safeData.quarterlyResults, "📊 तिमाही Sales vs Net Profit विज़ुअल ग्राफ़ (₹ Cr)")}
         <div class="fin-block"><h3>📅 तिमाही नतीजे (Quarterly Results — QoQ % बदलाव सहित)</h3>${buildFinancialTable(safeData.quarterlyResults, "तिमाही नतीजे", "PL")}</div>
