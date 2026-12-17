@@ -160,7 +160,8 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
       const dt = new Date(p);
       const lbl = Number.isNaN(dt.getTime()) ? p.slice(0, 7) : dt.toLocaleDateString("en-IN", { month: "short", year: "2-digit" });
       return { label: lbl, rev, net };
-    });
+    }).filter(p => p.rev > 0 || p.net !== 0);
+  if (!points.length) return "";
     const maxVal = Math.max(...points.map(p => Math.max(p.rev, p.net, 1)));
     return `
       <div class="fin-block">
@@ -185,7 +186,10 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
   };
 
   const buildFinancialTable = (objData, title, tableType = "PL") => {
-    const periods = Object.keys(objData || {}).sort((a, b) => a.localeCompare(b));
+    const periods = Object.keys(objData || {}).filter(p => {
+    const row = objData[p] || {};
+    return Object.keys(row).length > 0 && Object.values(row).some(v => Number(v) !== 0);
+  }).sort((a, b) => a.localeCompare(b));
     if (!periods.length) {
       return `<div style="padding:12px;border-radius:8px;background:rgba(56,189,248,0.06);border:1px solid var(--border-color);font-size:12.5px;color:var(--text-muted);">इस कंपनी का विस्तृत ${title} डेटा सिंक कतार में है। नीचे <b>Concall PDFs &amp; Filings</b> से ताज़ा रिपोर्ट देखें।</div>`;
     }
