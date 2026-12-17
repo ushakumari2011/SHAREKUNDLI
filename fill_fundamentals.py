@@ -558,13 +558,13 @@ def process_stock(s):
             roce = round(float(s.get("roce") or 0), 2)
             
 
-      # सुरक्षित XBRL फ़ॉलबैक (केवल NSE शेयरों के लिए)
-     if (not roce or not roe) and xbrl_fetch_count < MAX_XBRL_PER_RUN:
-         if sym and not sym.isdigit():
-             time.sleep(5)
-             xbrl_roce, xbrl_roe = fetch_roce_roe_from_nse_xbrl(sym, nse_session)
-             xbrl_fetch_count += 1
-             if xbrl_roce:
+          # सुरक्षित XBRL फ़ॉलबैक (केवल NSE शेयरों के लिए)
+          if (not roce or not roe) and xbrl_fetch_count < MAX_XBRL_PER_RUN:
+             if sym and not sym.isdigit():
+                 time.sleep(5)
+                 xbrl_roce, xbrl_roe = fetch_roce_roe_from_nse_xbrl(sym, nse_session)
+                 xbrl_fetch_count += 1
+                 if xbrl_roce:
                  roce = xbrl_roce
              if xbrl_roe:
                  roe = xbrl_roe
