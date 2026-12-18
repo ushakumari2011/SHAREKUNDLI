@@ -5,7 +5,7 @@ import math
 import yfinance as yf
 
 FUNDAMENTALS_DIR = "fundamentals"
-MAX_STOCKS_TO_UPDATE = 50  # एक बार में 50 शेयर (आप चाहें तो 100 भी कर सकते हैं)
+MAX_STOCKS_TO_UPDATE = 50  # चाहें तो 100 या 150 भी कर सकते हैं
 
 def clean_num(val):
     if val is None:
@@ -21,7 +21,7 @@ def clean_num(val):
 def get_val(df, keys, default=0.0):
     if df is None or df.empty:
         return default
-    col = df.columns[0]  # सबसे नया साल
+    col = df.columns[0]
     for k in keys:
         if k in df.index:
             v = clean_num(df.loc[k, col])
@@ -30,7 +30,6 @@ def get_val(df, keys, default=0.0):
     return default
 
 def df_to_dict_crores(df, limit=12):
-    """yfinance DataFrame को { 'Mar 2026': { 'Metric': करोड़ में मान } } में बदलता है"""
     out = {}
     if df is None or df.empty:
         return out
@@ -41,14 +40,12 @@ def df_to_dict_crores(df, limit=12):
         for idx in df.index:
             v = clean_num(df.loc[idx, col])
             if v is not None:
-                # करोड़ रुपये (1e7) में बदलें
                 row_data[str(idx)] = round(v / 1e7, 2)
         if row_data:
             out[label] = row_data
     return out
 
 def merge_periods(old_d, new_d, limit=16):
-    """पुराने डेटा को बचाकर नए पीरियड जोड़ता है"""
     merged = dict(old_d) if isinstance(old_d, dict) else {}
     if isinstance(new_d, dict):
         for k, v in new_d.items():
@@ -72,22 +69,21 @@ def fetch_full_bse_from_yfinance(sym):
         ind = info.get("industry") or ""
         sector = f"{sec} - {ind}" if (sec and ind) else (sec or ind)
 
-        # 2. बिज़नेस ओवरव्यू (प्रोडक्ट्स / सेवाएँ)
+        # 2. बिज़नेस ओवरव्यू
         biz_summary = (info.get("longBusinessSummary") or "").strip()
 
-        # 3. ROE
-        roe = 0.0
-        raw_roe = clean_num(info.get("returnOnEquity"))
-        if raw_roe is not None:
-            roe = round(raw_roe * 100, 2)
-
-        # 4. वित्तीय स्टेटमेंट्स
+        # 3. वित्तीय स्टेटमेंट्स
         q_fin_df = tk.quarterly_financials
         fin_df = tk.financials
         bs_df = tk.balance_sheet
         cf_df = tk.cashflow
 
-        # 5. ROCE गणना (Annual P&L और Balance Sheet से)
+        # 4. ROE & ROCE
+        roe = 0.0
+        raw_roe = clean_num(info.get("returnOnEquity"))
+        if raw_roe is not None:
+            roe = round(raw_roe * 100, 2)
+
         roce = 0.0
         if fin_df is not None and not fin_df.empty and bs_df is not None and not bs_df.empty:
             ebit = get_val(fin_df, ["EBIT", "Operating Income", "OperatingIncome"], 0.0)
@@ -108,11 +104,43 @@ def fetch_full_bse_from_yfinance(sym):
             if ebit != 0 and cap_employed > 0:
                 roce = round((ebit / cap_employed) * 100, 2)
 
+        # 5. सभी Ratios (सटीक keys के साथ)
+        mcap_raw = clean_num(info.get("marketCap"))
+        market_cap = round(mcap_raw / 1e7, 2) if mcap_raw else 0.0  # करोड़ ₹ में
+
+        pe = round(clean_num(info.get("trailingPE")) or clean_num(info.get("forwardPE")) or 0.0, 2)
+        pb = round(clean_num(info.get("priceToBook")) or 0.0, 2)
+        peg = round(clean_num(info.get("pegRatio")) or clean_num(info.get("trailingPegRatio")) or 0.0, 2)
+        ev_ebitda = round(clean_num(info.get("enterpriseToEbitda")) or 0.0, 2)
+
+        dte_raw = clean_num(info.get("debtToEquity"))
+        # yfinance debtToEquity प्रतिशत में देता है (जैसे 45.2 का मतलब 0.45)
+        debt_to_equity = round(dte_raw / 100.0, 2) if dte_raw is not None else 0.0
+
+        book_value = round(clean_num(info.get("bookValue")) or 0.0, 2)
+        eps = round(clean_num(info.get("trailingEps")) or 0.0, 2)
+        high_52 = round(clean_num(info.get("fiftyTwoWeekHigh")) or 0.0, 2)
+        low_52 = round(clean_num(info.get("fiftyTwoWeekLow")) or 0.0, 2)
+
         return {
             "sector": sector,
             "businessOverview": biz_summary,
             "roce": roce,
             "roe": roe,
+            "ratios": {
+                "marketCap": market_cap,
+                "pe": pe,
+                "pb": pb,
+                "peg": peg,
+                "evEbitda": ev_ebitda,
+                "roe": roe,
+                "roce": roce,
+                "debtToEquity": debt_to_equity,
+                "bookValue": book_value,
+                "eps": eps,
+                "fiftyTwoWeekHigh": high_52,
+                "fiftyTwoWeekLow": low_52,
+            },
             "quarterlyResults": df_to_dict_crores(q_fin_df, limit=12),
             "profitLoss": df_to_dict_crores(fin_df, limit=10),
             "balanceSheet": df_to_dict_crores(bs_df, limit=10),
@@ -146,36 +174,49 @@ def main():
             continue
 
         is_bse_only = stock.get("exchange") == "BSE" or stock.get("listedOn") == "BSE Only"
+        existing_ratios = stock.get("ratios") if isinstance(stock.get("ratios"), dict) else {}
+
         needs_data = (
-            not stock.get("businessOverview")
+            not existing_ratios.get("marketCap")
+            or not existing_ratios.get("roe")
+            or not existing_ratios.get("roce")
+            or not stock.get("businessOverview")
             or not stock.get("quarterlyResults")
             or not stock.get("profitLoss")
             or not stock.get("balanceSheet")
-            or not stock.get("roce")
-            or not stock.get("roe")
+            or stock.get("sector") in ("", "BSE Equity", None)
         )
 
         if is_bse_only and needs_data:
             print(f"Checking {sym}.BO ({bse_code})...")
             res = fetch_full_bse_from_yfinance(sym)
-            time.sleep(0.6)
+            time.sleep(0.5)
 
             if not res:
                 continue
 
             changed = False
-            if res["sector"] and not stock.get("sector"):
+            # अगर sector खाली या सिर्फ "BSE Equity" हो तो असली Sector से बदल दें
+            if res["sector"] and stock.get("sector") in ("", "BSE Equity", None):
                 stock["sector"] = res["sector"]
                 changed = True
             if res["businessOverview"] and not stock.get("businessOverview"):
                 stock["businessOverview"] = res["businessOverview"]
                 changed = True
-            if res["roce"] and not stock.get("roce"):
+            if res["roce"]:
                 stock["roce"] = res["roce"]
                 changed = True
-            if res["roe"] and not stock.get("roe"):
+            if res["roe"]:
                 stock["roe"] = res["roe"]
                 changed = True
+
+            # ratios ऑब्जेक्ट में सभी 12 वैल्यू भरें
+            ratios_obj = dict(existing_ratios)
+            for rk, rv in res["ratios"].items():
+                if rv not in (None, 0, 0.0):
+                    ratios_obj[rk] = rv
+                    changed = True
+            stock["ratios"] = ratios_obj
 
             for field in ["quarterlyResults", "profitLoss", "balanceSheet", "cashFlow"]:
                 if res[field]:
@@ -186,13 +227,13 @@ def main():
                 with open(fpath, "w", encoding="utf-8") as f:
                     json.dump(stock, f, ensure_ascii=False, indent=2)
                 print(
-                    f"  -> UPDATED {fname}: ROCE={stock.get('roce')}%, ROE={stock.get('roe')}%, "
-                    f"Q={len(res['quarterlyResults'])}, P&L={len(res['profitLoss'])}, BS={len(res['balanceSheet'])}, "
-                    f"Overview={'Yes' if res['businessOverview'] else 'No'}"
+                    f"  -> UPDATED {fname}: MCap=₹{ratios_obj.get('marketCap', 0)}Cr, "
+                    f"PE={ratios_obj.get('pe', 0)}, ROCE={ratios_obj.get('roce', 0)}%, "
+                    f"ROE={ratios_obj.get('roe', 0)}%, Sector={stock.get('sector')}"
                 )
                 updated += 1
 
-    print(f"\nकाम पूरा हुआ! कुल {updated} BSE-only फ़ाइलें पूरे डेटा के साथ अपडेट हुईं।")
+    print(f"\nकाम पूरा हुआ! कुल {updated} BSE-only फ़ाइलें पूरे Ratios और Sector के साथ अपडेट हुईं।")
 
 if __name__ == "__main__":
     main()
