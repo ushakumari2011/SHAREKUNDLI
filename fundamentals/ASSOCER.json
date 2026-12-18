@@ -70,8 +70,8 @@
   ],
   "fundHouseCommentary": [],
   "ratios": {
-    "marketCap": 30.5,
-    "pe": 481.13,
+    "marketCap": 31.08,
+    "pe": 460.61,
     "pb": 0,
     "peg": 346.84,
     "evEbitda": 0,
@@ -79,9 +79,10 @@
     "roce": 10.69,
     "debtToEquity": 0.0,
     "bookValue": 0,
-    "eps": 0.31,
+    "eps": 0.33,
     "fiftyTwoWeekHigh": 235.0,
-    "fiftyTwoWeekLow": 140.0
+    "fiftyTwoWeekLow": 140.0,
+    "interestCoverage": 16.44
   },
   "quarterlyResults": {
     "Sep 2026": {

@@ -80,9 +80,9 @@
   "futurePlans": [],
   "fundHouseCommentary": [],
   "ratios": {
-    "marketCap": 136.1,
-    "pe": 28.45,
-    "pb": 3.87,
+    "marketCap": 136.3,
+    "pe": 28.49,
+    "pb": 3.88,
     "peg": 0.16,
     "evEbitda": 19.39,
     "roe": 0.0,
@@ -91,7 +91,13 @@
     "bookValue": 26.02,
     "eps": 3.54,
     "fiftyTwoWeekHigh": 135.2,
-    "fiftyTwoWeekLow": 40.85
+    "fiftyTwoWeekLow": 40.85,
+    "opm": 15.17,
+    "npm": 10.2,
+    "currentRatio": 3.12,
+    "priceToSales": 2.94,
+    "enterpriseValue": 142.74,
+    "interestCoverage": 5.18
   },
   "quarterlyResults": {
     "Mar 2026": {

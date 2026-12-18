@@ -150,9 +150,9 @@
     }
   ],
   "ratios": {
-    "marketCap": 5.76,
+    "marketCap": 5.47,
     "pe": 0,
-    "pb": -3.91,
+    "pb": -3.71,
     "roe": 0.0,
     "roce": 4.44,
     "debtToEquity": 0.0,
@@ -161,7 +161,12 @@
     "eps": -0.14,
     "fiftyTwoWeekHigh": 6.54,
     "fiftyTwoWeekLow": 3.25,
-    "evEbitda": 56.69
+    "evEbitda": 56.69,
+    "opm": 346.72,
+    "currentRatio": 0.17,
+    "priceToSales": 198.45,
+    "enterpriseValue": 8.07,
+    "interestCoverage": 0.39
   },
   "quarterlyResults": {
     "Sep 2026": {

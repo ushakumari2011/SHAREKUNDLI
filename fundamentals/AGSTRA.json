@@ -129,9 +129,14 @@
     "roce": 0.09,
     "debtToEquity": 2.0,
     "bookValue": 44.05,
-    "eps": -10.65,
+    "eps": -10.86,
     "fiftyTwoWeekHigh": 4.37,
-    "fiftyTwoWeekLow": 1.86
+    "fiftyTwoWeekLow": 1.86,
+    "opm": -10.62,
+    "npm": -13.55,
+    "priceToSales": 0.02,
+    "enterpriseValue": 979.06,
+    "interestCoverage": 0.01
   },
   "quarterlyResults": {},
   "profitLoss": {

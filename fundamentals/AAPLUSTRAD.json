@@ -107,7 +107,13 @@
     "bookValue": 1.92,
     "eps": 0.13,
     "fiftyTwoWeekHigh": 1.5,
-    "fiftyTwoWeekLow": 0.55
+    "fiftyTwoWeekLow": 0.55,
+    "opm": -9.68,
+    "npm": 3.73,
+    "currentRatio": 17.11,
+    "priceToSales": 1.62,
+    "enterpriseValue": 12.1,
+    "interestCoverage": 29.89
   },
   "quarterlyResults": {},
   "profitLoss": {

@@ -78,8 +78,8 @@
     }
   ],
   "ratios": {
-    "marketCap": 53.43,
-    "pe": 20.53,
+    "marketCap": 49.45,
+    "pe": 19.0,
     "pb": 0,
     "peg": 0.47,
     "evEbitda": 0,
@@ -89,7 +89,8 @@
     "bookValue": 0,
     "eps": 0.38,
     "fiftyTwoWeekHigh": 15.18,
-    "fiftyTwoWeekLow": 7.53
+    "fiftyTwoWeekLow": 7.02,
+    "interestCoverage": 3.32
   },
   "quarterlyResults": {
     "Sep 2026": {

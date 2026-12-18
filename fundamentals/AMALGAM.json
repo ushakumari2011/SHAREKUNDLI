@@ -113,7 +113,12 @@
     "bookValue": -4.43,
     "eps": -2.67,
     "fiftyTwoWeekHigh": 147.91,
-    "fiftyTwoWeekLow": 38.9
+    "fiftyTwoWeekLow": 38.9,
+    "opm": -4044.83,
+    "currentRatio": 0.03,
+    "priceToSales": 2043.29,
+    "enterpriseValue": 36.9,
+    "interestCoverage": -58.8
   },
   "quarterlyResults": {
     "Sep 2026": {

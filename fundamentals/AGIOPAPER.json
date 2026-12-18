@@ -104,7 +104,10 @@
     "eps": -1.17,
     "fiftyTwoWeekHigh": 5.82,
     "fiftyTwoWeekLow": 2.75,
-    "evEbitda": 1.47
+    "evEbitda": 1.47,
+    "currentRatio": 0.02,
+    "enterpriseValue": 22.97,
+    "interestCoverage": -14.71
   },
   "quarterlyResults": {
     "Sep 2026": {

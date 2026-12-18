@@ -94,7 +94,8 @@
     "bookValue": 0,
     "eps": -0.06,
     "fiftyTwoWeekHigh": 0.77,
-    "fiftyTwoWeekLow": 0.4
+    "fiftyTwoWeekLow": 0.4,
+    "interestCoverage": -0.56
   },
   "quarterlyResults": {
     "Sep 2026": {

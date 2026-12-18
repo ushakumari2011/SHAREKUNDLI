@@ -124,9 +124,9 @@
     }
   ],
   "ratios": {
-    "marketCap": 202.67,
-    "pe": 9.54,
-    "pb": 1.5,
+    "marketCap": 199.82,
+    "pe": 9.41,
+    "pb": 1.48,
     "peg": 0.64,
     "evEbitda": 8.57,
     "roe": 17.2,
@@ -135,7 +135,13 @@
     "bookValue": 66.35,
     "eps": 10.43,
     "fiftyTwoWeekHigh": 180.9,
-    "fiftyTwoWeekLow": 88.05
+    "fiftyTwoWeekLow": 88.05,
+    "opm": 9.56,
+    "npm": 4.67,
+    "currentRatio": 1.22,
+    "priceToSales": 0.44,
+    "enterpriseValue": 413.85,
+    "interestCoverage": 4.35
   },
   "quarterlyResults": {},
   "profitLoss": {

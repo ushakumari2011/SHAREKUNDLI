@@ -138,7 +138,13 @@
     "bookValue": 37.62,
     "eps": 4.05,
     "fiftyTwoWeekHigh": 180.0,
-    "fiftyTwoWeekLow": 145.5
+    "fiftyTwoWeekLow": 145.5,
+    "dividendYield": 873.0,
+    "opm": 23.04,
+    "npm": 5.2,
+    "priceToSales": 2.19,
+    "enterpriseValue": 104110.16,
+    "interestCoverage": 1.32
   },
   "quarterlyResults": {
     "Sep 2026": {

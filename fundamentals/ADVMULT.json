@@ -136,8 +136,8 @@
     }
   ],
   "ratios": {
-    "marketCap": 1188.4,
-    "pe": 20.1,
+    "marketCap": 1212.07,
+    "pe": 20.5,
     "pb": 0,
     "roe": 0.0,
     "roce": 12.07,
@@ -147,7 +147,8 @@
     "eps": 42.84,
     "fiftyTwoWeekHigh": 1007.7,
     "fiftyTwoWeekLow": 51.4,
-    "peg": 0.1
+    "peg": 0.1,
+    "interestCoverage": 313.13
   },
   "quarterlyResults": {
     "Sep 2026": {
