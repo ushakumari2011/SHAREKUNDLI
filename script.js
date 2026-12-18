@@ -768,7 +768,7 @@ function showModal(symbol) {
     patBadge.textContent = "Pattern: Normal Trend";
   }
 
-  document.getElementById("tv-external-link").href = `https://www.tradingview.com/chart/?symbol=${exch === "BSE" ? "BSE" : "NSE"}%3A${encodeURIComponent(s.symbol)}`;
+  //document.getElementById("tv-external-link").href = `https://www.tradingview.com/chart/?symbol=${exch === "BSE" ? "BSE" : "NSE"}%3A${encodeURIComponent(s.symbol)}`;
 
   document.getElementById("modal-body").innerHTML = `
     <div class="stat-card"><div class="stat-label">QVM Score (D / V / M)</div><div class="stat-val" style="color:#38bdf8;">${s.dvmScore} (${s.durabilityScore}/${s.valuationScore}/${s.momentumScore})</div></div>
