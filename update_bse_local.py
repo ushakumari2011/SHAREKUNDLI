@@ -234,6 +234,62 @@ def main():
                 updated += 1
 
     print(f"\nकाम पूरा हुआ! कुल {updated} BSE-only फ़ाइलें पूरे Ratios और Sector के साथ अपडेट हुईं।")
+    sync_master_stocks_data()
+
+def sync_master_stocks_data():
+    MASTER_FILE = "stocks_data.json"
+    if not os.path.exists(MASTER_FILE):
+        print(f"Warning: '{MASTER_FILE}' नहीं मिली!")
+        return
+
+    with open(MASTER_FILE, "r", encoding="utf-8") as f:
+        master = json.load(f)
+
+    items = master if isinstance(master, list) else master.values()
+    synced_count = 0
+    sync_fields = ["marketCap", "pe", "peg", "evEbitda", "roe", "roce", "debtToEquity"]
+
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        sym = item.get("symbol")
+        if not sym:
+            continue
+
+        fpath = os.path.join(FUNDAMENTALS_DIR, f"{sym}.json")
+        if not os.path.exists(fpath):
+            continue
+
+        try:
+            with open(fpath, "r", encoding="utf-8") as f:
+                stock = json.load(f)
+        except Exception:
+            continue
+
+        ratios = stock.get("ratios") if isinstance(stock.get("ratios"), dict) else {}
+        changed = False
+
+        new_sec = stock.get("sector")
+        if new_sec and new_sec not in ("", "BSE Equity", None) and item.get("sector") != new_sec:
+            item["sector"] = new_sec
+            changed = True
+
+        for key in sync_fields:
+            val = ratios.get(key)
+            if val not in (None, 0, 0.0) and item.get(key) != val:
+                item[key] = val
+                changed = True
+
+        if changed:
+            synced_count += 1
+
+    if synced_count > 0:
+        with open(MASTER_FILE, "w", encoding="utf-8") as f:
+            json.dump(master, f, ensure_ascii=False, indent=2)
+        print(f"मास्टर फ़ाइल सिंक हुई: {MASTER_FILE} में कुल {synced_count} शेयरों के आँकड़े अपडेट किए गए।")
+    else:
+        print(f"{MASTER_FILE} पहले से ही अप-टू-डेट है।")
 
 if __name__ == "__main__":
     main()
+
