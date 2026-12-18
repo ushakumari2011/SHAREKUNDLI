@@ -705,6 +705,7 @@ function drawNSEChart() {
 }
 
 function drawTradingViewLive(symbol) {
+  return;
   const container = document.getElementById("tv-chart-container");
   const readout = document.getElementById("chart-ohlc-readout");
   if (activeChart) { activeChart.remove(); activeChart = null; }
