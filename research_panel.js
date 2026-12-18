@@ -312,30 +312,81 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
 ` : ''}
 ${(() => {
   const r = safeData.ratios || {};
-  const bsKeys = Object.keys(safeData.balanceSheet || {});
+  const sortLatest = (obj) => Object.keys(obj || {}).sort((a, b) => new Date(b) - new Date(a));
+
+  const bsKeys = sortLatest(safeData.balanceSheet);
   const latestBS = bsKeys.length ? safeData.balanceSheet[bsKeys[0]] : {};
-  const cfKeys = Object.keys(safeData.cashFlow || {});
+
+  const cfKeys = sortLatest(safeData.cashFlow);
   const latestCF = cfKeys.length ? safeData.cashFlow[cfKeys[0]] : {};
 
-  const debt = Number(latestBS["Total Debt"] || 0);
-  const cash = Number(latestBS["Cash Cash Equivalents And Short Term Investments"] || latestBS["Cash And Cash Equivalents"] || 0);
-  const netDebt = (debt - cash).toFixed(2);
-  const fcf = latestCF["Free Cash Flow"] !== undefined ? `₹${latestCF["Free Cash Flow"]} Cr` : "-";
-  const ocf = latestCF["Operating Cash Flow"] !== undefined ? `₹${latestCF["Operating Cash Flow"]} Cr` : "-";
+  const plKeys = sortLatest(safeData.profitLoss).filter(k => {
+    const row = safeData.profitLoss[k] || {};
+    return (row["Total Revenue"] || row["Operating Revenue"] || 0) > 0;
+  });
+  const latestPL = plKeys.length ? safeData.profitLoss[plKeys[0]] : {};
 
-  const fmt = (v, s = "") => (v !== undefined && v !== null && v !== 0 && v !== "0") ? `${v}${s}` : "-";
+  const pick = (obj, keys) => {
+    for (const k of keys) {
+      if (obj && obj[k] !== undefined && obj[k] !== null && obj[k] !== "") return Number(obj[k]);
+    }
+    return null;
+  };
+
+  const debt = pick(latestBS, ["Total Debt", "Long Term Debt"]) ?? 0;
+  const cash = pick(latestBS, ["Cash Cash Equivalents And Short Term Investments", "Cash And Cash Equivalents"]) ?? 0;
+  const netDebt = (debt - cash).toFixed(2);
+
+  const fcfVal = pick(latestCF, ["Free Cash Flow"]);
+  const ocfVal = pick(latestCF, ["Operating Cash Flow"]);
+  const fcf = fcfVal !== null ? `₹${fcfVal.toFixed(2)} Cr` : "-";
+  const ocf = ocfVal !== null ? `₹${ocfVal.toFixed(2)} Cr` : "-";
+
+  const revenue = pick(latestPL, ["Total Revenue", "Operating Revenue"]);
+  const netIncome = pick(latestPL, ["Net Income", "Net Income Common Stockholders"]);
+  const ebitda = pick(latestPL, ["EBITDA", "Normalized EBITDA", "Operating Income"]);
+  const ebit = pick(latestPL, ["EBIT", "Operating Income"]);
+  const intExp = pick(latestPL, ["Interest Expense", "Interest Expense Non Operating"]);
+  const curAssets = pick(latestBS, ["Current Assets"]);
+  const curLiab = pick(latestBS, ["Current Liabilities"]);
+
+  const opmVal = (r.opm !== undefined && r.opm !== null && r.opm !== 0)
+    ? Number(r.opm).toFixed(2)
+    : (revenue && ebitda !== null && revenue > 0 ? ((ebitda / revenue) * 100).toFixed(2) : null);
+
+  const npmVal = (r.npm !== undefined && r.npm !== null && r.npm !== 0)
+    ? Number(r.npm).toFixed(2)
+    : (revenue && netIncome !== null && revenue > 0 ? ((netIncome / revenue) * 100).toFixed(2) : null);
+
+  const curRatioVal = (r.currentRatio !== undefined && r.currentRatio !== null && r.currentRatio !== 0)
+    ? Number(r.currentRatio).toFixed(2)
+    : (curAssets && curLiab && curLiab > 0 ? (curAssets / curLiab).toFixed(2) : null);
+
+  const intCovVal = (r.interestCoverage !== undefined && r.interestCoverage !== null && r.interestCoverage !== 0)
+    ? Number(r.interestCoverage).toFixed(2)
+    : (ebit !== null && intExp && Math.abs(intExp) > 0 ? (ebit / Math.abs(intExp)).toFixed(2) : null);
+
+  const psVal = (r.priceToSales !== undefined && r.priceToSales !== null && r.priceToSales !== 0)
+    ? Number(r.priceToSales).toFixed(2)
+    : (r.marketCap > 0 && revenue && revenue > 0 ? (r.marketCap / revenue).toFixed(2) : null);
+
+  const evVal = (r.enterpriseValue !== undefined && r.enterpriseValue !== null && r.enterpriseValue !== 0)
+    ? Number(r.enterpriseValue).toFixed(2)
+    : (r.marketCap > 0 ? (r.marketCap + debt - cash).toFixed(2) : null);
+
+  const fmt = (v, s = "") => (v !== undefined && v !== null && v !== "" && v !== 0 && v !== "0") ? `${v}${s}` : "-";
 
   const cards = [
     ["EPS (₹)", fmt(r.eps, "")],
     ["BOOK VALUE (₹)", fmt(r.bookValue, "")],
     ["DIVIDEND YIELD", fmt(r.dividendYield, "%")],
     ["FACE VALUE", fmt(r.faceValue, " ₹")],
-    ["OPM %", fmt(r.opm, "%")],
-    ["NPM %", fmt(r.npm, "%")],
-    ["CURRENT RATIO", fmt(r.currentRatio, "")],
-    ["INT. COVERAGE", fmt(r.interestCoverage, "x")],
-    ["PRICE / SALES", fmt(r.priceToSales, "")],
-    ["EV (Cr)", r.enterpriseValue ? `₹${r.enterpriseValue} Cr` : "-"],
+    ["OPM %", fmt(opmVal, "%")],
+    ["NPM %", fmt(npmVal, "%")],
+    ["CURRENT RATIO", fmt(curRatioVal, "")],
+    ["INT. COVERAGE", fmt(intCovVal, "x")],
+    ["PRICE / SALES", fmt(psVal, "")],
+    ["EV (Cr)", evVal ? `₹${evVal} Cr` : "-"],
     ["OPERATING CF", ocf],
     ["FREE CASH FLOW", fcf],
     ["TOTAL DEBT", debt ? `₹${debt.toFixed(2)} Cr` : "-"],
