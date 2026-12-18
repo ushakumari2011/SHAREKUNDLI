@@ -310,6 +310,53 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
     </p>
   </div>
 ` : ''}
+${(() => {
+  const r = safeData.ratios || {};
+  const bsKeys = Object.keys(safeData.balanceSheet || {});
+  const latestBS = bsKeys.length ? safeData.balanceSheet[bsKeys[0]] : {};
+  const cfKeys = Object.keys(safeData.cashFlow || {});
+  const latestCF = cfKeys.length ? safeData.cashFlow[cfKeys[0]] : {};
+
+  const debt = Number(latestBS["Total Debt"] || 0);
+  const cash = Number(latestBS["Cash Cash Equivalents And Short Term Investments"] || latestBS["Cash And Cash Equivalents"] || 0);
+  const netDebt = (debt - cash).toFixed(2);
+  const fcf = latestCF["Free Cash Flow"] !== undefined ? `₹${latestCF["Free Cash Flow"]} Cr` : "-";
+  const ocf = latestCF["Operating Cash Flow"] !== undefined ? `₹${latestCF["Operating Cash Flow"]} Cr` : "-";
+
+  const fmt = (v, s = "") => (v !== undefined && v !== null && v !== 0 && v !== "0") ? `${v}${s}` : "-";
+
+  const cards = [
+    ["EPS (₹)", fmt(r.eps, "")],
+    ["BOOK VALUE (₹)", fmt(r.bookValue, "")],
+    ["DIVIDEND YIELD", fmt(r.dividendYield, "%")],
+    ["FACE VALUE", fmt(r.faceValue, " ₹")],
+    ["OPM %", fmt(r.opm, "%")],
+    ["NPM %", fmt(r.npm, "%")],
+    ["CURRENT RATIO", fmt(r.currentRatio, "")],
+    ["INT. COVERAGE", fmt(r.interestCoverage, "x")],
+    ["PRICE / SALES", fmt(r.priceToSales, "")],
+    ["EV (Cr)", r.enterpriseValue ? `₹${r.enterpriseValue} Cr` : "-"],
+    ["OPERATING CF", ocf],
+    ["FREE CASH FLOW", fcf],
+    ["TOTAL DEBT", debt ? `₹${debt.toFixed(2)} Cr` : "-"],
+    ["CASH & INV.", cash ? `₹${cash.toFixed(2)} Cr` : "-"],
+    ["NET DEBT", (debt || cash) ? `₹${netDebt} Cr` : "-"],
+  ];
+
+  return `
+    <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:12px;">
+      <h4 style="margin:0 0 10px 0; color:#0284c7; font-size:14px;">📊 विस्तृत वैल्यूएशन, सुरक्षा और कैश फ़्लो</h4>
+      <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(130px, 1fr)); gap:8px;">
+        ${cards.map(([label, val]) => `
+          <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:6px; padding:8px;">
+            <div style="font-size:10px; color:#64748b; font-weight:600;">${label}</div>
+            <div style="font-size:13px; color:#0f172a; font-weight:700; margin-top:2px;">${val}</div>
+          </div>
+        `).join("")}
+      </div>
+    </div>
+  `;
+})()}
 
       <!-- TOP INSTITUTIONAL BAR -->
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;border-radius:8px;background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.25);font-size:12px;">
