@@ -302,6 +302,14 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
 
   container.innerHTML = `
     <div style="display:flex;flex-direction:column;gap:14px;">
+    ${safeData.businessOverview ? `
+  <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 14px;">
+    <h4 style="margin: 0 0 8px 0; color: #38bdf8;">🏢 कंपनी का परिचय (Business Overview)</h4>
+    <p style="margin: 0; font-size: 13.5px; line-height: 1.6; color: #e2e8f0;">
+      ${safeData.businessOverview}
+    </p>
+  </div>
+` : ''}
 
       <!-- TOP INSTITUTIONAL BAR -->
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;border-radius:8px;background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.25);font-size:12px;">
