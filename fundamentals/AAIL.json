@@ -5,7 +5,7 @@
   "listedOn": "BSE Only",
   "bseCode": "530621",
   "name": "Akar Auto Industries Limited",
-  "sector": "BSE Equity",
+  "sector": "Consumer Cyclical - Auto Parts",
   "industry": "",
   "businessOverview": "Akar Auto Industries Limited manufactures, sells, exports, imports, and trades in automotive components in India and internationally. It offers various hand tools, including spanners/wrenches, automotive/working tools, plumbing tools, electrical and electronics tools, striking tools, lubricating tools, tool aprons, and hand trucks; automotive and non-automotive tool kits and forging products; multi and parabolic leaf springs; and air links. The company serves automotive and non-automotive suppliers, as well as original equipment manufacturers. It also exports its products to various countries, such as the United States, Germany, Europe, and the United Kingdom, and internationally. The company was formerly known as Akar Tools Limited and changed its name to Akar Auto Industries Limited in November 2017. Akar Auto Industries Limited was incorporated in 1989 and is based in Aurangabad, India.",
   "companyWebsite": "",
@@ -158,17 +158,19 @@
     }
   ],
   "ratios": {
-    "marketCap": 0.0,
-    "pe": 0,
-    "pb": 0,
-    "roe": 0.0,
-    "roce": 0.0,
-    "debtToEquity": 0.0,
+    "marketCap": 87.65,
+    "pe": 208.33,
+    "pb": 1.67,
+    "roe": 0.8,
+    "roce": 14.87,
+    "debtToEquity": 2.03,
     "dividendYield": 0,
-    "bookValue": 0,
-    "eps": 0,
-    "fiftyTwoWeekHigh": 0,
-    "fiftyTwoWeekLow": 0
+    "bookValue": 48.77,
+    "eps": 0.39,
+    "fiftyTwoWeekHigh": 135.0,
+    "fiftyTwoWeekLow": 74.05,
+    "peg": 13.66,
+    "evEbitda": 8.21
   },
   "quarterlyResults": {
     "Sep 2026": {

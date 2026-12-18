@@ -5,7 +5,7 @@
   "listedOn": "BSE Only",
   "bseCode": "514113",
   "name": "ADINATH TEXTILES LTD.",
-  "sector": "BSE Equity",
+  "sector": "Consumer Cyclical - Textile Manufacturing",
   "industry": "",
   "businessOverview": "Adinath Textiles Limited engages in the leasing business in India. It leases factory buildings for warehousing applications. The company was incorporated in 1979 and is based in Ludhiana, India.",
   "companyWebsite": "",
@@ -165,17 +165,18 @@
     }
   ],
   "ratios": {
-    "marketCap": 0.0,
-    "pe": 0,
-    "pb": 0,
-    "roe": 0.0,
-    "roce": 0.0,
+    "marketCap": 13.94,
+    "pe": 227.22,
+    "pb": 4.56,
+    "roe": 2.18,
+    "roce": 1.1,
     "debtToEquity": 0.0,
     "dividendYield": 0,
-    "bookValue": 0,
-    "eps": 0,
-    "fiftyTwoWeekHigh": 0,
-    "fiftyTwoWeekLow": 0
+    "bookValue": 4.48,
+    "eps": 0.09,
+    "fiftyTwoWeekHigh": 25.69,
+    "fiftyTwoWeekLow": 16.15,
+    "evEbitda": -1433.16
   },
   "quarterlyResults": {
     "Sep 2026": {

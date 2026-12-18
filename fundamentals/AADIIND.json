@@ -5,7 +5,7 @@
   "listedOn": "BSE Only",
   "bseCode": "530027",
   "name": "AADI INDUSTRIES LTD.",
-  "sector": "BSE Equity",
+  "sector": "Basic Materials - Specialty Chemicals",
   "industry": "",
   "businessOverview": "Aadi Industries Limited engages in the manufacture and trade of plastic and plastic products in India. The company was incorporated in 1994 and is based in Mumbai, India.",
   "companyWebsite": "",
@@ -128,17 +128,18 @@
     }
   ],
   "ratios": {
-    "marketCap": 0.0,
+    "marketCap": 10.28,
     "pe": 0,
-    "pb": 0,
+    "pb": -1.38,
     "roe": 0.0,
-    "roce": 0.0,
+    "roce": -7.43,
     "debtToEquity": 0.0,
     "dividendYield": 0,
-    "bookValue": 0,
-    "eps": 0,
-    "fiftyTwoWeekHigh": 0,
-    "fiftyTwoWeekLow": 0
+    "bookValue": -7.47,
+    "eps": -0.21,
+    "fiftyTwoWeekHigh": 13.43,
+    "fiftyTwoWeekLow": 6.82,
+    "evEbitda": -88.85
   },
   "quarterlyResults": {
     "Sep 2026": {

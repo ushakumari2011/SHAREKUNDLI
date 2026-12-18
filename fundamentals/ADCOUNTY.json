@@ -5,7 +5,7 @@
   "listedOn": "BSE Only",
   "bseCode": "544435",
   "name": "ADCOUNTY MEDIA INDIA LIMITED",
-  "sector": "BSE Equity",
+  "sector": "Communication Services - Advertising Agencies",
   "businessOverview": "Adcounty Media India Limited engages in the programmatic advertising, performance marketing, connected TV (CTV) ads, digital solutions in India. It offers AI-powered platforms, including OPSIS PRO, a performance marketing solution; iSearchAds, an iOS app growth platform; Adaxx Pro, a programmatic advertising solution; GenWin, a solution for leadgen; in-house platforms such as BidCounty, VOOHOO Live, iSearch Ads, SeeTV, and Opsis. The company was incorporated in 2017 and is based in Gurugram, India.",
   "healthScore": 6.0,
   "grahamFairValue": 0,
@@ -110,18 +110,18 @@
     }
   ],
   "ratios": {
-    "marketCap": 0.0,
-    "pe": 0,
-    "pb": 0,
-    "peg": 0,
-    "evEbitda": 0,
-    "roe": 0.0,
-    "roce": 0.0,
-    "debtToEquity": 0.0,
-    "bookValue": 0,
-    "eps": 0,
-    "fiftyTwoWeekHigh": 0,
-    "fiftyTwoWeekLow": 0
+    "marketCap": 138.61,
+    "pe": 6.86,
+    "pb": 1.2,
+    "peg": 0.17,
+    "evEbitda": 4.87,
+    "roe": 19.18,
+    "roce": 25.11,
+    "debtToEquity": 0.05,
+    "bookValue": 51.19,
+    "eps": 8.98,
+    "fiftyTwoWeekHigh": 152.8,
+    "fiftyTwoWeekLow": 57.6
   },
   "quarterlyResults": {
     "Sep 2026": {

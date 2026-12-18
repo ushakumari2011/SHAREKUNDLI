@@ -5,7 +5,7 @@
   "listedOn": "BSE Only",
   "bseCode": "544710",
   "name": "ACCORD TRANSFORMER & SWITCHGEA",
-  "sector": "BSE Equity",
+  "sector": "Industrials - Electrical Equipment & Parts",
   "businessOverview": "Accord Transformer & Switchgear Limited engages in the design, engineering, testing, manufacturing, deployment, and supply of a diversified range of electrical power and distribution equipment in India. It offers transformers, including inverter duty, power, distribution, dry type, and ester oil transformers; high- and low-tension panels; and compact and skid mounted substations. The company was incorporated in 2014 and is headquartered in Manesar, India.",
   "healthScore": 6.0,
   "grahamFairValue": 0,
@@ -73,18 +73,18 @@
   "futurePlans": [],
   "fundHouseCommentary": [],
   "ratios": {
-    "marketCap": 0.0,
-    "pe": 0,
-    "pb": 0,
-    "peg": 0,
-    "evEbitda": 0,
+    "marketCap": 164.13,
+    "pe": 19.55,
+    "pb": 3.1,
+    "peg": 0.23,
+    "evEbitda": 14.48,
     "roe": 0.0,
-    "roce": 0.0,
-    "debtToEquity": 0.0,
-    "bookValue": 0,
-    "eps": 0,
-    "fiftyTwoWeekHigh": 0,
-    "fiftyTwoWeekLow": 0
+    "roce": 13.17,
+    "debtToEquity": 0.26,
+    "bookValue": 25.75,
+    "eps": 4.08,
+    "fiftyTwoWeekHigh": 116.75,
+    "fiftyTwoWeekLow": 45.0
   },
   "quarterlyResults": {
     "Mar 2026": {

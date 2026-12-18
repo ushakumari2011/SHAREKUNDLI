@@ -5,7 +5,7 @@
   "listedOn": "BSE Only",
   "bseCode": "511756",
   "name": "ABIRAMI FINANCIAL SERVICES (IN",
-  "sector": "BSE Equity",
+  "sector": "Financial Services - Credit Services",
   "industry": "",
   "businessOverview": "Abirami Financial Services (India) Limited engages in the hire purchase business. It is also involved in leasing and lending money against securities, movable and immovable properties. The company was incorporated in 1993 and is based in Chennai, India.",
   "companyWebsite": "",
@@ -85,17 +85,18 @@
   "fundHouseCommentary": [],
   "corporateNews": [],
   "ratios": {
-    "marketCap": 0.0,
-    "pe": 0,
-    "pb": 0,
-    "roe": 0.0,
-    "roce": 0.0,
+    "marketCap": 17.01,
+    "pe": 30.58,
+    "pb": 0.9,
+    "roe": 2.91,
+    "roce": 3.44,
     "debtToEquity": 0.0,
     "dividendYield": 0,
-    "bookValue": 0,
-    "eps": 0,
-    "fiftyTwoWeekHigh": 0,
-    "fiftyTwoWeekLow": 0
+    "bookValue": 35.16,
+    "eps": 1.03,
+    "fiftyTwoWeekHigh": 43.5,
+    "fiftyTwoWeekLow": 27.89,
+    "peg": 0.51
   },
   "quarterlyResults": {
     "Sep 2026": {

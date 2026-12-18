@@ -5,7 +5,7 @@
   "listedOn": "BSE Only",
   "bseCode": "539096",
   "name": "Aananda Lakshmi Spinning Mills",
-  "sector": "BSE Equity",
+  "sector": "Consumer Cyclical - Textile Manufacturing",
   "businessOverview": "Aananda Lakshmi Spinning Mills Limited manufactures and sells textile products in India. The company also manufactures cotton and polyester yarns. In addition, it engages in the real estate and land plotting business. Aananda Lakshmi Spinning Mills Limited was incorporated in 2013 and is based in Secunderabad, India.",
   "healthScore": 6.0,
   "grahamFairValue": 0,
@@ -69,18 +69,18 @@
   ],
   "fundHouseCommentary": [],
   "ratios": {
-    "marketCap": 0.0,
-    "pe": 0,
-    "pb": 0,
-    "peg": 0,
-    "evEbitda": 0,
+    "marketCap": 2.98,
+    "pe": 1.96,
+    "pb": -0.16,
+    "peg": 0.04,
+    "evEbitda": 7.27,
     "roe": 0.0,
     "roce": 0.0,
     "debtToEquity": 0.0,
-    "bookValue": 0,
-    "eps": 0,
-    "fiftyTwoWeekHigh": 0,
-    "fiftyTwoWeekLow": 0
+    "bookValue": -52.05,
+    "eps": 4.35,
+    "fiftyTwoWeekHigh": 14.17,
+    "fiftyTwoWeekLow": 7.77
   },
   "quarterlyResults": {
     "Jun 2026": {

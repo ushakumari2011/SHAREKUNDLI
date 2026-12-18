@@ -5,7 +5,7 @@
   "listedOn": "BSE Only",
   "bseCode": "540615",
   "name": "7NR Retail Limited",
-  "sector": "BSE Equity",
+  "sector": "Consumer Cyclical - Apparel Retail",
   "businessOverview": "7NR Retail Limited engages in the wholesale and retail of textile products in India. It offers readymade garments, suiting-shirting, fabrics, and other textile products. 7NR Retail Limited was incorporated in 2012 and is based in Ahmedabad, India.",
   "healthScore": 6.0,
   "grahamFairValue": 0,
@@ -113,18 +113,18 @@
     }
   ],
   "ratios": {
-    "marketCap": 0.0,
+    "marketCap": 84.85,
     "pe": 0,
-    "pb": 0,
+    "pb": 6.95,
     "peg": 0,
-    "evEbitda": 0,
-    "roe": 0.0,
-    "roce": 0.0,
-    "debtToEquity": 0.0,
-    "bookValue": 0,
-    "eps": 0,
-    "fiftyTwoWeekHigh": 0,
-    "fiftyTwoWeekLow": 0
+    "evEbitda": -721.63,
+    "roe": 0.82,
+    "roce": 0.57,
+    "debtToEquity": 0.14,
+    "bookValue": 1.03,
+    "eps": -0.07,
+    "fiftyTwoWeekHigh": 7.74,
+    "fiftyTwoWeekLow": 2.75
   },
   "quarterlyResults": {
     "Sep 2026": {

@@ -5,7 +5,7 @@
   "listedOn": "BSE Only",
   "bseCode": "520123",
   "name": "ABC INDIA LTD.",
-  "sector": "BSE Equity",
+  "sector": "Industrials - Trucking",
   "industry": "",
   "businessOverview": "ABC India Limited operates as a logistics company in India. It operates in two segment, Freight and Services; and Petrol Pump. The company provides full truck load and project transportation services. ABC India Limited was founded in 1958 and is based in Kolkata, India.",
   "companyWebsite": "",
@@ -136,17 +136,19 @@
     }
   ],
   "ratios": {
-    "marketCap": 0.0,
-    "pe": 0,
-    "pb": 0,
-    "roe": 0.0,
-    "roce": 0.0,
-    "debtToEquity": 0.0,
+    "marketCap": 32.42,
+    "pe": 13.27,
+    "pb": 0.58,
+    "roe": 4.34,
+    "roce": 6.07,
+    "debtToEquity": 0.27,
     "dividendYield": 0,
-    "bookValue": 0,
-    "eps": 0,
-    "fiftyTwoWeekHigh": 0,
-    "fiftyTwoWeekLow": 0
+    "bookValue": 103.72,
+    "eps": 4.51,
+    "fiftyTwoWeekHigh": 82.0,
+    "fiftyTwoWeekLow": 51.5,
+    "peg": 0.07,
+    "evEbitda": -26.51
   },
   "quarterlyResults": {
     "Sep 2026": {

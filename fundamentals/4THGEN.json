@@ -5,7 +5,7 @@
   "listedOn": "BSE Only",
   "bseCode": "532403",
   "name": "FOURTH GENERATION INFORMATION",
-  "sector": "BSE Equity",
+  "sector": "Technology - Information Technology Services",
   "businessOverview": "Fourth Generation Information Systems Limited operates as a hardware and software product development, consulting, technology services, and outsourcing company in India. The company offers various services, such as hardware/software support and supply; scoping, consulting, implementation, and customize and training services; integration across multiple technologies including CRM, ERP, and Web; and manpower consulting services. It also provides application services and FGIS solutions. In addition, the company offers consulting services, including solution strategy, design and implementation, customization integration and development, support and maintenance, and quality consulting services. Further, it provides IT and IT enabled services; and software development services. Fourth Generation Information Systems Limited was incorporated in 1998 and is based in Hyderabad, India.",
   "healthScore": 6.0,
   "grahamFairValue": 0,
@@ -105,18 +105,18 @@
   ],
   "fundHouseCommentary": [],
   "ratios": {
-    "marketCap": 0.0,
+    "marketCap": 2.28,
     "pe": 0,
-    "pb": 0,
+    "pb": -0.87,
     "peg": 0,
-    "evEbitda": 0,
+    "evEbitda": -34.19,
     "roe": 0.0,
-    "roce": 0.0,
+    "roce": -13.32,
     "debtToEquity": 0.0,
-    "bookValue": 0,
-    "eps": 0,
-    "fiftyTwoWeekHigh": 0,
-    "fiftyTwoWeekLow": 0
+    "bookValue": -7.39,
+    "eps": -2.26,
+    "fiftyTwoWeekHigh": 10.1,
+    "fiftyTwoWeekLow": 4.81
   },
   "quarterlyResults": {
     "Sep 2026": {

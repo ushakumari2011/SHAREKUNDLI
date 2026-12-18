@@ -5,7 +5,7 @@
   "listedOn": "BSE Only",
   "bseCode": "543499",
   "name": "Achyut Healthcare Limited",
-  "sector": "BSE Equity",
+  "sector": "Healthcare - Pharmaceutical Retailers",
   "businessOverview": "Achyut Healthcare Limited engages in manufacturing and sale of pharmaceutical formulations in India and internationally. The company offers its products in the form of tablets, capsules, oral liquids, and injectables. It also deals in APIs, pharmaceutical products, and medical devices. The company exports its products. The company was incorporated in 1996 and is based in Ahmedabad, India.",
   "healthScore": 6.0,
   "grahamFairValue": 0,
@@ -105,18 +105,18 @@
   ],
   "fundHouseCommentary": [],
   "ratios": {
-    "marketCap": 0.0,
-    "pe": 0,
-    "pb": 0,
-    "peg": 0,
-    "evEbitda": 0,
+    "marketCap": 173.78,
+    "pe": 720.0,
+    "pb": 5.06,
+    "peg": 10.16,
+    "evEbitda": 782.17,
     "roe": 0.0,
-    "roce": 0.0,
-    "debtToEquity": 0.0,
-    "bookValue": 0,
-    "eps": 0,
-    "fiftyTwoWeekHigh": 0,
-    "fiftyTwoWeekLow": 0
+    "roce": 1.13,
+    "debtToEquity": 0.04,
+    "bookValue": 1.42,
+    "eps": 0.01,
+    "fiftyTwoWeekHigh": 10.04,
+    "fiftyTwoWeekLow": 4.7
   },
   "quarterlyResults": {
     "Sep 2026": {

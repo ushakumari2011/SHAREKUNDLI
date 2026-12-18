@@ -5,7 +5,7 @@
   "listedOn": "BSE Only",
   "bseCode": "539528",
   "name": "AAYUSH WELLNESS LIMITED",
-  "sector": "BSE Equity",
+  "sector": "Consumer Defensive - Packaged Foods",
   "businessOverview": "Aayush Wellness Limited engages in the development, production, marketing and distribution of health and wellness products in India. The company offers herbal masala; nutraceutical range, calcium + vitamins, sleep gummies, beauty gummies, brain fuel, gut fuel, immune care, liver detox, lung care, and dia shield products; and wellness gummies, health supplements, and shilajit drops, as well as offers labs diagnostics platform, designed to enable early detection of deficiencies and health risks through accessible testing. It also provides daily wellness, preventive healthcare solutions, beauty and skin wellness, herbal wellness alternatives, and smart diagnostics and health access products. The company was formerly known as Aayush Food and Herbs Limited and changed its name to Aayush Wellness Limited in July 2024. Aayush Wellness Limited was incorporated in 1984 and is based in Mumbai, India.",
   "healthScore": 6.0,
   "grahamFairValue": 0,
@@ -113,18 +113,18 @@
     }
   ],
   "ratios": {
-    "marketCap": 0.0,
-    "pe": 0,
-    "pb": 0,
-    "peg": 0,
-    "evEbitda": 0,
-    "roe": 0.0,
-    "roce": 0.0,
-    "debtToEquity": 0.0,
-    "bookValue": 0,
-    "eps": 0,
-    "fiftyTwoWeekHigh": 0,
-    "fiftyTwoWeekLow": 0
+    "marketCap": 187.34,
+    "pe": 45.28,
+    "pb": 12.86,
+    "peg": 0.81,
+    "evEbitda": 98.41,
+    "roe": 32.42,
+    "roce": 25.93,
+    "debtToEquity": 0.31,
+    "bookValue": 2.99,
+    "eps": 0.85,
+    "fiftyTwoWeekHigh": 66.9,
+    "fiftyTwoWeekLow": 21.2
   },
   "quarterlyResults": {
     "Sep 2026": {

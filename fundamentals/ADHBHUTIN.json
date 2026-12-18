@@ -5,7 +5,7 @@
   "listedOn": "BSE Only",
   "bseCode": "539189",
   "name": "Adhbhut Infrastructure Ltd.",
-  "sector": "BSE Equity",
+  "sector": "Real Estate - Real Estate - Development",
   "businessOverview": "Adhbhut Infrastructure Limited engages in the real estate business in India. It is involved in the development and letting of buildings on lease; and development and operations of real estate properties in the residential, commercial, and retail sectors. The company was formerly known as Adhbhut Industrial Resources Limited and changed its name to Adhbhut Infrastructure Limited. Adhbhut Infrastructure Limited was incorporated in 1985 and is based in Gurugram, India.",
   "healthScore": 6.0,
   "grahamFairValue": 0,
@@ -77,18 +77,18 @@
   ],
   "fundHouseCommentary": [],
   "ratios": {
-    "marketCap": 0.0,
+    "marketCap": 10.96,
     "pe": 0,
-    "pb": 0,
+    "pb": -1.2,
     "peg": 0,
-    "evEbitda": 0,
+    "evEbitda": -39.95,
     "roe": 0.0,
-    "roce": 0.0,
+    "roce": -4.11,
     "debtToEquity": 0.0,
-    "bookValue": 0,
-    "eps": 0,
-    "fiftyTwoWeekHigh": 0,
-    "fiftyTwoWeekLow": 0
+    "bookValue": -8.29,
+    "eps": -1.62,
+    "fiftyTwoWeekHigh": 18.44,
+    "fiftyTwoWeekLow": 9.02
   },
   "quarterlyResults": {
     "Sep 2026": {

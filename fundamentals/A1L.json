@@ -5,7 +5,7 @@
   "listedOn": "BSE Only",
   "bseCode": "542012",
   "name": "A-1 LIMITED",
-  "sector": "BSE Equity",
+  "sector": "Basic Materials - Chemicals",
   "businessOverview": "A-1 Limited engages in the trading of various chemicals and acid products in India and internationally. Its products include nitric acid, sulphuric acid, hydrochloric acid, ethyl acetate, urea, acetic acid, methanol, calcium carbonate, methyl formate, formic acid, toluene di-isocyante, hydro fluoro sulphasilicic acid, nitro benzene, sodium hypochlorite, stable bleaching powder, poly aluminium chloride, oleum, formaldehyde, fly ash, caustic soda lye/flakes, hydrofluoric, and para formaldehyde. It also engages in the transportation business. The company also exports its products. The company was formerly known as A-1 Acid Limited and changed its name to A-1 Limited in October 2024. A-1 Limited was founded in 1975 and is headquartered in Ahmedabad, India.",
   "healthScore": 6.0,
   "grahamFairValue": 0,
@@ -120,18 +120,18 @@
     }
   ],
   "ratios": {
-    "marketCap": 0.0,
-    "pe": 0,
-    "pb": 0,
-    "peg": 0,
-    "evEbitda": 0,
-    "roe": 0.0,
-    "roce": 0.0,
-    "debtToEquity": 0.0,
-    "bookValue": 0,
-    "eps": 0,
-    "fiftyTwoWeekHigh": 0,
-    "fiftyTwoWeekLow": 0
+    "marketCap": 214.82,
+    "pe": 24.58,
+    "pb": 3.79,
+    "peg": 1.44,
+    "evEbitda": 13.78,
+    "roe": 19.26,
+    "roce": 17.24,
+    "debtToEquity": 0.8,
+    "bookValue": 1.23,
+    "eps": 0.19,
+    "fiftyTwoWeekHigh": 482.05,
+    "fiftyTwoWeekLow": 4.53
   },
   "quarterlyResults": {
     "Sep 2026": {

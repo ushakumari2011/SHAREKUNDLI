@@ -5,7 +5,7 @@
   "listedOn": "BSE Only",
   "bseCode": "523411",
   "name": "ADC INDIA COMMUNICATIONS LIMIT",
-  "sector": "BSE Equity",
+  "sector": "Technology - Communication Equipment",
   "industry": "",
   "businessOverview": "ADC India Communications Limited provides copper and fiber physical connectivity in telecommunications and data networking solutions in India and internationally. It operates through the Telecommunication and IT-Networking segments. The company offers structured cabling systems, such as copper and fiber cable, connectivity, and cable management solutions; copper and fiber products and services for public networks; and in-building and outdoor wireless systems. It also provides InterReach spectrum and fusion advanced multi-band in-building distributed antenna system; InterReach unison single-band in-building distributed antenna system; FlexWave prism DAS/Compact radio head; ClearGain cell site amplifiers tower and ground-mounted amplifiers; data center, fiber plug-and-play, and LAN solutions; and central office, FTTX and OSP, and data connectivity solutions. The company was incorporated in 1988 and is based in Bengaluru, India. ADC India Communications Limited operates as a subsidiary of CommScope Connectivity LLC.",
   "companyWebsite": "",
@@ -136,17 +136,19 @@
     }
   ],
   "ratios": {
-    "marketCap": 0.0,
-    "pe": 0,
-    "pb": 0,
-    "roe": 0.0,
-    "roce": 0.0,
+    "marketCap": 990.43,
+    "pe": 36.31,
+    "pb": 10.67,
+    "roe": 32.12,
+    "roce": 28.17,
     "debtToEquity": 0.0,
     "dividendYield": 0,
-    "bookValue": 0,
-    "eps": 0,
-    "fiftyTwoWeekHigh": 0,
-    "fiftyTwoWeekLow": 0
+    "bookValue": 201.75,
+    "eps": 59.29,
+    "fiftyTwoWeekHigh": 2678.35,
+    "fiftyTwoWeekLow": 1172.2,
+    "peg": 1.1,
+    "evEbitda": 28.7
   },
   "quarterlyResults": {
     "Sep 2026": {

@@ -5,7 +5,7 @@
   "listedOn": "BSE Only",
   "bseCode": "532057",
   "name": "ABHINAV CAPITAL SERVICES LTD.",
-  "sector": "BSE Equity",
+  "sector": "Financial Services - Credit Services",
   "businessOverview": "Abhinav Capital Services Limited operates as a non-banking finance company. It engages in the lending and financing business in India. The company was formerly known as Abhinav Homes & Resorts Limited and changed its name to Abhinav Capital Services Limited in 2006. Abhinav Capital Services Limited was incorporated in 1994 and is based in Mumbai, India.",
   "healthScore": 6.0,
   "grahamFairValue": 0,
@@ -91,18 +91,18 @@
   ],
   "fundHouseCommentary": [],
   "ratios": {
-    "marketCap": 0.0,
-    "pe": 0,
-    "pb": 0,
-    "peg": 0,
+    "marketCap": 102.59,
+    "pe": 43.96,
+    "pb": 1.05,
+    "peg": 2.75,
     "evEbitda": 0,
-    "roe": 0.0,
-    "roce": 0.0,
+    "roe": 2.67,
+    "roce": 4.37,
     "debtToEquity": 0.0,
-    "bookValue": 0,
-    "eps": 0,
-    "fiftyTwoWeekHigh": 0,
-    "fiftyTwoWeekLow": 0
+    "bookValue": 141.04,
+    "eps": 3.37,
+    "fiftyTwoWeekHigh": 173.25,
+    "fiftyTwoWeekLow": 91.0
   },
   "quarterlyResults": {
     "Sep 2026": {

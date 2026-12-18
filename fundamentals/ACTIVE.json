@@ -5,7 +5,7 @@
   "listedOn": "BSE Only",
   "bseCode": "541144",
   "name": "Active Clothing Co  Limited",
-  "sector": "BSE Equity",
+  "sector": "Consumer Cyclical - Apparel Manufacturing",
   "businessOverview": "Active Clothing Co Limited designs, develops, manufactures, wholesales, and retails ready-made garments for men, women, kids, and babywear in India. The company offers flat knit sweaters, outerwear jackets, circular knit t-shirts, sweatshirts, joggers, shoe uppers knitted toys & home furnishing under the Ted Baker, George, Pacsun, Monoprix, Pepe Jeans, celio, Indian Terrain, Levi's, next, only, Jack&Jones, Vero Moda, Skechers, AND, Reebok, Tchibo, Adidas, and United Colors of Benetton brand names. Active Clothing Co Limited was founded in 1997 and is based in Mohali, India.",
   "healthScore": 6.0,
   "grahamFairValue": 0,
@@ -127,18 +127,18 @@
     }
   ],
   "ratios": {
-    "marketCap": 0.0,
-    "pe": 0,
-    "pb": 0,
-    "peg": 0,
-    "evEbitda": 0,
-    "roe": 0.0,
-    "roce": 0.0,
-    "debtToEquity": 0.0,
-    "bookValue": 0,
-    "eps": 0,
-    "fiftyTwoWeekHigh": 0,
-    "fiftyTwoWeekLow": 0
+    "marketCap": 122.14,
+    "pe": 11.07,
+    "pb": 1.24,
+    "peg": 0.08,
+    "evEbitda": 7.42,
+    "roe": 12.19,
+    "roce": 16.04,
+    "debtToEquity": 1.66,
+    "bookValue": 63.48,
+    "eps": 7.11,
+    "fiftyTwoWeekHigh": 156.0,
+    "fiftyTwoWeekLow": 77.6
   },
   "quarterlyResults": {
     "Sep 2026": {

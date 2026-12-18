@@ -5,7 +5,7 @@
   "listedOn": "BSE Only",
   "bseCode": "539661",
   "name": "ACE MEN ENGG WORKS LIMITED",
-  "sector": "BSE Equity",
+  "sector": "Basic Materials - Other Industrial Metals & Mining",
   "businessOverview": "Ace Men Engg Works Limited operates in the aviation business. The company was incorporated in 1980 and is based in Ahmedabad, India.",
   "healthScore": 6.0,
   "grahamFairValue": 0,
@@ -77,18 +77,18 @@
   ],
   "fundHouseCommentary": [],
   "ratios": {
-    "marketCap": 0.0,
-    "pe": 0,
-    "pb": 0,
-    "peg": 0,
+    "marketCap": 140.96,
+    "pe": 205.94,
+    "pb": 2.09,
+    "peg": 36.04,
     "evEbitda": 0,
-    "roe": 0.0,
-    "roce": 0.0,
-    "debtToEquity": 0.0,
-    "bookValue": 0,
-    "eps": 0,
-    "fiftyTwoWeekHigh": 0,
-    "fiftyTwoWeekLow": 0
+    "roe": 1.56,
+    "roce": 0.57,
+    "debtToEquity": 0.15,
+    "bookValue": 52.16,
+    "eps": 0.53,
+    "fiftyTwoWeekHigh": 127.95,
+    "fiftyTwoWeekLow": 83.25
   },
   "quarterlyResults": {
     "Sep 2026": {

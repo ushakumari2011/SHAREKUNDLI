@@ -5,7 +5,7 @@
   "listedOn": "BSE Only",
   "bseCode": "531286",
   "name": "ADHATA GLOBAL LIMITED",
-  "sector": "BSE Equity",
+  "sector": "Basic Materials - Lumber & Wood Production",
   "businessOverview": "Adhata Global Limited engages in the wholesale of wood and textile products. It offers raw wood, plywood and processed wood products, and timber; and cotton, yarns, fibre, wool, nylon, jute and jute products, and other allied products. The company was incorporated in 1993 and is based in Kolkata, India.",
   "healthScore": 6.0,
   "grahamFairValue": 0,
@@ -51,18 +51,18 @@
   "futurePlans": [],
   "fundHouseCommentary": [],
   "ratios": {
-    "marketCap": 0.0,
+    "marketCap": 9.3,
     "pe": 0,
     "pb": 0,
     "peg": 0,
     "evEbitda": 0,
     "roe": 0.0,
-    "roce": 0.0,
+    "roce": -58.82,
     "debtToEquity": 0.0,
     "bookValue": 0,
-    "eps": 0,
-    "fiftyTwoWeekHigh": 0,
-    "fiftyTwoWeekLow": 0
+    "eps": -3.31,
+    "fiftyTwoWeekHigh": 36.45,
+    "fiftyTwoWeekLow": 15.88
   },
   "quarterlyResults": {
     "Sep 2026": {

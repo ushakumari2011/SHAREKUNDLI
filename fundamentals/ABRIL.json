@@ -5,7 +5,7 @@
   "listedOn": "BSE Only",
   "bseCode": "544500",
   "name": "ABRIL PAPER TECH LIMITED",
-  "sector": "BSE Equity",
+  "sector": "Basic Materials - Paper & Paper Products",
   "businessOverview": "Abril Paper Tech Limited manufactures and trades in paper and paper products in India. The company offers sublimation heat transfer paper. It serves printing, garments, textile, hosiery, apparel, and home furnishings industries. Abril Paper Tech Limited was incorporated in 2019 and is based in Surat, India.",
   "healthScore": 6.0,
   "grahamFairValue": 0,
@@ -102,18 +102,18 @@
   ],
   "fundHouseCommentary": [],
   "ratios": {
-    "marketCap": 0.0,
+    "marketCap": 24.12,
     "pe": 0,
-    "pb": 0,
+    "pb": 0.97,
     "peg": 0,
-    "evEbitda": 0,
-    "roe": 0.0,
-    "roce": 0.0,
-    "debtToEquity": 0.0,
-    "bookValue": 0,
-    "eps": 0,
-    "fiftyTwoWeekHigh": 0,
-    "fiftyTwoWeekLow": 0
+    "evEbitda": 10.12,
+    "roe": 5.81,
+    "roce": 9.36,
+    "debtToEquity": 0.07,
+    "bookValue": 31.1,
+    "eps": -0.69,
+    "fiftyTwoWeekHigh": 45.0,
+    "fiftyTwoWeekLow": 24.92
   },
   "quarterlyResults": {
     "Mar 2025": {

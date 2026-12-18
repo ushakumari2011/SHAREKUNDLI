@@ -5,7 +5,7 @@
   "listedOn": "BSE Only",
   "bseCode": "517356",
   "name": "ACI INFOCOM LTD.",
-  "sector": "BSE Equity",
+  "sector": "Real Estate - Real Estate - Development",
   "industry": "",
   "businessOverview": "ACI Infocom Limited engages in the construction and IT businesses in India. The company is involved in the small to medium size projects in residential and commercial sector; redevelopment and SRA projects; and provision of construction contracts and development projects. The company was formerly known as Sujata Infotech Limited. ACI Infocom Limited was incorporated in 1982 and is based in Mumbai, India.",
   "companyWebsite": "",
@@ -172,17 +172,17 @@
     }
   ],
   "ratios": {
-    "marketCap": 0.0,
+    "marketCap": 47.59,
     "pe": 0,
-    "pb": 0,
-    "roe": 0.0,
-    "roce": 0.0,
+    "pb": 2.65,
+    "roe": -14.38,
+    "roce": -11.89,
     "debtToEquity": 0.0,
     "dividendYield": 0,
-    "bookValue": 0,
-    "eps": 0,
-    "fiftyTwoWeekHigh": 0,
-    "fiftyTwoWeekLow": 0
+    "bookValue": 1.26,
+    "eps": -0.18,
+    "fiftyTwoWeekHigh": 3.34,
+    "fiftyTwoWeekLow": 0.86
   },
   "quarterlyResults": {
     "Sep 2026": {

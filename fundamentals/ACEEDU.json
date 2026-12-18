@@ -5,7 +5,7 @@
   "listedOn": "BSE Only",
   "bseCode": "530093",
   "name": "ACE EDUTREND LTD.",
-  "sector": "BSE Equity",
+  "sector": "Consumer Defensive - Education & Training Services",
   "industry": "",
   "businessOverview": "ACE Edutrend Limited offers educational and vocational services in India. It also manages educational institutes, training institutes, and centres, as well as acts as consultants, contractors, advisors, surveyors and assessors, representations, and liaison agents. In addition, it involved in various projects and programs. The company was formerly known as Ace India Limited and changed its name to ACE Edutrend Limited in November 2010. ACE Edutrend Limited was incorporated in 1993 and is based in New Delhi, India.",
   "companyWebsite": "",
@@ -85,17 +85,17 @@
     }
   ],
   "ratios": {
-    "marketCap": 0.0,
+    "marketCap": 3.05,
     "pe": 0,
-    "pb": 0,
-    "roe": 0.0,
-    "roce": 0.0,
+    "pb": 0.38,
+    "roe": -1.25,
+    "roce": -1.29,
     "debtToEquity": 0.0,
     "dividendYield": 0,
-    "bookValue": 0,
-    "eps": 0,
-    "fiftyTwoWeekHigh": 0,
-    "fiftyTwoWeekLow": 0
+    "bookValue": 8.66,
+    "eps": -0.18,
+    "fiftyTwoWeekHigh": 4.79,
+    "fiftyTwoWeekLow": 3.33
   },
   "quarterlyResults": {
     "Sep 2026": {

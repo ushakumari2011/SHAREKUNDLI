@@ -5,7 +5,7 @@
   "listedOn": "BSE Only",
   "bseCode": "544431",
   "name": "Ace Alpha Tech Limited",
-  "sector": "BSE Equity",
+  "sector": "Financial Services - Capital Markets",
   "businessOverview": "Ace Alpha Tech Limited engages in providing a range of outsourcing and information technology-enabled services in India and internationally. The company provides technical support; managed data and technical centres; training and web support; business, financial and scientific analysis; research; data storage and disaster recovery; accounting, and appropriate hardware consultancy; and consultancy, software solutions and services, as well as develops softwares. It also offers institutional, retail, proprietary, and custom trading, as well as provides market coverage, client support, and user management and risk management products and services. The company was incorporated in 2012 and is based in Noida, India.",
   "healthScore": 6.0,
   "grahamFairValue": 0,
@@ -124,18 +124,18 @@
     }
   ],
   "ratios": {
-    "marketCap": 0.0,
-    "pe": 0,
-    "pb": 0,
-    "peg": 0,
-    "evEbitda": 0,
-    "roe": 0.0,
-    "roce": 0.0,
+    "marketCap": 245.81,
+    "pe": 12.41,
+    "pb": 3.03,
+    "peg": 0.18,
+    "evEbitda": 7.87,
+    "roe": 27.8,
+    "roce": 29.31,
     "debtToEquity": 0.0,
-    "bookValue": 0,
-    "eps": 0,
-    "fiftyTwoWeekHigh": 0,
-    "fiftyTwoWeekLow": 0
+    "bookValue": 46.23,
+    "eps": 11.28,
+    "fiftyTwoWeekHigh": 185.5,
+    "fiftyTwoWeekLow": 80.05
   },
   "quarterlyResults": {
     "Mar 2026": {

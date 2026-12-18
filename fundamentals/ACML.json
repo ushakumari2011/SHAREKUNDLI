@@ -5,7 +5,7 @@
   "listedOn": "BSE Only",
   "bseCode": "540146",
   "name": "ADITYA CONSUMER MARKETING LIMI",
-  "sector": "BSE Equity",
+  "sector": "Consumer Cyclical - Department Stores",
   "businessOverview": "Aditya Consumer Marketing Limited, operates and manages supermarkets, salon and spa, and restaurants in India. It operates through Retail Trade; Food & Beverage; and Salon segments. The company operates retail under the 9to9 Super Market brand; restaurants under the Yo! China, Take-Away-Express, 9to9 Biryani & Street Food, and Banquet & Conference Hall brand names; and salon and spa for women and men under the 9to9 Salon brand. Aditya Consumer Marketing Limited was incorporated in 2002 and is based in Patna, India.",
   "healthScore": 6.0,
   "grahamFairValue": 0,
@@ -77,18 +77,18 @@
   ],
   "fundHouseCommentary": [],
   "ratios": {
-    "marketCap": 0.0,
+    "marketCap": 42.44,
     "pe": 0,
-    "pb": 0,
+    "pb": 2.46,
     "peg": 0,
-    "evEbitda": 0,
-    "roe": 0.0,
-    "roce": 0.0,
-    "debtToEquity": 0.0,
-    "bookValue": 0,
-    "eps": 0,
-    "fiftyTwoWeekHigh": 0,
-    "fiftyTwoWeekLow": 0
+    "evEbitda": 140.1,
+    "roe": -6.6,
+    "roce": -8.33,
+    "debtToEquity": 0.46,
+    "bookValue": 11.8,
+    "eps": -0.81,
+    "fiftyTwoWeekHigh": 45.95,
+    "fiftyTwoWeekLow": 29.0
   },
   "quarterlyResults": {
     "Mar 2026": {

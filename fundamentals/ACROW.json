@@ -5,7 +5,7 @@
   "listedOn": "BSE Only",
   "bseCode": "513149",
   "name": "ACROW INDIA LTD.",
-  "sector": "BSE Equity",
+  "sector": "Industrials - Specialty Industrial Machinery",
   "industry": "",
   "businessOverview": "Acrow India Limited engages in the cotton, clothing, and yarn business in India. The company offers cotton yarn products. It is also involved in the processing and trading of cotton; and construction and development of real estate properties. Acrow India Limited was incorporated in 1960 and is based in Aurangabad, India.",
   "companyWebsite": "",
@@ -172,17 +172,19 @@
     }
   ],
   "ratios": {
-    "marketCap": 0.0,
-    "pe": 0,
-    "pb": 0,
+    "marketCap": 51.25,
+    "pe": 69.46,
+    "pb": 2.27,
     "roe": 0.0,
-    "roce": 0.0,
+    "roce": 2.54,
     "debtToEquity": 0.0,
     "dividendYield": 0,
-    "bookValue": 0,
-    "eps": 0,
-    "fiftyTwoWeekHigh": 0,
-    "fiftyTwoWeekLow": 0
+    "bookValue": 353.51,
+    "eps": 11.53,
+    "fiftyTwoWeekHigh": 940.0,
+    "fiftyTwoWeekLow": 586.15,
+    "peg": 12.48,
+    "evEbitda": -77.42
   },
   "quarterlyResults": {
     "Sep 2026": {

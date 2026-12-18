@@ -5,7 +5,7 @@
   "listedOn": "BSE Only",
   "bseCode": "511764",
   "name": "Aastamangalam Finance Limited",
-  "sector": "BSE Equity",
+  "sector": "Financial Services - Credit Services",
   "industry": "",
   "businessOverview": "Aastamangalam Finance Limited, a non-banking financial company, engages in financial activities in India. The company offers short-term and long-term financing services to corporate and non-corporate entities; and corporate lending, MSME financing, secured investments, strategic advisory, asset management, and regulatory compliance services. It also recovers overdue receivables. The company was formerly known as Upasana Finance Limited and changed its name to Aastamangalam Finance Limited in March 2022. Aastamangalam Finance Limited was incorporated in 1985 and is based in Chennai, India.",
   "companyWebsite": "",
@@ -114,17 +114,18 @@
   "fundHouseCommentary": [],
   "corporateNews": [],
   "ratios": {
-    "marketCap": 0.0,
-    "pe": 0,
-    "pb": 0,
-    "roe": 0.0,
-    "roce": 0.0,
-    "debtToEquity": 0.0,
+    "marketCap": 36.9,
+    "pe": 5.4,
+    "pb": 0.44,
+    "roe": 5.32,
+    "roce": 9.42,
+    "debtToEquity": 0.6,
     "dividendYield": 0,
-    "bookValue": 0,
-    "eps": 0,
-    "fiftyTwoWeekHigh": 0,
-    "fiftyTwoWeekLow": 0
+    "bookValue": 53.9,
+    "eps": 4.4,
+    "fiftyTwoWeekHigh": 48.5,
+    "fiftyTwoWeekLow": 22.21,
+    "peg": 0.26
   },
   "quarterlyResults": {
     "Sep 2026": {

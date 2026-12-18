@@ -5,7 +5,7 @@
   "listedOn": "BSE Only",
   "bseCode": "538812",
   "name": "Aanchal Ispat Limited",
-  "sector": "BSE Equity",
+  "sector": "Basic Materials - Steel",
   "businessOverview": "Aanchal Ispat Limited engages in the manufacture and sale of mild steel TMT re-bars, structural re-bars, angles, channels, TMT bars, MS rounds, and other sectional products in India. The company offers deformed structural steels; and trades in mild steel billets, cement and clinker, and TMT and structural re-bars. It serves the infrastructure and construction industries. The company was formerly known as Vinita Projects Private Limited and changed its name to Aanchal Ispat Limited in November 2012. Aanchal Ispat Limited was incorporated in 1996 and is based in Howrah, India.",
   "healthScore": 6.0,
   "grahamFairValue": 0,
@@ -105,18 +105,18 @@
   ],
   "fundHouseCommentary": [],
   "ratios": {
-    "marketCap": 0.0,
-    "pe": 0,
-    "pb": 0,
+    "marketCap": 23.92,
+    "pe": 5.83,
+    "pb": 1.5,
     "peg": 0,
-    "evEbitda": 0,
-    "roe": 0.0,
-    "roce": 0.0,
-    "debtToEquity": 0.0,
-    "bookValue": 0,
-    "eps": 0,
-    "fiftyTwoWeekHigh": 0,
-    "fiftyTwoWeekLow": 0
+    "evEbitda": 5.36,
+    "roe": 27.42,
+    "roce": 7.89,
+    "debtToEquity": 0.11,
+    "bookValue": 37.56,
+    "eps": 9.69,
+    "fiftyTwoWeekHigh": 127.0,
+    "fiftyTwoWeekLow": 8.4
   },
   "quarterlyResults": {
     "Sep 2026": {
@@ -161,7 +161,8 @@
       "Gross Profit": 2.76,
       "Cost Of Revenue": 22.0,
       "Total Revenue": 24.76,
-      "Operating Revenue": 24.76
+      "Operating Revenue": 24.76,
+      "Total Expenses": 24.81
     },
     "Mar 2026": {
       "Tax Effect Of Unusual Items": 0.69,

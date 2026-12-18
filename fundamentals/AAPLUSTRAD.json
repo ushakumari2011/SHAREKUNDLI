@@ -5,7 +5,7 @@
   "listedOn": "BSE Only",
   "bseCode": "543319",
   "name": "AA Plus Tradelink Limited",
-  "sector": "BSE Equity",
+  "sector": "Industrials - Metal Fabrication",
   "businessOverview": "AA Plus Tradelink Limited trades in products made of iron and steel, aluminum, graphite, and other alloy products. The company offers aluminium bars, rods and profiles, aluminium powder, aluminium scrap, aluminium molybdenum, GI pipes, graphite flakes and circles, graphite powder, graphite rods, blocks and plates, graphite scrap, graphite square and round products, MS pipes, MS sheets, matrix powder, nickel powder, tungsten, and zirconium alloy. It is also involved in the supply of epoxy floor coating, industrial epoxy floor coating, epoxy floor coating marine, PU floor coating, epoxy coating, epoxy primer, epoxy high build coating, and epoxy heat resistance coating. The company serves construction and manufacturing industry. AA Plus Tradelink Limited was incorporated in 2016 and is based in Mumbai, India.",
   "healthScore": 6.0,
   "grahamFairValue": 0,
@@ -96,18 +96,18 @@
     }
   ],
   "ratios": {
-    "marketCap": 0.0,
-    "pe": 0,
-    "pb": 0,
-    "peg": 0,
-    "evEbitda": 0,
-    "roe": 0.0,
-    "roce": 0.0,
+    "marketCap": 13.38,
+    "pe": 4.23,
+    "pb": 0.29,
+    "peg": 0.07,
+    "evEbitda": -15.72,
+    "roe": 0.7,
+    "roce": 1.61,
     "debtToEquity": 0.0,
-    "bookValue": 0,
-    "eps": 0,
-    "fiftyTwoWeekHigh": 0,
-    "fiftyTwoWeekLow": 0
+    "bookValue": 1.92,
+    "eps": 0.13,
+    "fiftyTwoWeekHigh": 1.5,
+    "fiftyTwoWeekLow": 0.55
   },
   "quarterlyResults": {},
   "profitLoss": {

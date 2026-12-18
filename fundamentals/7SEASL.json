@@ -5,7 +5,7 @@
   "listedOn": "BSE Only",
   "bseCode": "540874",
   "name": "7SEAS ENTERTAINMENT LIMITED",
-  "sector": "BSE Equity",
+  "sector": "Communication Services - Electronic Gaming & Multimedia",
   "businessOverview": "7Seas Entertainment Limited engages in the development and publishing of digital games and interactive content in India. The company offers mobile and personal-computer and online environments, such as casual, arcade, racing, shooting, action, puzzle, and simulation games. It also provides consultancy, software development, and IT Infrastructure solutions to clients and partners. The company was formerly known as 7Seas Technologies Limited. 7Seas Entertainment Limited was incorporated in 1991 and is based in Hyderabad, India.",
   "healthScore": 6.0,
   "grahamFairValue": 0,
@@ -105,18 +105,18 @@
   ],
   "fundHouseCommentary": [],
   "ratios": {
-    "marketCap": 0.0,
-    "pe": 0,
-    "pb": 0,
-    "peg": 0,
-    "evEbitda": 0,
-    "roe": 0.0,
-    "roce": 0.0,
+    "marketCap": 300.23,
+    "pe": 122.55,
+    "pb": 9.76,
+    "peg": 2.66,
+    "evEbitda": 81.45,
+    "roe": 9.62,
+    "roce": 7.53,
     "debtToEquity": 0.0,
-    "bookValue": 0,
-    "eps": 0,
-    "fiftyTwoWeekHigh": 0,
-    "fiftyTwoWeekLow": 0
+    "bookValue": 13.31,
+    "eps": 1.06,
+    "fiftyTwoWeekHigh": 132.0,
+    "fiftyTwoWeekLow": 63.0
   },
   "quarterlyResults": {
     "Sep 2026": {

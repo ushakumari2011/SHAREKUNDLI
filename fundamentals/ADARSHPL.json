@@ -5,7 +5,7 @@
   "listedOn": "BSE Only",
   "bseCode": "526711",
   "name": "ADARSH PLANT PROTECT LTD.",
-  "sector": "BSE Equity",
+  "sector": "Consumer Cyclical - Packaging & Containers",
   "industry": "",
   "businessOverview": "Adarsh Plant Protect Limited designs, manufactures, and sells agricultural products in India. The company operates through three segments: Industrial Packaging, Agriculture and Plant Protection, and Smokeless Chulha and Ecostove. It offers agriculture powered battery and manual sprayer pumps; agriculture equipment and tools, including duster, spreader, broadcaster and seed dressing drums; and single family and community smokeless chulha cooking stoves. The company also provides plastic and HDPE drums; metal and steel barrels comprising all side welded, composite, epoxy, GP sheet, MS plain, NRV, open top, and zinc electroplated barrels; vertical tanks, LPG tanks, filter tanks, buffer tanks, tanks for drinking water, and container and fuel stations; and transformer tanks, such as plain steel sheet, tube, corrugated wall type transformer, transformer oil, radiatorpanel type, and tubular cooling type tanks, as well as tanks with separate coolers. In addition, it offers core and support frames, assembling components, yoke clamps, etc. The company was incorporated in 1992 and is headquartered in Anand, India.",
   "companyWebsite": "",
@@ -108,17 +108,18 @@
     }
   ],
   "ratios": {
-    "marketCap": 0.0,
+    "marketCap": 19.44,
     "pe": 0,
-    "pb": 0,
-    "roe": 0.0,
-    "roce": 0.0,
+    "pb": -117.43,
+    "roe": -604.08,
+    "roce": 7.99,
     "debtToEquity": 0.0,
     "dividendYield": 0,
-    "bookValue": 0,
-    "eps": 0,
-    "fiftyTwoWeekHigh": 0,
-    "fiftyTwoWeekLow": 0
+    "bookValue": -0.17,
+    "eps": -0.45,
+    "fiftyTwoWeekHigh": 38.11,
+    "fiftyTwoWeekLow": 19.0,
+    "evEbitda": 100.92
   },
   "quarterlyResults": {
     "Sep 2026": {

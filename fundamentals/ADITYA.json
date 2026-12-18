@@ -5,7 +5,7 @@
   "listedOn": "BSE Only",
   "bseCode": "513513",
   "name": "ADITYA ISPAT LTD.",
-  "sector": "BSE Equity",
+  "sector": "Basic Materials - Steel",
   "industry": "",
   "businessOverview": "Aditya Ispat Limited engages in the manufacturing and sale of bright steel bars and wires in India. The company offers bright bars, such as cold drawn and peeled, and turned bars; sections, including round bars, square bars, hexagons, flat bars, and round corner squares; and hard bright and annealed wire. It serves automobiles industries, agricultural/irrigation implements, electrical equipment, fan, hardware, constructions and various fabrication jobs, hydraulic & pneumatic, defence, engineering, pumps/electric motor, telecom, for making shafts in conveyors, and other engineering industries. The company was incorporated in 1990 and is based in Hyderabad, India.",
   "companyWebsite": "",
@@ -172,17 +172,18 @@
     }
   ],
   "ratios": {
-    "marketCap": 0.0,
+    "marketCap": 4.59,
     "pe": 0,
-    "pb": 0,
-    "roe": 0.0,
-    "roce": 0.0,
+    "pb": -1.58,
+    "roe": -591.93,
+    "roce": -76.16,
     "debtToEquity": 0.0,
     "dividendYield": 0,
-    "bookValue": 0,
-    "eps": 0,
-    "fiftyTwoWeekHigh": 0,
-    "fiftyTwoWeekLow": 0
+    "bookValue": -5.44,
+    "eps": -14.41,
+    "fiftyTwoWeekHigh": 12.03,
+    "fiftyTwoWeekLow": 7.51,
+    "evEbitda": -2.69
   },
   "quarterlyResults": {
     "Sep 2026": {

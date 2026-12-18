@@ -5,7 +5,7 @@
   "listedOn": "BSE Only",
   "bseCode": "517494",
   "name": "ACCEL LIMITED",
-  "sector": "BSE Equity",
+  "sector": "Technology - Information Technology Services",
   "industry": "",
   "businessOverview": "Accel Limited, together with its subsidiaries, engages in the information technology service, animation, engineering, real estate, and academic businesses in India and internationally. It operates through Realty, and IT Services segments. The company offers IT infrastructure management; network design and implementation; server and desktop virtualization; cloud services and migration; disaster recovery and business continuity planning; warranty and logistics management; cyber security and managed; managed print; software services, including cloud services, web and mobile application development, product engineering, and DevOps consultation and implementation services; software integration; and systems integration and enterprise IT solutions comprising IMAC services, migration, upgrades, network design and implementation, supply, and deployment of hardware, including data centers. It also provides visual effects and digital intermediate services; and cloud infrastructure, enterprise security, RPA, and training services, as well as rents out commercial built-up space. In addition, the company offers system/subsystem; turnkey solutions; and TETRA radio systems, software-defined radios, cognitive radios, Wi-MAX, mobile adhoc networks, wireless sensor networks, and networking products. Accel Limited was incorporated in 1986 and is headquartered in Chennai, India.",
   "companyWebsite": "",
@@ -172,17 +172,19 @@
     }
   ],
   "ratios": {
-    "marketCap": 0.0,
-    "pe": 0,
-    "pb": 0,
-    "roe": 0.0,
-    "roce": 0.0,
-    "debtToEquity": 0.0,
+    "marketCap": 59.92,
+    "pe": 15.85,
+    "pb": 0.87,
+    "roe": 5.58,
+    "roce": 6.75,
+    "debtToEquity": 0.96,
     "dividendYield": 0,
-    "bookValue": 0,
-    "eps": 0,
-    "fiftyTwoWeekHigh": 0,
-    "fiftyTwoWeekLow": 0
+    "bookValue": 11.86,
+    "eps": 0.65,
+    "fiftyTwoWeekHigh": 16.25,
+    "fiftyTwoWeekLow": 8.91,
+    "peg": 1.93,
+    "evEbitda": 14.46
   },
   "quarterlyResults": {
     "Sep 2026": {

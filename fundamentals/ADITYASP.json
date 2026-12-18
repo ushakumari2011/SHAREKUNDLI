@@ -5,7 +5,7 @@
   "listedOn": "BSE Only",
   "bseCode": "521141",
   "name": "ADITYA SPINNERS LTD.",
-  "sector": "BSE Equity",
+  "sector": "Consumer Cyclical - Textile Manufacturing",
   "industry": "",
   "businessOverview": "Aditya Spinners Limited manufactures and sells of blended yarn products in India. It also exports its products. The company was incorporated in 1991 and is based in Hyderabad, India.",
   "companyWebsite": "",
@@ -115,17 +115,18 @@
     }
   ],
   "ratios": {
-    "marketCap": 0.0,
-    "pe": 0,
-    "pb": 0,
-    "roe": 0.0,
-    "roce": 0.0,
-    "debtToEquity": 0.0,
+    "marketCap": 22.57,
+    "pe": 38.51,
+    "pb": 0.51,
+    "roe": 1.3,
+    "roce": 0.28,
+    "debtToEquity": 0.36,
     "dividendYield": 0,
-    "bookValue": 0,
-    "eps": 0,
-    "fiftyTwoWeekHigh": 0,
-    "fiftyTwoWeekLow": 0
+    "bookValue": 26.57,
+    "eps": 0.35,
+    "fiftyTwoWeekHigh": 19.5,
+    "fiftyTwoWeekLow": 12.9,
+    "evEbitda": 12.02
   },
   "quarterlyResults": {
     "Sep 2026": {

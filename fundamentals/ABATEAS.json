@@ -5,7 +5,7 @@
   "listedOn": "BSE Only",
   "bseCode": "531658",
   "name": "ABATE AS INDUSTRIES LIMITED",
-  "sector": "BSE Equity",
+  "sector": "Financial Services - Capital Markets",
   "businessOverview": "Abate AS Industries Limited provides eye healthcare services in India. The company offers eye care services through hospitals; and eyewear and vision solutions through optical outlet. It also provides professional courses in healthcare, architecture, and business through educational institutions. In addition, the company offers business advisory services comprising public listing support, such as BSE acquisition and compliance guidance; creative and practical architectural consultancy services; and marketing consultancy services. Further, it is involved in the operation of private university, wholesale retail mobile accessory outlet, and departmental stores; and develops real estate projects. The company was formerly known as Trijal Industries Limited. Abate AS Industries Limited was incorporated in 1991 and is headquartered in Perinthalmanna, India.",
   "healthScore": 6.0,
   "grahamFairValue": 0,
@@ -113,18 +113,18 @@
     }
   ],
   "ratios": {
-    "marketCap": 0.0,
-    "pe": 0,
-    "pb": 0,
-    "peg": 0,
-    "evEbitda": 0,
-    "roe": 0.0,
-    "roce": 0.0,
-    "debtToEquity": 0.0,
-    "bookValue": 0,
-    "eps": 0,
-    "fiftyTwoWeekHigh": 0,
-    "fiftyTwoWeekLow": 0
+    "marketCap": 110.8,
+    "pe": 15.62,
+    "pb": 1.07,
+    "peg": 0.19,
+    "evEbitda": 16.69,
+    "roe": 5.33,
+    "roce": 6.57,
+    "debtToEquity": 0.05,
+    "bookValue": 6.56,
+    "eps": 0.45,
+    "fiftyTwoWeekHigh": 19.59,
+    "fiftyTwoWeekLow": 6.16
   },
   "quarterlyResults": {
     "Sep 2026": {

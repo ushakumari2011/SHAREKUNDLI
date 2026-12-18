@@ -5,7 +5,7 @@
   "listedOn": "BSE Only",
   "bseCode": "532404",
   "name": "SAVEN TECHNOLOGIES LTD.",
-  "sector": "BSE Equity",
+  "sector": "Technology - Information Technology Services",
   "businessOverview": "Saven Technologies Limited, a technology consulting company, provides software services in the United States of America and India. It offers app development for native iOS and Android apps using React and Flutter technologies, as well as software quality assurance, big data analytics, snowflake data cloud, and digital marketing services. The company also provides cloud services, including software-as-a-service, platform-as-a-service, and infrastructure-as-a-service solutions, as well as cloud solutions comprising modernization of the cloud, implementation of the technical platform, pipeline for CI/CD, support services, platform for connected IOT, and managed cloud AMD platform services. In addition, it offers software outsourcing services, such as full-cycle development of new software and web solutions, legacy application re-engineering and augmentation, application integration, and ongoing maintenance and support services. Further, the company provides NeoEdify, a management information system for managing schools and colleges. It serves its products to capital markets, healthcare, retail and distribution, and travel industries. Saven Technologies Limited was incorporated in 1993 and is headquartered in Hyderabad, India.",
   "healthScore": 6.0,
   "grahamFairValue": 0,
@@ -99,18 +99,18 @@
     }
   ],
   "ratios": {
-    "marketCap": 0.0,
-    "pe": 0,
-    "pb": 0,
-    "peg": 0,
-    "evEbitda": 0,
-    "roe": 0.0,
-    "roce": 0.0,
+    "marketCap": 36.05,
+    "pe": 11.75,
+    "pb": 1.52,
+    "peg": 26.84,
+    "evEbitda": 7.03,
+    "roe": 13.56,
+    "roce": 14.37,
     "debtToEquity": 0.0,
-    "bookValue": 0,
-    "eps": 0,
-    "fiftyTwoWeekHigh": 0,
-    "fiftyTwoWeekLow": 0
+    "bookValue": 21.76,
+    "eps": 2.82,
+    "fiftyTwoWeekHigh": 49.7,
+    "fiftyTwoWeekLow": 29.67
   },
   "quarterlyResults": {
     "Sep 2026": {

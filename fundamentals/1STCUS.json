@@ -5,7 +5,7 @@
   "listedOn": "BSE Only",
   "bseCode": "511122",
   "name": "FIRST CUSTODIAN FUND (INDIA) L",
-  "sector": "BSE Equity",
+  "sector": "Financial Services - Capital Markets",
   "businessOverview": "The First Custodian Fund (India) Ltd. provides securities brokerage services in India. It also deals with and invests in shares and securities, as well as trades in futures and options. The First Custodian Fund (India) Ltd. was incorporated in 1985 and is based in Mumbai, India.",
   "healthScore": 6.0,
   "grahamFairValue": 0,
@@ -51,18 +51,18 @@
   "futurePlans": [],
   "fundHouseCommentary": [],
   "ratios": {
-    "marketCap": 0.0,
+    "marketCap": 10.21,
     "pe": 0,
-    "pb": 0,
+    "pb": 0.82,
     "peg": 0,
     "evEbitda": 0,
-    "roe": 0.0,
-    "roce": 0.0,
-    "debtToEquity": 0.0,
-    "bookValue": 0,
-    "eps": 0,
-    "fiftyTwoWeekHigh": 0,
-    "fiftyTwoWeekLow": 0
+    "roe": -1.35,
+    "roce": -1.66,
+    "debtToEquity": 0.02,
+    "bookValue": 83.13,
+    "eps": -1.37,
+    "fiftyTwoWeekHigh": 95.36,
+    "fiftyTwoWeekLow": 54.55
   },
   "quarterlyResults": {
     "Sep 2026": {

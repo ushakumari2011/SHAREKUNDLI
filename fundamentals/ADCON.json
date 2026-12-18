@@ -5,7 +5,7 @@
   "listedOn": "BSE Only",
   "bseCode": "539506",
   "name": "Adcon Capital Services Limited",
-  "sector": "BSE Equity",
+  "sector": "Financial Services - Credit Services",
   "businessOverview": "Adcon Capital Services Limited, a non-banking financial company, provides loans and advances in India. It invests in shares and securities of other companies; and provides finance and trading, and other related capital market and financial services. The company was incorporated in 1994 and is based in Indore, India.",
   "healthScore": 6.0,
   "grahamFairValue": 0,
@@ -83,18 +83,18 @@
   "futurePlans": [],
   "fundHouseCommentary": [],
   "ratios": {
-    "marketCap": 0.0,
+    "marketCap": 8.33,
     "pe": 0,
     "pb": 0,
     "peg": 0,
     "evEbitda": 0,
     "roe": 0.0,
-    "roce": 0.0,
+    "roce": -3.23,
     "debtToEquity": 0.0,
     "bookValue": 0,
-    "eps": 0,
-    "fiftyTwoWeekHigh": 0,
-    "fiftyTwoWeekLow": 0
+    "eps": -0.06,
+    "fiftyTwoWeekHigh": 0.77,
+    "fiftyTwoWeekLow": 0.4
   },
   "quarterlyResults": {
     "Sep 2026": {

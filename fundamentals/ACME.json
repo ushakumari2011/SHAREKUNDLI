@@ -5,7 +5,7 @@
   "listedOn": "BSE Only",
   "bseCode": "539391",
   "name": "Acme Resources Limited",
-  "sector": "BSE Equity",
+  "sector": "Financial Services - Credit Services",
   "businessOverview": "Acme Resources Limited operates as a non-banking financial company in India. It grants loans and advances; and trades in shares, properties, and securities. The company was formerly known as Shubh Automobiles Limited. Acme Resources Limited was incorporated in 1985 and is based in New Delhi, India.",
   "healthScore": 6.0,
   "grahamFairValue": 0,
@@ -105,18 +105,18 @@
     }
   ],
   "ratios": {
-    "marketCap": 0.0,
-    "pe": 0,
+    "marketCap": 68.22,
+    "pe": 33.12,
     "pb": 0,
-    "peg": 0,
+    "peg": 0.15,
     "evEbitda": 0,
     "roe": 0.0,
-    "roce": 0.0,
+    "roce": 0.37,
     "debtToEquity": 0.0,
     "bookValue": 0,
-    "eps": 0,
-    "fiftyTwoWeekHigh": 0,
-    "fiftyTwoWeekLow": 0
+    "eps": 0.8,
+    "fiftyTwoWeekHigh": 38.85,
+    "fiftyTwoWeekLow": 24.1
   },
   "quarterlyResults": {
     "Sep 2026": {

@@ -5,7 +5,7 @@
   "listedOn": "BSE Only",
   "bseCode": "524322",
   "name": "AANJAAY INDUSTRIES LIMITED",
-  "sector": "BSE Equity",
+  "sector": "Healthcare - Drug Manufacturers - Specialty & Generic",
   "industry": "",
   "businessOverview": "Aanjaay Industries Limited engages in the manufacture and trade of pharmaceutical products. Its product portfolio includes cardiovascular, anti-infective, oncology, gastroenterologic, hormonal, and miscellaneous drugs; critical care injectibles, pre-filled syringes, and active pharmaceutical ingredients. The company was formerly known as Kabra Drugs Limited and changed its name to Aanjaay Industries Limited in July 2026. The company was incorporated in 1989 and is based in Chennai, India.",
   "companyWebsite": "",
@@ -150,17 +150,18 @@
     }
   ],
   "ratios": {
-    "marketCap": 0.0,
-    "pe": 0,
-    "pb": 0,
-    "roe": 0.0,
-    "roce": 0.0,
-    "debtToEquity": 0.0,
+    "marketCap": 38.26,
+    "pe": 4.98,
+    "pb": 1.14,
+    "roe": 25.71,
+    "roce": 19.34,
+    "debtToEquity": 0.01,
     "dividendYield": 0,
-    "bookValue": 0,
-    "eps": 0,
-    "fiftyTwoWeekHigh": 0,
-    "fiftyTwoWeekLow": 0
+    "bookValue": 14.19,
+    "eps": 3.24,
+    "fiftyTwoWeekHigh": 35.52,
+    "fiftyTwoWeekLow": 15.25,
+    "evEbitda": 4.04
   },
   "quarterlyResults": {
     "Sep 2026": {

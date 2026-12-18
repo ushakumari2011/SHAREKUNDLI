@@ -5,7 +5,7 @@
   "listedOn": "BSE Only",
   "bseCode": "530043",
   "name": "ACKNIT INDUSTRIES LTD.",
-  "sector": "BSE Equity",
+  "sector": "Consumer Cyclical - Footwear & Accessories",
   "industry": "",
   "businessOverview": "Acknit Industries Limited manufactures and sells industrial gloves and garments in India. It operates through four segments: Industrial Hand Gloves, Garments, Power Generation, and Other & Traded Items. The company offers head protection, such as chin strap, inner fitting, safety cap and hood, safety helmet, and sweatband; ear muffs, body protection, including basic, image, protective, reflective, uniform, and workwear; fall protection, comprising body harness, hooks and connectors, lanyards, retractable fall arrester, rope grab and fall arrester, and work positioning; hand protection, including aramid, arm, cut and sewn coated, cut protection, cut resistant coated and leather, heat resistant, impact protection; and safety shoes. It also exports its products. The company was formerly known as Acknit Knitting Limited. Acknit Industries Limited was incorporated in 1990 and is based in Kolkata, India.",
   "companyWebsite": "",
@@ -158,17 +158,19 @@
     }
   ],
   "ratios": {
-    "marketCap": 0.0,
-    "pe": 0,
-    "pb": 0,
-    "roe": 0.0,
-    "roce": 0.0,
-    "debtToEquity": 0.0,
+    "marketCap": 97.43,
+    "pe": 11.25,
+    "pb": 0.98,
+    "roe": 10.51,
+    "roce": 13.23,
+    "debtToEquity": 0.77,
     "dividendYield": 0,
-    "bookValue": 0,
-    "eps": 0,
-    "fiftyTwoWeekHigh": 0,
-    "fiftyTwoWeekLow": 0
+    "bookValue": 327.81,
+    "eps": 28.48,
+    "fiftyTwoWeekHigh": 358.55,
+    "fiftyTwoWeekLow": 224.95,
+    "peg": 1.26,
+    "evEbitda": 8.09
   },
   "quarterlyResults": {
     "Sep 2026": {
