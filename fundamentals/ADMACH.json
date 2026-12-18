@@ -5,7 +5,7 @@
   "listedOn": "BSE Only",
   "bseCode": "544669",
   "name": "ADMACH SYSTEMS LIMITED",
-  "sector": "BSE Equity",
+  "sector": "Industrials - Specialty Industrial Machinery",
   "businessOverview": "Admach Systems Limited designs, develops, manufactures, exports, and installs customized special purpose machinery and advanced industrial systems for the engineering industry in India and internationally. It provides special purpose machines, automation systems, assembly machines, packaging machines, product design services, and robotic material handling systems. The company's products include black bar solutions, bar chamfering machines, bar straightening machines, bright bar solutions, grinding solutions, super-finishing solutions, MPI systems, bar and billet conditioning lines, bright bar handling systems, and secondary packaging products. It also offers pipe industry solutions, including offline welding, pipe transportation, real-time radiography, SAW pipe cleaning, ultrasonic testing, X-ray cabinet systems, and customized cabinet systems; and equipment for the alloy steel industry, such as pipe rotators and lifters and UT-MFL systems. In addition, the company provides after-sales support services, including maintenance, repair, and technical services. It serves the defense, nuclear and atomic energy, aerospace, mining, steel, automobile, food processing, tooling, and advanced engineering industries. The company was formerly known as Admach Systems Private Limited and changed its name to Admach Systems Limited in October 2024. It was incorporated in 2008 and is based in Pune, India.",
   "healthScore": 6.0,
   "grahamFairValue": 0,
@@ -124,18 +124,18 @@
     }
   ],
   "ratios": {
-    "marketCap": 0.0,
-    "pe": 0,
-    "pb": 0,
-    "peg": 0,
-    "evEbitda": 0,
-    "roe": 0.0,
-    "roce": 0.0,
-    "debtToEquity": 0.0,
-    "bookValue": 0,
-    "eps": 0,
-    "fiftyTwoWeekHigh": 0,
-    "fiftyTwoWeekLow": 0
+    "marketCap": 463.94,
+    "pe": 34.58,
+    "pb": 6.03,
+    "peg": 0.08,
+    "evEbitda": 28.89,
+    "roe": 23.32,
+    "roce": 18.05,
+    "debtToEquity": 0.03,
+    "bookValue": 113.64,
+    "eps": 19.81,
+    "fiftyTwoWeekHigh": 685.0,
+    "fiftyTwoWeekLow": 179.0
   },
   "quarterlyResults": {
     "Sep 2025": {
