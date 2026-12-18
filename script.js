@@ -735,7 +735,7 @@ async function renderCandlestickChart(s) {
 function setModalTab(mode) {
   currentChartMode = mode;
   document.getElementById("tab-nse-chart").className = mode === "NSE" ? "btn btn-primary btn-sm" : "btn btn-secondary btn-sm";
-  document.getElementById("tab-tv-live").className = mode === "TV" ? "btn btn-primary btn-sm" : "btn btn-secondary btn-sm";
+  //document.getElementById("tab-tv-live").className = mode === "TV" ? "btn btn-primary btn-sm" : "btn btn-secondary btn-sm";
   document.getElementById("tab-financials").className = mode === "FIN" ? "btn btn-primary btn-sm" : "btn btn-secondary btn-sm";
 
   document.getElementById("nse-tf-buttons").style.display = mode === "NSE" ? "flex" : "none";
@@ -823,7 +823,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   document.getElementById("tab-nse-chart").addEventListener("click", () => setModalTab("NSE"));
-  document.getElementById("tab-tv-live").addEventListener("click", () => setModalTab("TV"));
+  //document.getElementById("tab-tv-live").addEventListener("click", () => setModalTab("TV"));
   document.getElementById("tab-financials").addEventListener("click", () => setModalTab("FIN"));
 
   document.querySelectorAll("#nse-tf-buttons .chip").forEach((btn) => {
