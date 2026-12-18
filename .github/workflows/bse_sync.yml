@@ -1,0 +1,36 @@
+name: Auto BSE-Only Fundamentals Sync
+
+on:
+  schedule:
+    # रोज़ाना सुबह 7:00 बजे IST (1:30 UTC) अपने-आप चलेगा
+    - cron: '30 1 * * *'
+  workflow_dispatch:  # जब चाहें तब मैन्युअली भी चला सकते हैं
+
+permissions:
+  contents: write
+
+jobs:
+  update-bse:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install yfinance pandas requests
+
+      - name: Run BSE-only yfinance update
+        run: python update_bse_local.py
+
+      - name: Commit and push updated data
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add fundamentals/*.json
+          git diff --staged --quiet || git commit -m "Auto-update BSE-only fundamentals via yfinance"
+          git push
