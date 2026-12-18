@@ -5,7 +5,7 @@ import math
 import yfinance as yf
 
 FUNDAMENTALS_DIR = "fundamentals"
-MAX_STOCKS_TO_UPDATE = 50  # चाहें तो 100 या 150 भी कर सकते हैं
+MAX_STOCKS_TO_UPDATE = 150  # चाहें तो 100 या 150 भी कर सकते हैं
 
 def clean_num(val):
     if val is None:
