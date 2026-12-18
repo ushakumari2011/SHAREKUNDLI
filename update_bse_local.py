@@ -121,6 +121,31 @@ def fetch_full_bse_from_yfinance(sym):
         eps = round(clean_num(info.get("trailingEps")) or 0.0, 2)
         high_52 = round(clean_num(info.get("fiftyTwoWeekHigh")) or 0.0, 2)
         low_52 = round(clean_num(info.get("fiftyTwoWeekLow")) or 0.0, 2)
+        # नए रेशियो (Dividend Yield, OPM, NPM, Current Ratio, P/S, EV)
+        div_raw = clean_num(info.get("dividendYield"))
+        dividend_yield = round(div_raw * 100, 2) if div_raw is not None else 0.0
+
+        opm_raw = clean_num(info.get("operatingMargins"))
+        opm = round(opm_raw * 100, 2) if opm_raw is not None else 0.0
+
+        npm_raw = clean_num(info.get("profitMargins"))
+        npm = round(npm_raw * 100, 2) if npm_raw is not None else 0.0
+
+        current_ratio = round(clean_num(info.get("currentRatio")) or 0.0, 2)
+        price_to_sales = round(clean_num(info.get("priceToSalesTrailing12Months")) or 0.0, 2)
+
+        ev_raw = clean_num(info.get("enterpriseValue"))
+        enterprise_value = round(ev_raw / 1e7, 2) if ev_raw else 0.0
+
+        face_value = round(clean_num(info.get("faceValue")) or 0.0, 2)
+
+        # Interest Coverage = EBIT / Interest Expense
+        interest_cov = 0.0
+        if fin_df is not None and not fin_df.empty:
+            ebit_val = get_val(fin_df, ["EBIT", "Operating Income"], 0.0)
+            int_val = abs(get_val(fin_df, ["Interest Expense", "Interest Expense Non Operating"], 0.0))
+            if int_val > 0:
+                interest_cov = round(ebit_val / int_val, 2)
 
         return {
             "sector": sector,
@@ -140,6 +165,14 @@ def fetch_full_bse_from_yfinance(sym):
                 "eps": eps,
                 "fiftyTwoWeekHigh": high_52,
                 "fiftyTwoWeekLow": low_52,
+                "dividendYield": dividend_yield,
+                "faceValue": face_value,
+                "opm": opm,
+                "npm": npm,
+                "currentRatio": current_ratio,
+                "priceToSales": price_to_sales,
+                "enterpriseValue": enterprise_value,
+                "interestCoverage": interest_cov,
             },
             "quarterlyResults": df_to_dict_crores(q_fin_df, limit=12),
             "profitLoss": df_to_dict_crores(fin_df, limit=10),
