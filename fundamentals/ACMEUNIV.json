@@ -55,7 +55,7 @@
     "pe": 17.39,
     "pb": 2.52,
     "peg": 0.03,
-    "evEbitda": 8.0,
+    "evEbitda": 8.12,
     "roe": 0.0,
     "roce": 14.47,
     "debtToEquity": 0.94,
@@ -67,7 +67,7 @@
     "npm": 9.18,
     "currentRatio": 1.26,
     "priceToSales": 0.92,
-    "enterpriseValue": 200.55,
+    "enterpriseValue": 203.5,
     "interestCoverage": 3.59
   },
   "quarterlyResults": {},
