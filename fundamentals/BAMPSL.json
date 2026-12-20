@@ -91,9 +91,9 @@
   ],
   "fundHouseCommentary": [],
   "ratios": {
-    "marketCap": 58.64,
-    "pe": 132.54,
-    "pb": 1.43,
+    "marketCap": 58.88,
+    "pe": 133.08,
+    "pb": 1.44,
     "peg": 2.06,
     "evEbitda": 0,
     "roe": 0.0,
@@ -106,7 +106,7 @@
     "opm": 3.01,
     "npm": 2.22,
     "currentRatio": 11.79,
-    "priceToSales": 3.04,
+    "priceToSales": 3.05,
     "enterpriseValue": 58.64
   },
   "quarterlyResults": {
