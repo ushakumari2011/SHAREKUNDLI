@@ -89,7 +89,8 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
     ratios: {
       marketCap: liveStock.marketCap || 0, pe: liveStock.pe || 0, pb: 0, peg: 0, evEbitda: 0,
       roe: liveStock.roe || 0, roce: liveStock.roce || 0, debtToEquity: liveStock.debtToEquity ?? 0,
-      dividendYield: 0, bookValue: 0, eps: 0, fiftyTwoWeekHigh: 0, fiftyTwoWeekLow: 0
+      dividendYield: liveStock.dy ?? 0, faceValue: liveStock.fv ?? null,
+      bookValue: 0, eps: 0, fiftyTwoWeekHigh: 0, fiftyTwoWeekLow: 0
     },
     quarterlyResults: {}, profitLoss: {}, balanceSheet: {}, cashFlow: {}
   };
@@ -101,10 +102,9 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
   const pColor = typeof pScore === "number" ? (pScore >= 7 ? "#10b981" : pScore >= 4 ? "#f59e0b" : "#ef4444") : "#38bdf8";
   const ratios = { ...(safeData.ratios || {}) };
 
-  // PEG Ratio और EV/EBITDA के लिए लाइव ऑटो-गणना फ़ॉलबैक
   if (ratios.pe > 0 && (safeData.growth?.profitCagr || 0) > 0) {
-  ratios.peg = +(ratios.pe / safeData.growth.profitCagr).toFixed(2);
-}
+    ratios.peg = +(ratios.pe / safeData.growth.profitCagr).toFixed(2);
+  }
   if ((!ratios.evEbitda || ratios.evEbitda === 0) && ratios.marketCap > 0 && safeData.profitLoss) {
     const plKeys = Object.keys(safeData.profitLoss).sort((a, b) => b.localeCompare(a));
     if (plKeys.length > 0) {
@@ -117,7 +117,7 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
   }
 
   const sh = safeData.shareholding || {};
-  const pledgePct = sh.pledgePct ?? liveStock.promoterPledge ?? 0;
+  const pledgePct = sh.pledgePct ?? liveStock.promoterPledge ?? fundCache[symbol]?.promoterPledge ?? 0;
   const topInvestors = sh.topInvestors || [];
   const events = safeData.upcomingEvents || {};
   const filings = safeData.nseFilings || [];
@@ -129,11 +129,9 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
   const vScore = liveStock.valuationScore || 55;
   const mScore = liveStock.momentumScore || 55;
 
-  // Valuation Meter
   const peVal = Number(ratios.pe || 0);
   const valZone = peVal <= 0 ? "N/A" : peVal < 18 ? "🟢 Undervalued Zone" : peVal <= 35 ? "🟡 Fairly Valued" : "🔴 Expensive / High P/E";
 
-  // Sub-Industry Median Benchmark (Screener.in Style)
   const targetSector = safeData.sector || liveStock.sector || "";
   const sectorPeers = (allStocksList || []).filter(s => (s.sector === targetSector) || (fundCache[s.symbol]?.sector === targetSector));
   const peerPEs = sectorPeers.map(x => Number(x.pe || 0)).filter(v => v > 0 && v < 150).sort((a, b) => a - b);
@@ -161,7 +159,7 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
       const lbl = Number.isNaN(dt.getTime()) ? p.slice(0, 7) : dt.toLocaleDateString("en-IN", { month: "short", year: "2-digit" });
       return { label: lbl, rev, net };
     }).filter(p => p.rev > 0 || p.net !== 0);
-  if (!points.length) return "";
+    if (!points.length) return "";
     const maxVal = Math.max(...points.map(p => Math.max(p.rev, p.net, 1)));
     return `
       <div class="fin-block">
@@ -187,9 +185,9 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
 
   const buildFinancialTable = (objData, title, tableType = "PL") => {
     const periods = Object.keys(objData || {}).filter(p => {
-    const row = objData[p] || {};
-    return Object.keys(row).length > 0 && Object.values(row).some(v => Number(v) !== 0);
-  }).sort((a, b) => a.localeCompare(b));
+      const row = objData[p] || {};
+      return Object.keys(row).length > 0 && Object.values(row).some(v => Number(v) !== 0);
+    }).sort((a, b) => a.localeCompare(b));
     if (!periods.length) {
       return `<div style="padding:12px;border-radius:8px;background:rgba(56,189,248,0.06);border:1px solid var(--border-color);font-size:12.5px;color:var(--text-muted);">इस कंपनी का विस्तृत ${title} डेटा सिंक कतार में है। नीचे <b>Concall PDFs &amp; Filings</b> से ताज़ा रिपोर्ट देखें।</div>`;
     }
@@ -293,7 +291,6 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
   const rVal = Number(sh.public) || 0;
   const savedCustomNote = localStorage.getItem(`bharatstock_custom_${symbol}`) || "";
 
-  // केवल उसी कंपनी की वैध न्यूज़ फ़िल्टर करके SWOT Opportunities में दिखाना
   const validFutureTitle = (safeData.futurePlans || []).find(fp => {
     const words = (fp.title || "").toLowerCase().match(/[a-z0-9]+/g) || [];
     const fw = (cleanComp.split(/\s+/)[0] || symbol).toLowerCase();
@@ -374,13 +371,16 @@ ${(() => {
     ? Number(r.enterpriseValue).toFixed(2)
     : (r.marketCap > 0 ? (r.marketCap + debt - cash).toFixed(2) : null);
 
+  const dyVal = r.dividendYield || liveStock.dy || fundCache[symbol]?.dy || 0;
+  const fvVal = r.faceValue ?? liveStock.fv ?? fundCache[symbol]?.fv ?? null;
+
   const fmt = (v, s = "") => (v !== undefined && v !== null && v !== "" && v !== 0 && v !== "0") ? `${v}${s}` : "-";
 
   const cards = [
     ["EPS (₹)", fmt(r.eps, "")],
     ["BOOK VALUE (₹)", fmt(r.bookValue, "")],
-    ["DIVIDEND YIELD", fmt(r.dividendYield, "%")],
-    ["FACE VALUE", fmt(r.faceValue, " ₹")],
+    ["DIVIDEND YIELD", fmt(dyVal, "%")],
+    ["FACE VALUE", fmt(fvVal, " ₹")],
     ["OPM %", fmt(opmVal, "%")],
     ["NPM %", fmt(npmVal, "%")],
     ["CURRENT RATIO", fmt(curRatioVal, "")],
@@ -473,7 +473,6 @@ ${(() => {
           </ul>
         </div>
 
-        <!-- SCREENER.IN SUB-INDUSTRY BENCHMARK BAR -->
         <div style="padding:10px 14px;border-radius:8px;background:var(--bg-input);border:1px solid var(--border-color);font-size:12.5px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;">
           <span>🏭 <b>Sub-Industry Benchmark (${targetSector}):</b></span>
           <span>Industry Median P/E: <b style="color:#38bdf8;">${medianPE}</b> (Stock P/E: <b>${formatNumLocal(ratios.pe)}</b>)</span>
@@ -497,7 +496,6 @@ ${(() => {
           <div class="stat-card"><div class="stat-label">52W High / Low</div><div class="stat-val">₹${formatNumLocal(ratios.fiftyTwoWeekHigh)} / ₹${formatNumLocal(ratios.fiftyTwoWeekLow)}</div></div>
         </div>
 
-        <!-- TRENDLYNE-STYLE 4-BOX SWOT ANALYSIS -->
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;">
           <div style="background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.35);border-radius:10px;padding:12px;">
             <div style="color:#10b981;font-weight:700;margin-bottom:6px;">💪 Strengths (ताक़त)</div>
