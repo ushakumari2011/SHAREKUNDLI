@@ -727,13 +727,25 @@ def process_stock(s):
     sector = info.get("sector") or s.get("sector") or f"{exch} Equity"
     graham_value = round(math.sqrt(22.5 * eps * bv), 2) if (eps > 0 and bv > 0) else 0
 
-    raw_dy = info.get("dividendYield") or info.get("trailingAnnualDividendYield") or 0
-    if raw_dy and 0 < raw_dy < 1:
-      dy = round(float(raw_dy) * 100, 2)
-    elif raw_dy and raw_dy >= 1:
-      dy = round(float(raw_dy), 2)
+    raw_dy = (
+        info.get("dividendYield")
+        or info.get("trailingAnnualDividendYield")
+        or 0
+    )
+    try:
+      raw_dy = float(raw_dy)
+    except Exception:
+      raw_dy = 0.0
+
+    if 0 < raw_dy < 1:
+      dy = round(raw_dy * 100, 2)
+    elif raw_dy >= 25:
+      dy = round(raw_dy / 100, 2)
+    elif raw_dy >= 1:
+      dy = round(raw_dy, 2)
     else:
-      dy = round(float(s.get("dy") or 0), 2)
+      old_dy = float(s.get("dy") or 0)
+      dy = round(old_dy / 100, 2) if old_dy >= 25 else round(old_dy, 2)
 
     fv = s.get("fv")
     if fv is None or fv == 0:
