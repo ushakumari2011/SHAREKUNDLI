@@ -38,18 +38,25 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
   container.innerHTML = `<div style="padding:24px;text-align:center;color:var(--text-muted);">⏳ ${symbol} का 360° Institutional Research Dashboard लोड हो रहा है...</div>`;
 
   let data = null;
-  let fundCache = {};
+  let fundCache = window.__fundCache || null;
 
-  try {
-    const [res, cacheRes] = await Promise.all([
-      fetch(`fundamentals/${encodeURIComponent(symbol)}.json?t=${Date.now()}`).catch(() => null),
-      fetch(`fundamentals_cache.json?t=${Date.now()}`).catch(() => null)
-    ]);
+ try {
+    const reqs = [
+      fetch(`fundamentals/${encodeURIComponent(symbol)}.json`).catch(() => null)
+    ];
+    if (!fundCache) {
+      reqs.push(fetch(`fundamentals_cache.json`).catch(() => null));
+    }
+    const [res, cacheRes] = await Promise.all(reqs);
     if (res && res.ok) data = await res.json();
-    if (cacheRes && cacheRes.ok) fundCache = await cacheRes.json();
+    if (cacheRes && cacheRes.ok) {
+      fundCache = await cacheRes.json();
+      window.__fundCache = fundCache;
+    }
   } catch {
     data = null;
   }
+  fundCache = fundCache || {};
 
   const safeData = data || {
     symbol: symbol,
