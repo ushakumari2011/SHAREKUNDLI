@@ -93,9 +93,9 @@
     }
   ],
   "ratios": {
-    "marketCap": 5.19,
+    "marketCap": 4.95,
     "pe": 0,
-    "pb": -0.29,
+    "pb": -0.28,
     "roe": 0.0,
     "roce": 0.0,
     "debtToEquity": 0.0,
@@ -104,9 +104,9 @@
     "eps": -1.17,
     "fiftyTwoWeekHigh": 5.82,
     "fiftyTwoWeekLow": 2.75,
-    "evEbitda": 1.47,
+    "evEbitda": 1.45,
     "currentRatio": 0.02,
-    "enterpriseValue": 22.97,
+    "enterpriseValue": 22.73,
     "interestCoverage": -14.71
   },
   "quarterlyResults": {

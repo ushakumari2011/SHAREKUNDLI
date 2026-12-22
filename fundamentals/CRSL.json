@@ -136,9 +136,9 @@
     }
   ],
   "ratios": {
-    "marketCap": 78.28,
+    "marketCap": 77.01,
     "pe": 0,
-    "pb": 0.54,
+    "pb": 0.53,
     "roe": 0.0,
     "roce": -11.01,
     "debtToEquity": 0.0,
@@ -147,11 +147,11 @@
     "eps": -0.02,
     "fiftyTwoWeekHigh": 3.56,
     "fiftyTwoWeekLow": 1.8,
-    "evEbitda": -7.14,
+    "evEbitda": -7.03,
     "opm": -399.71,
     "npm": -251.5,
-    "priceToSales": 23.71,
-    "enterpriseValue": 76.9
+    "priceToSales": 23.32,
+    "enterpriseValue": 75.65
   },
   "quarterlyResults": {
     "Sep 2026": {

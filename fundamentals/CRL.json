@@ -51,11 +51,11 @@
   "futurePlans": [],
   "fundHouseCommentary": [],
   "ratios": {
-    "marketCap": 139.94,
-    "pe": 25.07,
-    "pb": 4.95,
+    "marketCap": 139.54,
+    "pe": 25.0,
+    "pb": 4.94,
     "peg": 0.09,
-    "evEbitda": 9.58,
+    "evEbitda": 9.55,
     "roe": 0.0,
     "roce": 33.31,
     "debtToEquity": 1.07,
@@ -66,8 +66,8 @@
     "opm": 27.4,
     "npm": 14.83,
     "currentRatio": 1.63,
-    "priceToSales": 3.71,
-    "enterpriseValue": 124.42,
+    "priceToSales": 3.7,
+    "enterpriseValue": 124.13,
     "interestCoverage": 3.83
   },
   "quarterlyResults": {
