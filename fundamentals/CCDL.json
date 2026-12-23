@@ -105,9 +105,9 @@
   ],
   "fundHouseCommentary": [],
   "ratios": {
-    "marketCap": 65.98,
-    "pe": 9.36,
-    "pb": 0.9,
+    "marketCap": 63.42,
+    "pe": 9.0,
+    "pb": 0.87,
     "peg": 0.2,
     "evEbitda": 0,
     "roe": 0.0,
@@ -119,8 +119,8 @@
     "fiftyTwoWeekLow": 0.65,
     "opm": 6.8,
     "npm": 5.37,
-    "priceToSales": 1.07,
-    "enterpriseValue": 17.61,
+    "priceToSales": 1.03,
+    "enterpriseValue": 16.92,
     "interestCoverage": 8213.75
   },
   "quarterlyResults": {

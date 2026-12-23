@@ -114,9 +114,9 @@
     }
   ],
   "ratios": {
-    "marketCap": 24.97,
+    "marketCap": 23.72,
     "pe": 0,
-    "pb": -6.52,
+    "pb": -6.19,
     "roe": 0.0,
     "roce": -31.0,
     "debtToEquity": 0.0,
@@ -126,7 +126,7 @@
     "fiftyTwoWeekHigh": 74.92,
     "fiftyTwoWeekLow": 3.11,
     "currentRatio": 0.91,
-    "enterpriseValue": 29.12,
+    "enterpriseValue": 27.87,
     "interestCoverage": -19.77
   },
   "quarterlyResults": {

@@ -108,9 +108,9 @@
     }
   ],
   "ratios": {
-    "marketCap": 6.88,
-    "pe": 334.5,
-    "pb": 2.18,
+    "marketCap": 6.54,
+    "pe": 318.0,
+    "pb": 2.07,
     "roe": 0.0,
     "roce": -13.74,
     "debtToEquity": 0.0,
@@ -121,7 +121,7 @@
     "fiftyTwoWeekLow": 5.8,
     "opm": -1.12,
     "npm": 0.26,
-    "priceToSales": 0.83,
+    "priceToSales": 0.79,
     "interestCoverage": -33.99
   },
   "quarterlyResults": {

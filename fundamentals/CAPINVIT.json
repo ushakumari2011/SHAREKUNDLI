@@ -124,8 +124,8 @@
     }
   ],
   "ratios": {
-    "marketCap": 5234.28,
-    "pe": 8.06,
+    "marketCap": 5220.49,
+    "pe": 8.04,
     "pb": 1.08,
     "peg": 0,
     "evEbitda": 0,
@@ -140,8 +140,8 @@
     "opm": 67.05,
     "npm": 43.96,
     "currentRatio": 6.16,
-    "priceToSales": 4.78,
-    "enterpriseValue": 6334.85,
+    "priceToSales": 4.77,
+    "enterpriseValue": 6324.5,
     "interestCoverage": 1.97
   },
   "quarterlyResults": {

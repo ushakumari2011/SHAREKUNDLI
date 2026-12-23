@@ -78,18 +78,18 @@
     }
   ],
   "ratios": {
-    "marketCap": 50.14,
-    "pe": 20.91,
+    "marketCap": 48.22,
+    "pe": 18.53,
     "pb": 0,
-    "peg": 0.47,
+    "peg": 0.44,
     "evEbitda": 0,
     "roe": 0.0,
     "roce": 5.56,
     "debtToEquity": 0.0,
     "bookValue": 0,
-    "eps": 0.35,
+    "eps": 0.38,
     "fiftyTwoWeekHigh": 15.18,
-    "fiftyTwoWeekLow": 7.02,
+    "fiftyTwoWeekLow": 7.01,
     "interestCoverage": 3.32
   },
   "quarterlyResults": {
