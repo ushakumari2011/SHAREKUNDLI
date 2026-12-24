@@ -172,17 +172,17 @@
     }
   ],
   "ratios": {
-    "marketCap": 210.69,
-    "pe": 109.73,
+    "marketCap": 200.15,
+    "pe": 110.2,
     "pb": 0,
     "roe": 0.0,
     "roce": 1.38,
     "debtToEquity": 0.0,
     "dividendYield": 0,
     "bookValue": 0,
-    "eps": 0.37,
+    "eps": 0.35,
     "fiftyTwoWeekHigh": 145.0,
-    "fiftyTwoWeekLow": 40.6,
+    "fiftyTwoWeekLow": 38.57,
     "peg": 20.21,
     "interestCoverage": 3.73
   },

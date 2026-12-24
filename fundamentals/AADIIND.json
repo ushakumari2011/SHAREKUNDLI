@@ -128,23 +128,23 @@
     }
   ],
   "ratios": {
-    "marketCap": 9.12,
+    "marketCap": 9.4,
     "pe": 0,
-    "pb": -1.22,
+    "pb": -1.26,
     "roe": 0.0,
     "roce": -7.43,
     "debtToEquity": 0.0,
     "dividendYield": 0,
     "bookValue": -7.47,
-    "eps": -0.21,
+    "eps": -0.2,
     "fiftyTwoWeekHigh": 13.43,
     "fiftyTwoWeekLow": 6.82,
-    "evEbitda": -83.73,
+    "evEbitda": -84.97,
     "opm": -142.18,
     "npm": -142.11,
     "currentRatio": 0.25,
-    "priceToSales": 59.45,
-    "enterpriseValue": 18.11
+    "priceToSales": 61.28,
+    "enterpriseValue": 18.38
   },
   "quarterlyResults": {
     "Sep 2026": {
