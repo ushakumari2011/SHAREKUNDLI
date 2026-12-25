@@ -51,7 +51,7 @@
   "futurePlans": [],
   "fundHouseCommentary": [],
   "ratios": {
-    "marketCap": 6917.4,
+    "marketCap": 6893.61,
     "pe": 0,
     "pb": 1.26,
     "peg": 0,
@@ -63,10 +63,10 @@
     "eps": -6.84,
     "fiftyTwoWeekHigh": 125.93,
     "fiftyTwoWeekLow": 101.75,
-    "dividendYield": 1038.0,
+    "dividendYield": 1044.0,
     "opm": 104.41,
-    "priceToSales": -44.29,
-    "enterpriseValue": 10608.61,
+    "priceToSales": -44.14,
+    "enterpriseValue": 10584.82,
     "interestCoverage": 0.63
   },
   "quarterlyResults": {

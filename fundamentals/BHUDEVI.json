@@ -150,7 +150,7 @@
     }
   ],
   "ratios": {
-    "marketCap": 16.74,
+    "marketCap": 15.91,
     "pe": 0,
     "pb": 0,
     "roe": 0.0,
@@ -158,9 +158,9 @@
     "debtToEquity": 0.0,
     "dividendYield": 0,
     "bookValue": 0,
-    "eps": -0.53,
+    "eps": -0.56,
     "fiftyTwoWeekHigh": 305.15,
-    "fiftyTwoWeekLow": 36.48,
+    "fiftyTwoWeekLow": 34.66,
     "interestCoverage": 4.08
   },
   "quarterlyResults": {
