@@ -111,7 +111,7 @@
     "roce": 0.0,
     "debtToEquity": 0.0,
     "bookValue": -110.09,
-    "eps": -11.41,
+    "eps": -11.62,
     "fiftyTwoWeekHigh": 4.55,
     "fiftyTwoWeekLow": 2.82,
     "opm": -171.25,
@@ -135,6 +135,20 @@
       "Diluted EPS": 0.0,
       "Basic EPS": 0.0,
       "Total Revenue": 12.77
+    },
+    "Sep 2026": {
+      "Diluted Average Shares": 15.68,
+      "Basic Average Shares": 15.68,
+      "Diluted EPS": -0.0,
+      "Basic EPS": -0.0,
+      "Total Revenue": 3.1
+    },
+    "Sep 2025": {
+      "Diluted Average Shares": 15.75,
+      "Basic Average Shares": 15.75,
+      "Diluted EPS": -0.0,
+      "Basic EPS": -0.0,
+      "Total Revenue": 7.16
     }
   },
   "profitLoss": {
