@@ -3,7 +3,7 @@ name: Live Price Update (Every 5 Mins)
 on:
   schedule:
     # सोमवार से शुक्रवार, भारतीय समय सुबह 9:15 से दोपहर 3:30 तक हर 5 मिनट में (UTC 03:45 से 10:00)
-    - cron: '*/5 3-10 * * 1-5'
+    - cron: '*/5 3-10 * * *'
   workflow_dispatch:
 
 permissions:
