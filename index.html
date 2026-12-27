@@ -484,9 +484,10 @@
       <!-- HERO SEARCH + SMART SCANS -->
       <div class="hero-box">
         <h2 class="hero-title">भारतीय शेयरों की पूरी कुंडली, एक क्लिक में</h2>
-        <p class="hero-subtitle">5,499+ NSE &amp; BSE कंपनियों का QVM स्कोर, Zero Promoter Pledge, तिमाही नतीजे और तकनीकी चार्ट आसानी से जाँचें।</p>
-        <div class="hero-search-wrap">
-          <input type="text" id="search-input" placeholder="🔍 कंपनी का नाम, NSE Symbol या BSE Code खोजें (जैसे RELIANCE, TCS, 500325)..." />
+        <p class="hero-subtitle">6200+ NSE &amp; BSE कंपनियों का QVM स्कोर, Zero Promoter Pledge, तिमाही नतीजे और तकनीकी चार्ट आसानी से जाँचें।</p>
+       <div class="hero-search-wrap" style="display:flex;gap:8px;align-items:center;">
+          <input type="text" id="search-input" placeholder="🔍 कंपनी का नाम, NSE Symbol या BSE Code खोजें (जैसे PGIL, RELIANCE, TCS)..." onkeydown="if(event.key==='Enter'){event.preventDefault();document.getElementById('btn-run-scan').click();}" />
+          <button type="button" class="btn btn-primary" style="padding:14px 22px;border-radius:999px;white-space:nowrap;" onclick="document.getElementById('btn-run-scan').click();">🔍 Search</button>
         </div>
 
         <!-- 1-CLICK SMART SCANS -->
