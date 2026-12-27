@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="hi" data-theme="dark">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -15,8 +15,8 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7797746259098513" crossorigin="anonymous"></script>
 
   <!-- Primary SEO Meta Tags -->
-  <meta name="description" content="SHAREKUNDLI is a free Indian stock screener for NSE & BSE stocks. Screen 5,499+ companies by QVM Score, Zero Promoter Pledge, P/E Ratio, ROE, RSI Oversold, 20/50/200 EMA, and Quarterly Financials." />
-  <meta name="keywords" content="stock screener, Indian stock screener, free stock screener India, NSE stock screener, BSE stock screener, screener.in alternative, zero pledge stocks, QVM score stocks, fundamental stock screener, technical stock screener, ShareKundli" />
+  <meta name="description" content="SHAREKUNDLI is a free Indian stock screener for NSE & BSE stocks. Screen 6,200+ companies by QVM Score, Promoter Pledge %, P/E Ratio, ROE, RSI Oversold, 20/50/200 EMA, and Quarterly Financials." />
+  <meta name="keywords" content="stock screener, Indian stock screener, free stock screener India, NSE stock screener, BSE stock screener, screener.in alternative, zero pledge stocks, promoter pledge checker, QVM score stocks, ShareKundli" />
   <meta name="author" content="ShareKundli" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
 
@@ -24,7 +24,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://sharekundli.com/" />
   <meta property="og:title" content="SHAREKUNDLI — Free Indian Stock Screener for NSE & BSE" />
-  <meta property="og:description" content="Analyze 5,499+ NSE & BSE stocks with QVM Scores, Zero-Pledge Gems, Candlestick Patterns, RSI, EMA & Quarterly Financials." />
+  <meta property="og:description" content="Analyze 6,200+ NSE & BSE stocks with QVM Scores, Promoter Pledge %, Candlestick Patterns, RSI, EMA & Quarterly Financials." />
   <meta property="og:site_name" content="SHAREKUNDLI" />
 
   <!-- Google Rich Snippet Schema -->
@@ -37,7 +37,7 @@
     "applicationCategory": "FinanceApplication",
     "operatingSystem": "Web, Android, iOS, Windows",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
-    "description": "Free institutional-grade NSE and BSE stock screener with QVM Score, Zero-Pledge filter, RSI, Moving Averages (20/50/200 EMA), Sector Heatmap, and Quarterly financial analysis."
+    "description": "Free institutional-grade NSE and BSE stock screener with QVM Score, Promoter Pledge filter, RSI, Moving Averages (20/50/200 EMA), Sector Heatmap, and Quarterly financial analysis."
   }
   </script>
   <script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
@@ -114,7 +114,6 @@
       letter-spacing: -0.01em;
     }
 
-    /* TOPBAR */
     .topbar {
       display: flex;
       flex-wrap: wrap;
@@ -145,7 +144,6 @@
       font-weight: 600;
     }
 
-    /* CLEAN NAV TABS */
     .nav-tabs {
       display: flex;
       flex-wrap: wrap;
@@ -175,7 +173,6 @@
 
     .container { max-width: 1320px; margin: 22px auto; padding: 0 18px; }
 
-    /* MODERN HERO SECTION */
     .hero-box {
       text-align: center;
       padding: 36px 20px 28px;
@@ -192,33 +189,33 @@
     }
     .hero-subtitle {
       margin: 0 auto 20px;
-      max-width: 620px;
+      max-width: 650px;
       font-size: 14px;
       color: var(--text-muted);
     }
     .hero-search-wrap {
-      max-width: 640px;
+      max-width: 680px;
       margin: 0 auto;
-      position: relative;
+      display: flex;
+      gap: 8px;
+      align-items: center;
     }
     #search-input {
-      width: 100%;
-      padding: 14px 20px;
+      flex: 1;
+      padding: 13px 20px;
       border-radius: 999px;
       border: 1px solid var(--border-strong);
       background: var(--bg-input);
       color: var(--text-main);
-      font-size: 14.5px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+      font-size: 14px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.14);
       outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
     }
     #search-input:focus {
       border-color: var(--accent);
       box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
     }
 
-    /* SMART SCAN PILLS */
     .presets-bar {
       display: flex;
       flex-wrap: wrap;
@@ -250,7 +247,6 @@
       color: var(--accent);
     }
 
-    /* COLLAPSIBLE ADVANCED FILTER DRAWER */
     .adv-filter-box {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
@@ -342,7 +338,6 @@
     }
     .rule-tag button { background: none; border: none; color: #f87171; cursor: pointer; font-weight: 800; }
 
-    /* CLEAN SPACIOUS TABLE */
     .table-toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -364,7 +359,6 @@
       user-select: none;
     }
     th:hover { color: var(--accent); }
-    tbody tr { transition: background 0.12s; }
     tbody tr:hover { background: var(--bg-hover); }
 
     .chg-pill { padding: 3px 8px; border-radius: 6px; font-weight: 700; font-size: 12px; }
@@ -386,12 +380,10 @@
       cursor: pointer;
     }
 
-    /* HEATMAP */
     .heatmap-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 12px; }
     .heat-tile { padding: 15px; border-radius: 12px; cursor: pointer; border: 1px solid rgba(255,255,255,0.08); transition: transform 0.15s; }
     .heat-tile:hover { transform: translateY(-2px); }
 
-    /* MODAL */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -451,7 +443,7 @@
       <img src="logo.png" alt="SHAREKUNDLI Logo" class="brand-logo">
       <div>
         <h1>SHAREKUNDLI <span style="font-size:10px;background:#38bdf8;color:#070b14;padding:2px 7px;border-radius:999px;vertical-align:middle;font-weight:800;">PRO</span></h1>
-        <small>Indian Stock Screener • NSE &amp; BSE</small>
+        <small>Indian Stock Screener • NSE &amp; BSE • Daily Updated</small>
       </div>
     </a>
     <div class="top-actions">
@@ -466,7 +458,7 @@
     </div>
   </header>
 
-  <!-- STEP-BY-STEP MODULE NAVIGATION -->
+  <!-- NAVIGATION TABS -->
   <nav class="nav-tabs">
     <button type="button" class="nav-tab active" data-view="screener" onclick="window.switchMainView('screener', this)">🔎 Screener</button>
     <button type="button" class="nav-tab" data-view="heatmap" onclick="window.switchMainView('heatmap', this)">🗺️ Sector Heatmap</button>
@@ -483,17 +475,18 @@
 
       <!-- HERO SEARCH + SMART SCANS -->
       <div class="hero-box">
-        <h2 class="hero-title">भारतीय शेयरों की पूरी कुंडली, एक क्लिक में</h2>
-        <p class="hero-subtitle">6200+ NSE &amp; BSE कंपनियों का QVM स्कोर, Zero Promoter Pledge, तिमाही नतीजे और तकनीकी चार्ट आसानी से जाँचें।</p>
-       <div class="hero-search-wrap" style="display:flex;gap:8px;align-items:center;">
-          <input type="text" id="search-input" placeholder="🔍 कंपनी का नाम, NSE Symbol या BSE Code खोजें (जैसे PGIL, RELIANCE, TCS)..." onkeydown="if(event.key==='Enter'){event.preventDefault();document.getElementById('btn-run-scan').click();}" />
-          <button type="button" class="btn btn-primary" style="padding:14px 22px;border-radius:999px;white-space:nowrap;" onclick="document.getElementById('btn-run-scan').click();">🔍 Search</button>
+        <h2 class="hero-title">Analyze Indian Stocks with Clarity</h2>
+        <p class="hero-subtitle">Screen 6,200+ NSE &amp; BSE companies by QVM Score, Promoter Pledge %, Quarterly Results, Technical EMA/RSI &amp; Interactive Charts — Updated Daily.</p>
+
+        <div class="hero-search-wrap">
+          <input type="text" id="search-input" placeholder="Search company name, NSE symbol, or BSE code (e.g., PGIL, RELIANCE, TCS)..." onkeydown="if(event.key==='Enter'){event.preventDefault();document.getElementById('btn-run-scan').click();}" />
+          <button type="button" class="btn btn-primary" style="padding:13px 22px;border-radius:999px;white-space:nowrap;" onclick="document.getElementById('btn-run-scan').click();">🔍 Search</button>
         </div>
 
         <!-- 1-CLICK SMART SCANS -->
         <div class="presets-bar">
           <button type="button" class="chip" data-preset="special_picks">⭐ Special Picks</button>
-          <button type="button" class="chip" data-preset="mauka_stocks">🎯 मौका स्टॉक</button>
+          <button type="button" class="chip" data-preset="mauka_stocks">🎯 Opportunity Stocks</button>
           <button type="button" class="chip" data-preset="turnaround_story">🔄 Turnaround Story</button>
           <button type="button" class="chip" data-preset="breakout_stocks">🚀 Breakout Stocks</button>
           <button type="button" class="chip" data-preset="best_results_20">🏆 Top 20 Results</button>
@@ -507,11 +500,11 @@
         </div>
       </div>
 
-      <!-- COLLAPSIBLE ADVANCE SCREENER (क्लिक करने पर ही खुलेगा) -->
+      <!-- COLLAPSIBLE ADVANCED SCREENER -->
       <details class="adv-filter-box">
         <summary>
-          <span>⚙️ Advance Custom Screener &amp; Rule Builder (Sector, Pattern, AND/OR Rules)</span>
-          <span style="font-size:11.5px;color:var(--text-muted);">क्लिक करके खोलें / बंद करें ▾</span>
+          <span>⚙️ Advanced Custom Screener &amp; Rule Builder (Sector, Pattern, AND/OR Rules)</span>
+          <span style="font-size:11.5px;color:var(--text-muted);">Click to expand / collapse ▾</span>
         </summary>
         <div class="adv-filter-content">
           <div class="grid-2">
@@ -579,7 +572,7 @@
               <option value="field">Compare Field</option>
             </select>
 
-            <input type="number" step="any" id="rule-val" placeholder="मान (जैसे 0 या 50)" />
+            <input type="number" step="any" id="rule-val" placeholder="Value (e.g., 0 or 50)" />
 
             <select id="rule-target-field" style="display:none;">
               <option value="ema20">20 EMA</option>
@@ -651,7 +644,7 @@
       <div class="panel-card">
         <div style="margin-bottom:14px;">
           <h2 style="margin:0;font-size:17px;">🗺️ Sector &amp; Market Performance Heatmap</h2>
-          <small style="color:var(--text-muted);">किसी भी सेक्टर बॉक्स पर क्लिक करके सीधे उस सेक्टर के सभी स्टॉक्स स्कैन करें</small>
+          <small style="color:var(--text-muted);">Click any sector tile to scan all stocks in that sector</small>
         </div>
         <div id="heatmap-container" class="heatmap-grid"></div>
       </div>
@@ -660,8 +653,8 @@
     <!-- VIEW 3: MY WATCHLIST -->
     <section id="view-watchlist" style="display:none;">
       <div class="panel-card">
-        <h2 style="margin:0 0 8px;font-size:17px;">⭐ My Watchlist &amp; Personal Portfolio Tracker</h2>
-        <p style="font-size:13px;color:var(--text-muted);margin-bottom:14px;">मुख्य टेबल में किसी भी स्टॉक के आगे <b>☆</b> दबाकर उसे अपनी वॉचलिस्ट में जोड़ें और Buy Price व Quantity डालकर लाइव मुनाफ़ा/नुकसान ट्रैक करें।</p>
+        <h2 style="margin:0 0 8px;font-size:17px;">⭐ My Watchlist &amp; Portfolio Tracker</h2>
+        <p style="font-size:13px;color:var(--text-muted);margin-bottom:14px;">Click <b>☆</b> on any stock in the screener table to add it to your watchlist and track live P&amp;L.</p>
         <div id="watchlist-container"></div>
       </div>
     </section>
@@ -672,7 +665,7 @@
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
           <div>
             <h2 style="margin:0;font-size:17px;">⚖️ Head-to-Head Stock Comparison</h2>
-            <small style="color:var(--text-muted);">टेबल में <b>⚖️</b> आइकन दबाकर किन्हीं भी 4 कंपनियों की सीधी तुलना करें</small>
+            <small style="color:var(--text-muted);">Select 2 to 4 stocks using the <b>⚖️</b> icon in the screener table</small>
           </div>
           <button type="button" class="btn btn-danger btn-sm" onclick="window.clearCompareList()">Clear All</button>
         </div>
@@ -684,7 +677,7 @@
     <section id="view-superstars" style="display:none;">
       <div class="panel-card">
         <h2 style="margin:0 0 8px;font-size:17px;">🏆 Institutional QVM Champions &amp; Zero-Pledge Leaders</h2>
-        <p style="font-size:13px;color:var(--text-muted);margin-bottom:14px;">उच्च Durability, उचित Valuation, मज़बूत Momentum और 0% Promoter Pledge वाले शीर्ष भारतीय स्टॉक्स।</p>
+        <p style="font-size:13px;color:var(--text-muted);margin-bottom:14px;">Top-ranked Indian stocks with strong Durability, fair Valuation, Momentum, and 0% Promoter Pledge.</p>
         <div id="superstars-container"></div>
       </div>
     </section>
@@ -701,13 +694,13 @@
         </div>
         <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
           <span id="modal-pattern-badge" class="pat-pill pat-neutral">Pattern</span>
-          <button type="button" id="close-modal" class="btn btn-danger btn-sm">✕ बंद करें</button>
+          <button type="button" id="close-modal" class="btn btn-danger btn-sm">✕ Close</button>
         </div>
       </div>
 
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
-        <button type="button" id="tab-nse-chart" class="btn btn-primary btn-sm">🕯️ Exchange Listing-to-Date Chart</button>
-        <button type="button" id="tab-financials" class="btn btn-secondary btn-sm">🏢 360° Pro Research, QVM, SWOT &amp; Financials</button>
+        <button type="button" id="tab-nse-chart" class="btn btn-primary btn-sm">🕯️ Interactive Chart</button>
+        <button type="button" id="tab-financials" class="btn btn-secondary btn-sm">🏢 360° Research, QVM, SWOT &amp; Financials</button>
       </div>
 
       <div id="chart-view-section">
@@ -725,7 +718,7 @@
           <button type="button" class="chip" data-zoom="out">➖ Zoom Out</button>
         </div>
         <div id="chart-ohlc-readout" style="font-size:12px;color:var(--text-muted);margin-bottom:6px;"></div>
-        <div id="tv-chart-container" style="width:100%;height:390px;border-radius:10px;overflow:hidden;border:1px solid var(--border-color);"></div>
+        <div id="tv-chart-container" style="width:100%;height:420px;border-radius:10px;overflow:hidden;border:1px solid var(--border-color);"></div>
         <div id="modal-body" class="modal-grid"></div>
       </div>
 
@@ -738,39 +731,39 @@
   <!-- CTRL+K COMMAND PALETTE -->
   <div id="cmd-modal" class="modal-backdrop" onclick="if(event.target.id==='cmd-modal') this.style.display='none'">
     <div class="modal-box" style="max-width:600px;margin-top:60px;">
-      <input type="text" id="cmd-input" placeholder="तुरंत किसी भी कंपनी, सिंबल या BSE कोड को खोजें..." oninput="window.filterCommandPalette(this.value)" style="font-size:15px;padding:12px;" />
+      <input type="text" id="cmd-input" placeholder="Search any company name, NSE symbol, or BSE code..." oninput="window.filterCommandPalette(this.value)" style="font-size:15px;padding:12px;" />
       <div id="cmd-results" style="max-height:340px;overflow-y:auto;margin-top:10px;display:flex;flex-direction:column;gap:6px;"></div>
     </div>
   </div>
 
-  <!-- EDUCATIONAL GUIDE (CLEAN & COMPACT) -->
+  <!-- EDUCATIONAL GUIDE (CLEAN ENGLISH) -->
   <section style="max-width:1320px;margin:28px auto 12px;padding:0 18px;">
     <div class="panel-card">
-      <h2 style="color:var(--accent);font-size:16px;margin:0 0 8px;">ShareKundli Institutional Equity Screener — उपयोग मार्गदर्शिका</h2>
+      <h2 style="color:var(--accent);font-size:16px;margin:0 0 8px;">ShareKundli Equity Screener — Key Metrics Guide</h2>
       <p style="margin:0 0 14px;font-size:13.5px;color:var(--text-muted);">
-        <strong>ShareKundli</strong> भारतीय शेयर बाजार (NSE एवं BSE) में सूचीबद्ध 5,400+ कंपनियों का Fundamental और Technical विश्लेषण करने के लिए निःशुल्क शैक्षणिक प्लेटफॉर्म है।
+        <strong>ShareKundli</strong> is a free educational research platform designed to help retail investors analyze 6,200+ NSE &amp; BSE listed companies with fundamental and technical clarity.
       </p>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;">
         <div class="stat-card">
           <strong style="color:var(--text-main);font-size:13px;">1. QVM Score (0–100)</strong>
-          <p style="margin:4px 0 0;font-size:12.5px;color:var(--text-muted);">कंपनी की वित्तीय मजबूती (Durability), मूल्यांकन (Valuation) और गति (Momentum) का समग्र स्कोर।</p>
+          <p style="margin:4px 0 0;font-size:12.5px;color:var(--text-muted);">Composite score combining Durability (financial strength), Valuation (P/E, P/B), and Momentum (trend).</p>
         </div>
         <div class="stat-card">
-          <strong style="color:var(--text-main);font-size:13px;">2. Piotroski F-Score &amp; Zero Pledge</strong>
-          <p style="margin:4px 0 0;font-size:12.5px;color:var(--text-muted);">0 से 9 के पैमाने पर लाभप्रदता और ऋण-क्षमता दर्शाता है, जबकि Zero Pledge का मतलब 0% गिरवी शेयर।</p>
+          <strong style="color:var(--text-main);font-size:13px;">2. Promoter Pledge % &amp; F-Score</strong>
+          <p style="margin:4px 0 0;font-size:12.5px;color:var(--text-muted);">Tracks the percentage of promoter shares pledged as collateral. 0% pledge indicates lower governance risk.</p>
         </div>
         <div class="stat-card">
           <strong style="color:var(--text-main);font-size:13px;">3. Technical EMA &amp; RSI</strong>
-          <p style="margin:4px 0 0;font-size:12.5px;color:var(--text-muted);">20, 50 और 200 EMA, वॉल्यूम ब्रेकआउट और RSI से शेयर के ट्रेंड की तुरंत पहचान करें।</p>
+          <p style="margin:4px 0 0;font-size:12.5px;color:var(--text-muted);">Use 20, 50, and 200 Exponential Moving Averages, volume surges, and RSI to identify market trends.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- CLEAN FOOTER -->
+  <!-- CLEAN ENGLISH FOOTER -->
   <footer>
     <div>
-      <strong style="color:var(--text-main);">SHAREKUNDLI</strong> — NSE &amp; BSE Equity Analytics • केवल शैक्षणिक एवं शोध (Research) उद्देश्य हेतु (SEBI-पंजीकृत निवेश सलाह नहीं)।
+      <strong style="color:var(--text-main);">SHAREKUNDLI</strong> — NSE &amp; BSE Equity Analytics • For educational &amp; research purposes only (Not SEBI-registered investment advice).
     </div>
     <div style="margin-top:10px;">
       <a href="index.html" style="color:var(--accent);font-weight:600;text-decoration:none;margin:0 8px;">Home</a> |
