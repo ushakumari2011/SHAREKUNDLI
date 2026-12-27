@@ -183,7 +183,7 @@ async function loadStocksData() {
   const badge = document.getElementById("status-badge");
   try {
     const res = await fetch(`stocks_data.json?t=${Date.now()}`, { cache: "no-store" });
-    if (!res.ok) throw new Error("stocks_data.json नहीं मिली");
+    if (!res.ok) throw new Error("stocks_data.json not found");
     const raw = await res.json();
 
     allStocks = raw.map((s) => {
@@ -329,7 +329,7 @@ function renderTable(rows) {
     body.innerHTML = `
       <tr>
         <td colspan="13" style="text-align:center; padding:42px; color:var(--text-muted);">
-          ऊपर सर्च बॉक्स, <b>Zero-Pledge / QVM / Weekly Breakout</b> प्रीसेट या नियम चुनें और <b>🔍 Run Scan / Search</b> दबाएं।
+          Use the search bar, select a <b>Smart Scan</b> preset, or add custom rules and click <b>🔍 Search</b>.
         </td>
       </tr>`;
     return;
@@ -345,7 +345,7 @@ function renderTable(rows) {
   countEl.textContent = `✔ ${rows.length} Stocks Found`;
 
   if (!rows.length) {
-    body.innerHTML = `<tr><td colspan="13" style="text-align:center; padding:34px; color:var(--text-muted);">कोई स्टॉक इन शर्तों पर खरा नहीं उतरा। <b>Reset</b> दबाकर पुनः प्रयास करें।</td></tr>`;
+    body.innerHTML = `<tr><td colspan="13" style="text-align:center; padding:34px; color:var(--text-muted);">No stocks matched your criteria. Click <b>Reset</b> and try again.</td></tr>`;
     return;
   }
 
@@ -472,7 +472,7 @@ window.exportFilteredCSV = function () {
   const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = `BharatStock_Screener_${new Date().toISOString().slice(0, 10)}.csv`;
+  a.download = `ShareKundli_Screener_${new Date().toISOString().slice(0, 10)}.csv`;
   a.click();
 };
 
@@ -532,7 +532,7 @@ function renderWatchlistView() {
   if (!box) return;
   const wl = getWatchlist();
   if (!wl.length) {
-    box.innerHTML = `<div style="padding:20px;color:var(--text-muted);">आपकी वॉचलिस्ट अभी खाली है। मुख्य टेबल में किसी भी स्टॉक के आगे <b>☆</b> दबाकर जोड़ें।</div>`;
+    box.innerHTML = `<div style="padding:20px;color:var(--text-muted);">Your watchlist is currently empty. Click <b>☆</b> next to any stock in the screener table to add it.</div>`;
     return;
   }
   let totalInv = 0, totalCur = 0;
@@ -556,7 +556,7 @@ function renderWatchlistView() {
   }).join("");
 
   box.innerHTML = `
-    ${totalInv > 0 ? `<div style="margin-bottom:10px;font-size:13px;">कुल निवेश: <b>₹${totalInv.toLocaleString("en-IN")}</b> • वर्तमान मूल्य: <b>₹${totalCur.toLocaleString("en-IN")}</b> • कुल P&amp;L: <b style="color:${totalCur - totalInv >= 0 ? '#10b981' : '#ef4444'};">₹${(totalCur - totalInv).toFixed(2)}</b></div>` : ""}
+    ${totalInv > 0 ? `<div style="margin-bottom:10px;font-size:13px;">Total Invested: <b>₹${totalInv.toLocaleString("en-IN")}</b> • Current Value: <b>₹${totalCur.toLocaleString("en-IN")}</b> • Net P&amp;L: <b style="color:${totalCur - totalInv >= 0 ? '#10b981' : '#ef4444'};">₹${(totalCur - totalInv).toFixed(2)}</b></div>` : ""}
     <div class="table-wrap"><table><thead><tr><th>Stock</th><th>Live CMP</th><th>My Buy Price</th><th>Qty</th><th>Net P&amp;L</th><th>Action</th></tr></thead><tbody>${rowsHtml}</tbody></table></div>`;
 }
 
@@ -574,7 +574,7 @@ function renderCompareView() {
   if (!box) return;
   const syms = getCompareList();
   if (!syms.length) {
-    box.innerHTML = `<div style="padding:20px;color:var(--text-muted);">तुलना के लिए कोई स्टॉक नहीं चुना गया है। मुख्य टेबल में <b>⚖️</b> पर क्लिक करके 2 से 4 शेयर चुनें।</div>`;
+    box.innerHTML = `<div style="padding:20px;color:var(--text-muted);">No stocks selected for comparison. Click the <b>⚖️</b> icon in the screener table to select 2 to 4 stocks.</div>`;
     return;
   }
   const list = syms.map((sym) => allStocks.find((s) => s.symbol === sym)).filter(Boolean);
@@ -683,14 +683,14 @@ function drawNSEChart() {
   if (activeChart) { activeChart.remove(); activeChart = null; }
 
   if (!currentHistoryRaw.length || typeof LightweightCharts === "undefined") {
-    container.innerHTML = `<div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--text-muted);text-align:center;padding:20px;">इस स्टॉक का चार्ट इतिहास अभी सिंक हो रहा है। ऊपर <b>📈 TradingView Live Chart</b> पर क्लिक करें।</div>`;
+    container.innerHTML = `<div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--text-muted);text-align:center;padding:20px;">Chart history for this stock is currently syncing. Check back shortly.</div>`;
     return;
   }
 
   const c = getChartThemeColors();
   const chart = LightweightCharts.createChart(container, {
     width: container.clientWidth || 800,
-    height: 390,
+    height: 420,
     layout: { background: { color: c.bg }, textColor: c.text },
     grid: { vertLines: { color: c.grid }, horzLines: { color: c.grid } },
     rightPriceScale: { borderColor: c.border, scaleMargins: { top: 0.08, bottom: 0.22 } },
@@ -733,12 +733,6 @@ function drawNSEChart() {
 
 function drawTradingViewLive(symbol) {
   return;
-  const container = document.getElementById("tv-chart-container");
-  const readout = document.getElementById("chart-ohlc-readout");
-  if (activeChart) { activeChart.remove(); activeChart = null; }
-  const c = getChartThemeColors();
-  readout.textContent = `TradingView Daily Chart — इंट्राडे देखने के लिए ऊपर 'TradingView ↗' दबाएं`;
-  container.innerHTML = `<iframe src="https://s.tradingview.com/widgetembed/?frameElementId=tv_embed&symbol=BSE%3A${encodeURIComponent(symbol)}&interval=D&hidetoptoolbar=1&hidesidetoolbar=0&symboledit=1&saveimage=0&toolbarbg=f1f3f6&studies=MASimple%40tv-basicstudies&theme=${c.tvTheme}&style=1&timezone=Asia%2FKolkata&withdateranges=1&showpopupbutton=1" style="width:100%; height:390px; border:none; border-radius:8px;" allowtransparency="true" scrolling="no"></iframe>`;
 }
 
 async function loadFinancialsTab(s) {
@@ -762,7 +756,6 @@ async function renderCandlestickChart(s) {
 function setModalTab(mode) {
   currentChartMode = mode;
   document.getElementById("tab-nse-chart").className = mode === "NSE" ? "btn btn-primary btn-sm" : "btn btn-secondary btn-sm";
-  //document.getElementById("tab-tv-live").className = mode === "TV" ? "btn btn-primary btn-sm" : "btn btn-secondary btn-sm";
   document.getElementById("tab-financials").className = mode === "FIN" ? "btn btn-primary btn-sm" : "btn btn-secondary btn-sm";
 
   document.getElementById("nse-tf-buttons").style.display = mode === "NSE" ? "flex" : "none";
@@ -794,8 +787,6 @@ function showModal(symbol) {
     patBadge.className = "pat-pill pat-neutral";
     patBadge.textContent = "Pattern: Normal Trend";
   }
-
-  //document.getElementById("tv-external-link").href = `https://www.tradingview.com/chart/?symbol=${exch === "BSE" ? "BSE" : "NSE"}%3A${encodeURIComponent(s.symbol)}`;
 
   document.getElementById("modal-body").innerHTML = `
     <div class="stat-card"><div class="stat-label">QVM Score (D / V / M)</div><div class="stat-val" style="color:#38bdf8;">${s.dvmScore} (${s.durabilityScore}/${s.valuationScore}/${s.momentumScore})</div></div>
@@ -850,7 +841,6 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   document.getElementById("tab-nse-chart").addEventListener("click", () => setModalTab("NSE"));
-  //document.getElementById("tab-tv-live").addEventListener("click", () => setModalTab("TV"));
   document.getElementById("tab-financials").addEventListener("click", () => setModalTab("FIN"));
 
   document.querySelectorAll("#nse-tf-buttons .chip").forEach((btn) => {
@@ -882,8 +872,8 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("btn-run-scan").addEventListener("click", runScan);
 
   document.getElementById("btn-save-scan").addEventListener("click", () => {
-    if (!state.rules.length) { alert("पहले कम से कम एक नियम (+ Add Rule) जोड़ें।"); return; }
-    const name = prompt("अपने इस कस्टम स्कैन का नाम लिखें (जैसे: Zero Pledge Breakout):");
+    if (!state.rules.length) { alert("Please add at least one rule (+ Add Rule) first."); return; }
+    const name = prompt("Enter a name for this custom scan (e.g., Zero Pledge Breakout):");
     if (!name) return;
     const saved = JSON.parse(localStorage.getItem("bharatstock_saved_scans") || "[]");
     saved.push({ name: name.trim(), logic: document.getElementById("rule-logic").value, rules: state.rules });
@@ -909,8 +899,7 @@ document.addEventListener("DOMContentLoaded", () => {
     renderTable([]);
   });
 
-  
- document.querySelectorAll(".presets-bar .chip[data-preset]").forEach((btn) => {
+  document.querySelectorAll(".presets-bar .chip[data-preset]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const key = btn.getAttribute("data-preset");
       document.querySelectorAll(".presets-bar .chip").forEach((c) => c.classList.remove("active"));
