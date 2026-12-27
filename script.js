@@ -19,6 +19,8 @@ const state = {
   sortDir: "desc",
 };
 
+const SPECIAL_PICKS_SYMBOLS = ["3MINDIA", "RELIANCE", "TCS", "INFY", "HDFCBANK", "ITC", "LT", "HAL", "BEL", "BAJFINANCE"];
+
 const PRESETS = {
   zero_pledge_quality: [
     { field: "promoterPledge", op: "==", targetType: "value", target: 0 },
@@ -46,6 +48,26 @@ const PRESETS = {
     { field: "pe", op: ">", targetType: "value", target: 0 },
     { field: "pe", op: "<", targetType: "value", target: 22 },
     { field: "debtToEquity", op: "<", targetType: "value", target: 0.6 },
+  ],
+  mauka_stocks: [
+    { field: "promoterPledge", op: "==", targetType: "value", target: 0 },
+    { field: "roe", op: ">=", targetType: "value", target: 15 },
+    { field: "debtToEquity", op: "<=", targetType: "value", target: 0.8 },
+    { field: "rsi", op: "<=", targetType: "value", target: 45 },
+  ],
+  turnaround_story: [
+    { field: "cmp", op: ">", targetType: "field", target: "ema50" },
+    { field: "rsi", op: ">=", targetType: "value", target: 50 },
+    { field: "volRatio", op: ">=", targetType: "value", target: 1.2 },
+  ],
+  best_results_20: [
+    { field: "roe", op: ">=", targetType: "value", target: 18 },
+    { field: "dvmScore", op: ">=", targetType: "value", target: 65 },
+  ],
+  breakout_stocks: [
+    { field: "cmp", op: ">", targetType: "field", target: "ema20" },
+    { field: "ema20", op: ">", targetType: "field", target: "ema50" },
+    { field: "volRatio", op: ">=", targetType: "value", target: 1.3 },
   ],
 };
 
