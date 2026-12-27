@@ -21,7 +21,7 @@ async function fetchLiveNewsFallback(cleanComp, sym, keywords) {
       .map(it => ({
         title: it.title || "",
         summary: (it.description || it.content || it.title || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 380),
-        link: it.link || "#",
+        link: it.link || "",
         date: (it.pubDate || "").slice(0, 16),
         source: it.author || "Market News"
       }));
@@ -40,13 +40,9 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
   let data = null;
   let fundCache = window.__fundCache || null;
 
- try {
-    const reqs = [
-      fetch(`fundamentals/${encodeURIComponent(symbol)}.json`).catch(() => null)
-    ];
-    if (!fundCache) {
-      reqs.push(fetch(`fundamentals_cache.json`).catch(() => null));
-    }
+  try {
+    const reqs = [fetch(`fundamentals/${encodeURIComponent(symbol)}.json`).catch(() => null)];
+    if (!fundCache) reqs.push(fetch(`fundamentals_cache.json`).catch(() => null));
     const [res, cacheRes] = await Promise.all(reqs);
     if (res && res.ok) data = await res.json();
     if (cacheRes && cacheRes.ok) {
@@ -87,10 +83,7 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
       cmp: liveStock.cmp || 0, ema20: liveStock.ema20 || 0, ema50: liveStock.ema50 || 0, ema200: liveStock.ema200 || 0,
       rsi: liveStock.rsi || 50, pattern: liveStock.pattern || "Consolidation", trend: liveStock.patternSignal || "Neutral",
       support: liveStock.cmp ? +(liveStock.cmp * 0.94).toFixed(2) : "-",
-      resistance: liveStock.cmp ? +(liveStock.cmp * 1.07).toFixed(2) : "-",
-      illustrativeStopLoss: liveStock.cmp ? +(liveStock.cmp * 0.94).toFixed(2) : "-",
-      illustrativeTarget1: liveStock.cmp ? +(liveStock.cmp * 1.08).toFixed(2) : "-",
-      illustrativeTarget2: liveStock.cmp ? +(liveStock.cmp * 1.15).toFixed(2) : "-"
+      resistance: liveStock.cmp ? +(liveStock.cmp * 1.07).toFixed(2) : "-"
     },
     pros: [], cons: [], morningNews: [], futurePlans: [], fundHouseCommentary: [], corporateNews: [],
     ratios: {
@@ -117,9 +110,7 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
     if (plKeys.length > 0) {
       const latestPl = safeData.profitLoss[plKeys[0]] || {};
       const ebitdaVal = latestPl["EBITDA"] ?? latestPl["Normalized EBITDA"] ?? latestPl["Operating Income"] ?? latestPl["OperatingIncome"] ?? 0;
-      if (ebitdaVal > 0) {
-        ratios.evEbitda = +(ratios.marketCap / ebitdaVal).toFixed(2);
-      }
+      if (ebitdaVal > 0) ratios.evEbitda = +(ratios.marketCap / ebitdaVal).toFixed(2);
     }
   }
 
@@ -270,18 +261,27 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
       <tbody>${allMetrics.map(m => `<tr style="border-bottom:1px solid var(--border-color);"><td style="position:sticky;left:0;z-index:1;background:var(--bg-card);text-align:left;padding:8px 14px;font-weight:600;">${m}</td>${periods.map(p => `<td style="padding:8px 14px;">${fmtCellWithGrowth(objData[p]?.[m], null)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   };
 
+  // CLICKABLE NEWS CARDS (दोनों ऑप्शन: अंदर निचोड़ पढ़ें + बाहर असली वेबसाइट पर खोलें)
   const renderInAppNewsCards = (items, sectionPrefix) => {
     if (!items || !items.length) return `<p style="color:var(--text-muted);font-size:12.5px;margin:8px 0;">इस कंपनी के लिए हालिया समाचार सिंक हो रहा है।</p>`;
     return `<div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
       ${items.map((n, idx) => {
         const nid = `${symbol}_${sectionPrefix}_${idx}`;
         window.__inAppNewsStore[nid] = n;
+        const rawUrl = (n.link && n.link !== "#") ? n.link : (n.url && n.url !== "#" ? n.url : "");
+        const externalUrl = rawUrl || `https://www.google.com/search?q=${encodeURIComponent((n.title || "") + " " + cleanComp)}`;
         return `
-          <div onclick="window.openInAppNewsReader('${nid}','${symbol}')" style="cursor:pointer;background:rgba(148,163,184,0.08);padding:11px 13px;border-radius:8px;border-left:3px solid #38bdf8;">
-            <div style="color:var(--text-main);font-size:13px;font-weight:700;">${n.title}</div>
+          <div style="background:rgba(148,163,184,0.08);padding:11px 13px;border-radius:8px;border-left:3px solid #38bdf8;">
+            <a href="${externalUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:var(--text-main);font-size:13px;font-weight:700;display:block;">
+              ${n.title} ↗
+            </a>
             <div style="color:var(--text-muted);font-size:12px;margin-top:5px;">${n.summary || n.title}</div>
-            <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:11px;color:#38bdf8;">
-              <span>📰 ${n.source} • 📅 ${n.date}</span><span>📖 यहीं पूरा निचोड़ पढ़ें ▾</span>
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;font-size:11px;">
+              <span style="color:var(--text-muted);">📰 ${n.source} • 📅 ${n.date}</span>
+              <div style="display:flex;gap:10px;align-items:center;">
+                <span onclick="window.openInAppNewsReader('${nid}','${symbol}')" style="cursor:pointer;color:#0284c7;font-weight:600;">📖 यहीं निचोड़ पढ़ें</span>
+                <a href="${externalUrl}" target="_blank" rel="noopener noreferrer" style="color:#10b981;font-weight:700;text-decoration:none;">🌐 पूरी न्यूज़ खोलें ↗</a>
+              </div>
             </div>
           </div>`;
       }).join("")}
@@ -304,117 +304,99 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
     return words.includes(fw) || words.includes(symbol.toLowerCase());
   })?.title;
 
+  // विस्तृत वैल्यूएशन कार्ड ब्लॉक (अब Tab 1 में साफ़-सुथरा दिखेगा)
+  const detailedValuationHtml = (() => {
+    const r = safeData.ratios || {};
+    const sortLatest = (obj) => Object.keys(obj || {}).sort((a, b) => new Date(b) - new Date(a));
+    const bsKeys = sortLatest(safeData.balanceSheet);
+    const latestBS = bsKeys.length ? safeData.balanceSheet[bsKeys[0]] : {};
+    const cfKeys = sortLatest(safeData.cashFlow);
+    const latestCF = cfKeys.length ? safeData.cashFlow[cfKeys[0]] : {};
+    const plKeys = sortLatest(safeData.profitLoss).filter(k => {
+      const row = safeData.profitLoss[k] || {};
+      return (row["Total Revenue"] || row["Operating Revenue"] || 0) > 0;
+    });
+    const latestPL = plKeys.length ? safeData.profitLoss[plKeys[0]] : {};
+    const pick = (obj, keys) => {
+      for (const k of keys) {
+        if (obj && obj[k] !== undefined && obj[k] !== null && obj[k] !== "") return Number(obj[k]);
+      }
+      return null;
+    };
+    const debt = pick(latestBS, ["Total Debt", "Long Term Debt"]) ?? 0;
+    const cash = pick(latestBS, ["Cash Cash Equivalents And Short Term Investments", "Cash And Cash Equivalents"]) ?? 0;
+    const netDebt = (debt - cash).toFixed(2);
+    const fcfVal = pick(latestCF, ["Free Cash Flow"]);
+    const ocfVal = pick(latestCF, ["Operating Cash Flow"]);
+    const fcf = fcfVal !== null ? `₹${fcfVal.toFixed(2)} Cr` : "-";
+    const ocf = ocfVal !== null ? `₹${ocfVal.toFixed(2)} Cr` : "-";
+    const revenue = pick(latestPL, ["Total Revenue", "Operating Revenue"]);
+    const netIncome = pick(latestPL, ["Net Income", "Net Income Common Stockholders"]);
+    const ebitda = pick(latestPL, ["EBITDA", "Normalized EBITDA", "Operating Income"]);
+    const ebit = pick(latestPL, ["EBIT", "Operating Income"]);
+    const intExp = pick(latestPL, ["Interest Expense", "Interest Expense Non Operating"]);
+    const curAssets = pick(latestBS, ["Current Assets"]);
+    const curLiab = pick(latestBS, ["Current Liabilities"]);
+
+    const opmVal = (r.opm !== undefined && r.opm !== null && r.opm !== 0)
+      ? Number(r.opm).toFixed(2)
+      : (revenue && ebitda !== null && revenue > 0 ? ((ebitda / revenue) * 100).toFixed(2) : null);
+    const npmVal = (r.npm !== undefined && r.npm !== null && r.npm !== 0)
+      ? Number(r.npm).toFixed(2)
+      : (revenue && netIncome !== null && revenue > 0 ? ((netIncome / revenue) * 100).toFixed(2) : null);
+    const curRatioVal = (r.currentRatio !== undefined && r.currentRatio !== null && r.currentRatio !== 0)
+      ? Number(r.currentRatio).toFixed(2)
+      : (curAssets && curLiab && curLiab > 0 ? (curAssets / curLiab).toFixed(2) : null);
+    const intCovVal = (r.interestCoverage !== undefined && r.interestCoverage !== null && r.interestCoverage !== 0)
+      ? Number(r.interestCoverage).toFixed(2)
+      : (ebit !== null && intExp && Math.abs(intExp) > 0 ? (ebit / Math.abs(intExp)).toFixed(2) : null);
+    const psVal = (r.priceToSales !== undefined && r.priceToSales !== null && r.priceToSales !== 0)
+      ? Number(r.priceToSales).toFixed(2)
+      : (r.marketCap > 0 && revenue && revenue > 0 ? (r.marketCap / revenue).toFixed(2) : null);
+    const evVal = (r.enterpriseValue !== undefined && r.enterpriseValue !== null && r.enterpriseValue !== 0)
+      ? Number(r.enterpriseValue).toFixed(2)
+      : (r.marketCap > 0 ? (r.marketCap + debt - cash).toFixed(2) : null);
+
+    let rawDy = Number(r.dividendYield || liveStock.dy || fundCache[symbol]?.dy || 0);
+    if (rawDy > 100) rawDy = +(rawDy / 100).toFixed(2);
+    const dyVal = rawDy > 0 ? rawDy : 0;
+    const fvVal = r.faceValue ?? liveStock.fv ?? fundCache[symbol]?.fv ?? null;
+    const fmt = (v, s = "") => (v !== undefined && v !== null && v !== "" && v !== 0 && v !== "0") ? `${v}${s}` : "-";
+
+    const cards = [
+      ["EPS (₹)", fmt(r.eps, "")],
+      ["BOOK VALUE (₹)", fmt(r.bookValue, "")],
+      ["DIVIDEND YIELD", fmt(dyVal, "%")],
+      ["FACE VALUE", fmt(fvVal, " ₹")],
+      ["OPM %", fmt(opmVal, "%")],
+      ["NPM %", fmt(npmVal, "%")],
+      ["CURRENT RATIO", fmt(curRatioVal, "")],
+      ["INT. COVERAGE", fmt(intCovVal, "x")],
+      ["PRICE / SALES", fmt(psVal, "")],
+      ["EV (Cr)", evVal ? `₹${evVal} Cr` : "-"],
+      ["OPERATING CF", ocf],
+      ["FREE CASH FLOW", fcf],
+      ["TOTAL DEBT", debt ? `₹${debt.toFixed(2)} Cr` : "-"],
+      ["CASH & INV.", cash ? `₹${cash.toFixed(2)} Cr` : "-"],
+      ["NET DEBT", (debt || cash) ? `₹${netDebt} Cr` : "-"],
+    ];
+
+    return `
+      <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:12px;">
+        <h4 style="margin:0 0 10px 0; color:#0284c7; font-size:14px;">📊 विस्तृत वैल्यूएशन, सुरक्षा और कैश फ़्लो</h4>
+        <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(130px, 1fr)); gap:8px;">
+          ${cards.map(([label, val]) => `
+            <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:6px; padding:8px;">
+              <div style="font-size:10px; color:#64748b; font-weight:600;">${label}</div>
+              <div style="font-size:13px; color:#0f172a; font-weight:700; margin-top:2px;">${val}</div>
+            </div>
+          `).join("")}
+        </div>
+      </div>`;
+  })();
+
   container.innerHTML = `
     <div style="display:flex;flex-direction:column;gap:14px;">
-    ${safeData.businessOverview ? `
-  <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 14px;">
-    <h4 style="margin: 0 0 8px 0; color: #38bdf8;">🏢 कंपनी का परिचय (Business Overview)</h4>
-    <p style="margin: 0; font-size: 13.5px; line-height: 1.6; color: #1e293b;">
-      ${safeData.businessOverview}
-    </p>
-  </div>
-` : ''}
-${(() => {
-  const r = safeData.ratios || {};
-  const sortLatest = (obj) => Object.keys(obj || {}).sort((a, b) => new Date(b) - new Date(a));
-
-  const bsKeys = sortLatest(safeData.balanceSheet);
-  const latestBS = bsKeys.length ? safeData.balanceSheet[bsKeys[0]] : {};
-
-  const cfKeys = sortLatest(safeData.cashFlow);
-  const latestCF = cfKeys.length ? safeData.cashFlow[cfKeys[0]] : {};
-
-  const plKeys = sortLatest(safeData.profitLoss).filter(k => {
-    const row = safeData.profitLoss[k] || {};
-    return (row["Total Revenue"] || row["Operating Revenue"] || 0) > 0;
-  });
-  const latestPL = plKeys.length ? safeData.profitLoss[plKeys[0]] : {};
-
-  const pick = (obj, keys) => {
-    for (const k of keys) {
-      if (obj && obj[k] !== undefined && obj[k] !== null && obj[k] !== "") return Number(obj[k]);
-    }
-    return null;
-  };
-
-  const debt = pick(latestBS, ["Total Debt", "Long Term Debt"]) ?? 0;
-  const cash = pick(latestBS, ["Cash Cash Equivalents And Short Term Investments", "Cash And Cash Equivalents"]) ?? 0;
-  const netDebt = (debt - cash).toFixed(2);
-
-  const fcfVal = pick(latestCF, ["Free Cash Flow"]);
-  const ocfVal = pick(latestCF, ["Operating Cash Flow"]);
-  const fcf = fcfVal !== null ? `₹${fcfVal.toFixed(2)} Cr` : "-";
-  const ocf = ocfVal !== null ? `₹${ocfVal.toFixed(2)} Cr` : "-";
-
-  const revenue = pick(latestPL, ["Total Revenue", "Operating Revenue"]);
-  const netIncome = pick(latestPL, ["Net Income", "Net Income Common Stockholders"]);
-  const ebitda = pick(latestPL, ["EBITDA", "Normalized EBITDA", "Operating Income"]);
-  const ebit = pick(latestPL, ["EBIT", "Operating Income"]);
-  const intExp = pick(latestPL, ["Interest Expense", "Interest Expense Non Operating"]);
-  const curAssets = pick(latestBS, ["Current Assets"]);
-  const curLiab = pick(latestBS, ["Current Liabilities"]);
-
-  const opmVal = (r.opm !== undefined && r.opm !== null && r.opm !== 0)
-    ? Number(r.opm).toFixed(2)
-    : (revenue && ebitda !== null && revenue > 0 ? ((ebitda / revenue) * 100).toFixed(2) : null);
-
-  const npmVal = (r.npm !== undefined && r.npm !== null && r.npm !== 0)
-    ? Number(r.npm).toFixed(2)
-    : (revenue && netIncome !== null && revenue > 0 ? ((netIncome / revenue) * 100).toFixed(2) : null);
-
-  const curRatioVal = (r.currentRatio !== undefined && r.currentRatio !== null && r.currentRatio !== 0)
-    ? Number(r.currentRatio).toFixed(2)
-    : (curAssets && curLiab && curLiab > 0 ? (curAssets / curLiab).toFixed(2) : null);
-
-  const intCovVal = (r.interestCoverage !== undefined && r.interestCoverage !== null && r.interestCoverage !== 0)
-    ? Number(r.interestCoverage).toFixed(2)
-    : (ebit !== null && intExp && Math.abs(intExp) > 0 ? (ebit / Math.abs(intExp)).toFixed(2) : null);
-
-  const psVal = (r.priceToSales !== undefined && r.priceToSales !== null && r.priceToSales !== 0)
-    ? Number(r.priceToSales).toFixed(2)
-    : (r.marketCap > 0 && revenue && revenue > 0 ? (r.marketCap / revenue).toFixed(2) : null);
-
-  const evVal = (r.enterpriseValue !== undefined && r.enterpriseValue !== null && r.enterpriseValue !== 0)
-    ? Number(r.enterpriseValue).toFixed(2)
-    : (r.marketCap > 0 ? (r.marketCap + debt - cash).toFixed(2) : null);
-
-  const dyVal = r.dividendYield || liveStock.dy || fundCache[symbol]?.dy || 0;
-  const fvVal = r.faceValue ?? liveStock.fv ?? fundCache[symbol]?.fv ?? null;
-
-  const fmt = (v, s = "") => (v !== undefined && v !== null && v !== "" && v !== 0 && v !== "0") ? `${v}${s}` : "-";
-
-  const cards = [
-    ["EPS (₹)", fmt(r.eps, "")],
-    ["BOOK VALUE (₹)", fmt(r.bookValue, "")],
-    ["DIVIDEND YIELD", fmt(dyVal, "%")],
-    ["FACE VALUE", fmt(fvVal, " ₹")],
-    ["OPM %", fmt(opmVal, "%")],
-    ["NPM %", fmt(npmVal, "%")],
-    ["CURRENT RATIO", fmt(curRatioVal, "")],
-    ["INT. COVERAGE", fmt(intCovVal, "x")],
-    ["PRICE / SALES", fmt(psVal, "")],
-    ["EV (Cr)", evVal ? `₹${evVal} Cr` : "-"],
-    ["OPERATING CF", ocf],
-    ["FREE CASH FLOW", fcf],
-    ["TOTAL DEBT", debt ? `₹${debt.toFixed(2)} Cr` : "-"],
-    ["CASH & INV.", cash ? `₹${cash.toFixed(2)} Cr` : "-"],
-    ["NET DEBT", (debt || cash) ? `₹${netDebt} Cr` : "-"],
-  ];
-
-  return `
-    <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:12px;">
-      <h4 style="margin:0 0 10px 0; color:#0284c7; font-size:14px;">📊 विस्तृत वैल्यूएशन, सुरक्षा और कैश फ़्लो</h4>
-      <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(130px, 1fr)); gap:8px;">
-        ${cards.map(([label, val]) => `
-          <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:6px; padding:8px;">
-            <div style="font-size:10px; color:#64748b; font-weight:600;">${label}</div>
-            <div style="font-size:13px; color:#0f172a; font-weight:700; margin-top:2px;">${val}</div>
-          </div>
-        `).join("")}
-      </div>
-    </div>
-  `;
-})()}
 
       <!-- TOP INSTITUTIONAL BAR -->
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;border-radius:8px;background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.25);font-size:12px;">
@@ -428,41 +410,14 @@ ${(() => {
         <div style="font-weight:700;color:#38bdf8;">Valuation Meter: ${valZone}</div>
       </div>
 
-      <!-- TRENDLYNE QVM + PIOTROSKI + SALES OUTLOOK SNAPSHOT -->
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;">
-        <div class="stat-card" style="border-color:#38bdf8;">
-          <div class="stat-label">TRENDLYNE-STYLE QVM SCORE</div>
-          <div class="stat-val" style="color:#38bdf8;font-size:18px;">${dvmTotal}/100</div>
-          <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">Durability: <b>${dScore}</b> • Valuation: <b>${vScore}</b> • Momentum: <b>${mScore}</b></div>
-        </div>
-
-        <div class="stat-card" style="border-color:${pColor};">
-          <div class="stat-label">PIOTROSKI &amp; HEALTH SCORE</div>
-          <div class="stat-val" style="color:${pColor};font-size:18px;">F-Score: ${pScore}/9 • Health: ${safeData.healthScore || "-"}/10</div>
-          <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">${(safeData.piotroski?.points || []).slice(0, 2).join(" • ")}</div>
-        </div>
-
-        <div class="stat-card" style="border-color:${outlook.badgeColor || '#38bdf8'};">
-          <div class="stat-label">बिक्री की दिशा (SALES OUTLOOK)</div>
-          <div class="stat-val" style="color:${outlook.badgeColor || '#38bdf8'};font-size:13px;">${outlook.direction || "स्थिर रुझान"}</div>
-          <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">QoQ: ${outlook.qoqChange ?? "-"}% | YoY: ${outlook.yoyChange ?? "-"}%</div>
-        </div>
-
-        <div class="stat-card">
-          <div class="stat-label">UPCOMING RESULT &amp; DIVIDEND</div>
-          <div style="font-size:12px;margin-top:4px;">📅 Next Result: <b style="color:#f59e0b;">${events.nextEarningsDate || "प्रतीक्षित"}</b></div>
-          <div style="font-size:12px;margin-top:2px;">💰 Last Div: <b style="color:#10b981;">${events.lastDividendAmount || "-"}</b></div>
-        </div>
-      </div>
-
       <!-- ACTION & TABS BAR -->
       <div id="proTabsBar_${symbol}" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;border-bottom:1px solid var(--border-color);padding-bottom:8px;">
         <div style="display:flex;flex-wrap:wrap;gap:6px;">
-          <button type="button" id="btn_${symbol}_tab_overview" class="btn btn-primary btn-sm" onclick="window.switchProTab('${symbol}','tab_overview',this)">🚀 Sales Outlook, SWOT &amp; Ratios</button>
-          <button type="button" id="btn_${symbol}_tab_fin" class="btn btn-secondary btn-sm" onclick="window.switchProTab('${symbol}','tab_fin',this)">📑 Quarterly Results, BS &amp; CF</button>
-          <button type="button" id="btn_${symbol}_tab_news" class="btn btn-secondary btn-sm" onclick="window.switchProTab('${symbol}','tab_news',this)">🎙️ Direct Concall PDFs &amp; News</button>
-          <button type="button" id="btn_${symbol}_tab_peers" class="btn btn-secondary btn-sm" onclick="window.switchProTab('${symbol}','tab_peers',this)">🏢 Investors &amp; Sub-Industry Peers</button>
-          <button type="button" id="btn_${symbol}_tab_custom" class="btn btn-secondary btn-sm" onclick="window.switchProTab('${symbol}','tab_custom',this)">✍️ Custom Research Note</button>
+          <button type="button" id="btn_${symbol}_tab_overview" class="btn btn-primary btn-sm" onclick="window.switchProTab('${symbol}','tab_overview',this)">📌 Overview &amp; Ratios</button>
+          <button type="button" id="btn_${symbol}_tab_fin" class="btn btn-secondary btn-sm" onclick="window.switchProTab('${symbol}','tab_fin',this)">📑 Results &amp; Balance Sheet</button>
+          <button type="button" id="btn_${symbol}_tab_news" class="btn btn-secondary btn-sm" onclick="window.switchProTab('${symbol}','tab_news',this)">📰 News &amp; Concalls</button>
+          <button type="button" id="btn_${symbol}_tab_peers" class="btn btn-secondary btn-sm" onclick="window.switchProTab('${symbol}','tab_peers',this)">🏢 Investors &amp; Peers</button>
+          <button type="button" id="btn_${symbol}_tab_custom" class="btn btn-secondary btn-sm" onclick="window.switchProTab('${symbol}','tab_custom',this)">✍️ My Note</button>
         </div>
         <div style="display:flex;gap:6px;">
           <button type="button" class="btn btn-secondary btn-sm" onclick="window.speakStockSummary()">🔊 सुनें</button>
@@ -470,8 +425,42 @@ ${(() => {
         </div>
       </div>
 
-      <!-- TAB 1: SALES OUTLOOK, SWOT, 25+ RATIOS -->
+      <!-- TAB 1: OVERVIEW, INTRO, CLIENTS, QVM, SWOT & RATIOS -->
       <div id="${symbol}_tab_overview" style="display:flex;flex-direction:column;gap:12px;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;">
+          <div class="stat-card" style="border-color:#38bdf8;">
+            <div class="stat-label">TRENDLYNE-STYLE QVM SCORE</div>
+            <div class="stat-val" style="color:#38bdf8;font-size:18px;">${dvmTotal}/100</div>
+            <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">Durability: <b>${dScore}</b> • Valuation: <b>${vScore}</b> • Momentum: <b>${mScore}</b></div>
+          </div>
+          <div class="stat-card" style="border-color:${pColor};">
+            <div class="stat-label">PIOTROSKI &amp; HEALTH SCORE</div>
+            <div class="stat-val" style="color:${pColor};font-size:18px;">F-Score: ${pScore}/9 • Health: ${safeData.healthScore || "-"}/10</div>
+            <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">${(safeData.piotroski?.points || []).slice(0, 2).join(" • ")}</div>
+          </div>
+          <div class="stat-card" style="border-color:${outlook.badgeColor || '#38bdf8'};">
+            <div class="stat-label">बिक्री की दिशा (SALES OUTLOOK)</div>
+            <div class="stat-val" style="color:${outlook.badgeColor || '#38bdf8'};font-size:13px;">${outlook.direction || "स्थिर रुझान"}</div>
+            <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">QoQ: ${outlook.qoqChange ?? "-"}% | YoY: ${outlook.yoyChange ?? "-"}%</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">UPCOMING RESULT &amp; DIVIDEND</div>
+            <div style="font-size:12px;margin-top:4px;">📅 Next Result: <b style="color:#f59e0b;">${events.nextEarningsDate || "प्रतीक्षित"}</b></div>
+            <div style="font-size:12px;margin-top:2px;">💰 Last Div: <b style="color:#10b981;">${events.lastDividendAmount || "-"}</b></div>
+          </div>
+        </div>
+
+        ${safeData.businessOverview ? `
+          <div style="background:rgba(255,255,255,0.04);border:1px solid var(--border-color);border-radius:10px;padding:14px;">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+              <h4 style="margin:0;color:#0284c7;">🏢 कंपनी का परिचय (Business Overview)</h4>
+              <a href="https://www.google.com/search?q=${encodeURIComponent(cleanComp + ' major clients customers investor presentation')}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="text-decoration:none;">👥 प्रमुख क्लाइंट्स देखें ↗</a>
+            </div>
+            <p style="margin:0;font-size:13px;line-height:1.6;color:var(--text-main);">${safeData.businessOverview}</p>
+          </div>` : ''}
+
+        ${detailedValuationHtml}
+
         <div style="background:linear-gradient(135deg,rgba(14,165,233,0.12),rgba(16,185,129,0.08));border:1px solid ${outlook.badgeColor || '#38bdf8'};border-radius:10px;padding:14px;">
           <div style="font-size:14.5px;font-weight:700;margin-bottom:6px;">🧭 बिक्री की दिशा, कारण और भविष्य का आउटलुक</div>
           <div style="font-size:12.5px;margin-bottom:8px;">${outlook.outlookSummary || ""}</div>
@@ -523,16 +512,22 @@ ${(() => {
         </div>
       </div>
 
-      <!-- TAB 2: Quarterly & ANNUAL FINANCIALS -->
+      <!-- TAB 2: QUARTERLY & ANNUAL FINANCIALS (COLLAPSIBLE BS & CF) -->
       <div id="${symbol}_tab_fin" style="display:none;flex-direction:column;gap:14px;">
         ${buildVisualChart(safeData.quarterlyResults, "📊 तिमाही Sales vs Net Profit विज़ुअल ग्राफ़ (₹ Cr)")}
         <div class="fin-block"><h3>📅 तिमाही नतीजे (Quarterly Results — QoQ % बदलाव सहित)</h3>${buildFinancialTable(safeData.quarterlyResults, "तिमाही नतीजे", "PL")}</div>
         <div class="fin-block"><h3>📈 सालाना प्रॉफ़िट और लॉस (Annual Profit &amp; Loss)</h3>${buildFinancialTable(safeData.profitLoss, "सालाना नतीजे", "PL")}</div>
-        <div class="fin-block"><h3>🏦 बैलेंस शीट (Balance Sheet)</h3>${buildFinancialTable(safeData.balanceSheet, "बैलेंस शीट", "BS")}</div>
-        <div class="fin-block"><h3>💵 कैश फ़्लो स्टेटमेंट (Cash Flow)</h3>${buildFinancialTable(safeData.cashFlow, "कैश फ़्लो", "CF")}</div>
+        <details style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:10px;padding:10px;">
+          <summary style="cursor:pointer;font-weight:700;color:#0284c7;font-size:14px;">🏦 + पूरी बैलेंस शीट देखें (Balance Sheet)</summary>
+          <div style="margin-top:8px;">${buildFinancialTable(safeData.balanceSheet, "बैलेंस शीट", "BS")}</div>
+        </details>
+        <details style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:10px;padding:10px;">
+          <summary style="cursor:pointer;font-weight:700;color:#0284c7;font-size:14px;">💵 + कैश फ़्लो स्टेटमेंट देखें (Cash Flow)</summary>
+          <div style="margin-top:8px;">${buildFinancialTable(safeData.cashFlow, "कैश फ़्लो", "CF")}</div>
+        </details>
       </div>
 
-      <!-- TAB 3: DIRECT CONCALL PDFS & IN-SITE NEWS -->
+      <!-- TAB 3: DIRECT CONCALL PDFS & CLICKABLE NEWS -->
       <div id="${symbol}_tab_news" style="display:none;flex-direction:column;gap:12px;">
         <div id="${symbol}_inapp_reader" style="display:none;background:rgba(14,165,233,0.12);border:1px solid #38bdf8;border-radius:10px;padding:14px;">
           <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
@@ -541,6 +536,7 @@ ${(() => {
           </div>
           <div id="${symbol}_reader_title" style="font-size:14.5px;font-weight:700;margin-bottom:6px;"></div>
           <div id="${symbol}_reader_body" style="font-size:13px;line-height:1.6;"></div>
+          <a id="${symbol}_reader_ext" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="display:inline-block;margin-top:10px;text-decoration:none;">🌐 असली वेबसाइट पर पूरा आर्टिकल पढ़ें ↗</a>
         </div>
 
         <div class="fin-block">
@@ -617,6 +613,11 @@ window.openInAppNewsReader = function (nid, symbol) {
   document.getElementById(`${symbol}_reader_meta`).textContent = `📰 स्रोत: ${item.source} • 📅 ${item.date}`;
   document.getElementById(`${symbol}_reader_title`).textContent = item.title;
   document.getElementById(`${symbol}_reader_body`).textContent = item.summary || item.title;
+  const extBtn = document.getElementById(`${symbol}_reader_ext`);
+  if (extBtn) {
+    const rawUrl = (item.link && item.link !== "#") ? item.link : (item.url && item.url !== "#" ? item.url : "");
+    extBtn.href = rawUrl || `https://www.google.com/search?q=${encodeURIComponent((item.title || "") + " " + symbol)}`;
+  }
   box.style.display = "block";
 };
 
