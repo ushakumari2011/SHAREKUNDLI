@@ -136,7 +136,7 @@
     }
   ],
   "ratios": {
-    "marketCap": 74.47,
+    "marketCap": 74.05,
     "pe": 0,
     "pb": 0.51,
     "roe": 0.0,
@@ -144,13 +144,13 @@
     "debtToEquity": 0.0,
     "dividendYield": 0,
     "bookValue": 3.42,
-    "eps": -0.02,
+    "eps": -0.03,
     "fiftyTwoWeekHigh": 3.56,
     "fiftyTwoWeekLow": 1.71,
     "evEbitda": -6.79,
     "opm": -399.71,
     "npm": -251.5,
-    "priceToSales": 22.55,
+    "priceToSales": 22.43,
     "enterpriseValue": 73.15
   },
   "quarterlyResults": {

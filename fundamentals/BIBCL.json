@@ -143,9 +143,9 @@
     }
   ],
   "ratios": {
-    "marketCap": 31.52,
+    "marketCap": 30.92,
     "pe": 0,
-    "pb": 0.4,
+    "pb": 0.39,
     "roe": -21.0,
     "roce": -16.18,
     "debtToEquity": 0.94,
@@ -158,7 +158,7 @@
     "opm": -262.08,
     "npm": -241.59,
     "currentRatio": 0.33,
-    "priceToSales": 4.12,
+    "priceToSales": 4.04,
     "enterpriseValue": 96.95,
     "interestCoverage": -2.2
   },

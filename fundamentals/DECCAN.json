@@ -127,8 +127,8 @@
     }
   ],
   "ratios": {
-    "marketCap": 25.0,
-    "pe": 12.17,
+    "marketCap": 24.82,
+    "pe": 12.08,
     "pb": 0.22,
     "peg": 0.38,
     "evEbitda": 5.09,
@@ -141,7 +141,7 @@
     "fiftyTwoWeekLow": 6.65,
     "opm": 4.64,
     "npm": 3.11,
-    "priceToSales": 0.31,
+    "priceToSales": 0.3,
     "enterpriseValue": 26.8,
     "interestCoverage": 19.21
   },
