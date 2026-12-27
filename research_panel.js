@@ -37,7 +37,7 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
   if (!container) return;
 
   const liveStock = (allStocksList || []).find(s => s.symbol === symbol) || {};
-  container.innerHTML = `<div style="padding:24px;text-align:center;color:var(--text-muted);">⏳ ${symbol} का 360° Institutional Research Dashboard लोड हो रहा है...</div>`;
+  container.innerHTML = `<div style="padding:24px;text-align:center;color:var(--text-muted);">⏳ Loading 360° Institutional Research Dashboard for ${symbol}...</div>`;
 
   let data = null;
   let fundCache = window.__fundCache || null;
@@ -69,16 +69,16 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
     healthScore: "-",
     grahamFairValue: 0,
     salesOutlook: {
-      direction: "समेकन / डेटा सिंक कतार में",
+      direction: "Consolidation / Sync Queued",
       badgeColor: "#38bdf8",
       qoqChange: null,
       yoyChange: null,
-      drivers: ["इस कंपनी का विस्तृत तिमाही विश्लेषण रात के ऑटोमैटिक सिंक बैच में अपडेट होगा।"],
-      outlookSummary: "आगामी तिमाही नतीजों और वॉल्यूम ग्रोथ के आधार पर बिक्री की दिशा निर्धारित होगी।"
+      drivers: ["Detailed quarterly analysis for this company is queued in the nightly auto-sync batch."],
+      outlookSummary: "Revenue trajectory will be determined by upcoming quarterly results and volume growth."
     },
     nseFilings: [],
-    upcomingEvents: { nextEarningsDate: "घोषणा प्रतीक्षित", exDividendDate: "-", lastDividendAmount: "-", dividendHistory: [] },
-    piotroski: { score: "-", maxScore: 9, rating: "Synced", points: ["वित्तीय मानकों की जाँच जारी"] },
+    upcomingEvents: { nextEarningsDate: "Awaited", exDividendDate: "-", lastDividendAmount: "-", dividendHistory: [] },
+    piotroski: { score: "-", maxScore: 9, rating: "Synced", points: ["Financial checks in progress"] },
     growth: { salesCagr: "-", profitCagr: "-" },
     shareholding: { promoter: "-", institutions: "-", public: "-", pledgePct: liveStock.promoterPledge ?? 0, topInvestors: [] },
     technicalAnalysis: {
@@ -124,7 +124,7 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
   const outlook = safeData.salesOutlook || {};
   const cleanComp = (safeData.name || symbol).replace(/Limited|Ltd\.?/gi, "").trim();
 
-  // सख्त कंपनी न्यूज़ फ़िल्टर (JSON और Live दोनों के लिए)
+  // Strict Double-Layer Company News Filter (JSON + Live)
   const filterStrictCompanyNews = (items) => {
     if (!Array.isArray(items) || !items.length) return [];
     const compLow = cleanComp.toLowerCase().trim();
@@ -167,7 +167,7 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
     return `${Number(val).toLocaleString("en-IN", { maximumFractionDigits: 2 })}${suffix}`;
   };
 
-  const buildVisualChart = (plObj, headingTitle = "📊 Sales vs Net Profit विज़ुअल ट्रेंड (₹ Cr)") => {
+  const buildVisualChart = (plObj, headingTitle = "📊 Sales vs Net Profit Visual Trend (₹ Cr)") => {
     const periods = Object.keys(plObj || {}).sort((a, b) => a.localeCompare(b));
     if (!periods.length) return "";
     const points = periods.map(p => {
@@ -198,7 +198,7 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
               </div>`;
           }).join("")}
         </div>
-        <div style="font-size:11px;color:var(--text-muted);margin-top:5px;">🔵 नीला: कुल बिक्री (Sales ₹ Cr) &nbsp;|&nbsp; 🟢 हरा: शुद्ध मुनाफ़ा (Net Profit ₹ Cr)</div>
+        <div style="font-size:11px;color:var(--text-muted);margin-top:5px;">🔵 Blue: Total Sales (₹ Cr) &nbsp;|&nbsp; 🟢 Green: Net Profit (₹ Cr)</div>
       </div>`;
   };
 
@@ -208,7 +208,7 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
       return Object.keys(row).length > 0 && Object.values(row).some(v => Number(v) !== 0);
     }).sort((a, b) => a.localeCompare(b));
     if (!periods.length) {
-      return `<div style="padding:12px;border-radius:8px;background:rgba(56,189,248,0.06);border:1px solid var(--border-color);font-size:12.5px;color:var(--text-muted);">इस कंपनी का विस्तृत ${title} डेटा सिंक कतार में है। नीचे <b>Concall PDFs &amp; Filings</b> से ताज़ा रिपोर्ट देखें।</div>`;
+      return `<div style="padding:12px;border-radius:8px;background:rgba(56,189,248,0.06);border:1px solid var(--border-color);font-size:12.5px;color:var(--text-muted);">Detailed ${title} data for this company is queued for sync. Check the <b>Concall PDFs &amp; Filings</b> tab for the latest reports.</div>`;
     }
     const formatPeriodHeader = (p) => {
       const d = new Date(p);
@@ -236,23 +236,23 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
 
     if (tableType === "PL") {
       const cleanRows = [
-        { label: "Sales (कुल बिक्री ₹ Cr)", keys: ["Total Revenue", "TotalRevenue", "Operating Revenue", "OperatingRevenue"], bold: true, showGrowth: true },
-        { label: "Expenses (कुल खर्च ₹ Cr)", keys: ["Total Expenses", "TotalExpenses", "Cost Of Revenue"] },
+        { label: "Sales (₹ Cr)", keys: ["Total Revenue", "TotalRevenue", "Operating Revenue", "OperatingRevenue"], bold: true, showGrowth: true },
+        { label: "Expenses (₹ Cr)", keys: ["Total Expenses", "TotalExpenses", "Cost Of Revenue"] },
         { label: "Operating Profit (EBITDA)", keys: ["EBITDA", "Normalized EBITDA", "Operating Income", "OperatingIncome"], bold: true, highlight: true, showGrowth: true },
-        { label: "OPM % (ऑपरेटिंग मार्जिन)", isOpm: true, isPct: true },
-        { label: "Interest (ब्याज खर्च)", keys: ["Interest Expense", "InterestExpense"] },
+        { label: "OPM % (Operating Margin)", isOpm: true, isPct: true },
+        { label: "Interest Expense", keys: ["Interest Expense", "InterestExpense"] },
         { label: "Depreciation", keys: ["Reconciled Depreciation", "ReconciledDepreciation"] },
         { label: "Profit Before Tax (PBT)", keys: ["Pretax Income", "PretaxIncome"], bold: true },
-        { label: "Tax (कर प्रावधान)", keys: ["Tax Provision", "TaxProvision"] },
-        { label: "Net Profit (शुद्ध मुनाफ़ा)", keys: ["Net Income", "NetIncome", "Net Income Common Stockholders"], bold: true, highlight: true, colorize: true, showGrowth: true },
-        { label: "NPM % (नेट मार्जिन)", isNpm: true, isPct: true },
-        { label: "EPS (प्रति शेयर आय ₹)", keys: ["Basic EPS", "BasicEPS"] }
+        { label: "Tax Provision", keys: ["Tax Provision", "TaxProvision"] },
+        { label: "Net Profit (₹ Cr)", keys: ["Net Income", "NetIncome", "Net Income Common Stockholders"], bold: true, highlight: true, colorize: true, showGrowth: true },
+        { label: "NPM % (Net Margin)", isNpm: true, isPct: true },
+        { label: "EPS (₹)", keys: ["Basic EPS", "BasicEPS"] }
       ];
-      let html = `<div style="font-size:11.5px;color:var(--text-muted);margin:6px 0;">कुल <b>${periods.length}</b> अवधियों का तुलनात्मक डेटा (₹ करोड़)</div>
+      let html = `<div style="font-size:11.5px;color:var(--text-muted);margin:6px 0;">Comparative data across <b>${periods.length}</b> periods (₹ Cr)</div>
         <div style="overflow-x:auto;border:1px solid var(--border-color);border-radius:10px;background:var(--bg-card);">
         <table style="width:100%;border-collapse:collapse;font-size:12.5px;text-align:right;white-space:nowrap;">
         <thead><tr style="background:rgba(14,165,233,0.16);color:#38bdf8;">
-        <th style="position:sticky;left:0;z-index:2;background:var(--bg-input);text-align:left;padding:10px 14px;">विवरण (₹ Cr)</th>
+        <th style="position:sticky;left:0;z-index:2;background:var(--bg-input);text-align:left;padding:10px 14px;">Metric (₹ Cr)</th>
         ${periods.map(p => `<th style="padding:10px 14px;">${formatPeriodHeader(p)}<div style="font-size:10px;color:var(--text-muted);font-weight:400;">${p}</div></th>`).join("")}
         </tr></thead><tbody>`;
       cleanRows.forEach(rowDef => {
@@ -278,12 +278,12 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
     const allMetrics = Array.from(new Set(periods.flatMap(p => Object.keys(objData[p] || {}))));
     return `<div style="overflow-x:auto;margin-top:8px;border:1px solid var(--border-color);border-radius:10px;background:var(--bg-card);">
       <table style="width:100%;border-collapse:collapse;font-size:12.5px;text-align:right;white-space:nowrap;">
-      <thead><tr style="background:rgba(14,165,233,0.16);color:#38bdf8;"><th style="position:sticky;left:0;z-index:2;background:var(--bg-input);text-align:left;padding:10px 14px;">विवरण (₹ Cr)</th>${periods.map(p => `<th style="padding:10px 14px;">${formatPeriodHeader(p)}</th>`).join("")}</tr></thead>
+      <thead><tr style="background:rgba(14,165,233,0.16);color:#38bdf8;"><th style="position:sticky;left:0;z-index:2;background:var(--bg-input);text-align:left;padding:10px 14px;">Metric (₹ Cr)</th>${periods.map(p => `<th style="padding:10px 14px;">${formatPeriodHeader(p)}</th>`).join("")}</tr></thead>
       <tbody>${allMetrics.map(m => `<tr style="border-bottom:1px solid var(--border-color);"><td style="position:sticky;left:0;z-index:1;background:var(--bg-card);text-align:left;padding:8px 14px;font-weight:600;">${m}</td>${periods.map(p => `<td style="padding:8px 14px;">${fmtCellWithGrowth(objData[p]?.[m], null)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   };
 
   const renderInAppNewsCards = (items, sectionPrefix) => {
-    if (!items || !items.length) return `<p style="color:var(--text-muted);font-size:12.5px;margin:8px 0;">इस कंपनी के लिए हालिया समाचार सिंक हो रहा है।</p>`;
+    if (!items || !items.length) return `<p style="color:var(--text-muted);font-size:12.5px;margin:8px 0;">Recent news for this company is currently syncing.</p>`;
     return `<div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
       ${items.map((n, idx) => {
         const nid = `${symbol}_${sectionPrefix}_${idx}`;
@@ -299,8 +299,8 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
             <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;font-size:11px;">
               <span style="color:var(--text-muted);">📰 ${n.source} • 📅 ${n.date}</span>
               <div style="display:flex;gap:10px;align-items:center;">
-                <span onclick="window.openInAppNewsReader('${nid}','${symbol}')" style="cursor:pointer;color:#0284c7;font-weight:600;">📖 यहीं निचोड़ पढ़ें</span>
-                <a href="${externalUrl}" target="_blank" rel="noopener noreferrer" style="color:#10b981;font-weight:700;text-decoration:none;">🌐 पूरी न्यूज़ खोलें ↗</a>
+                <span onclick="window.openInAppNewsReader('${nid}','${symbol}')" style="cursor:pointer;color:#0284c7;font-weight:600;">📖 Quick Summary</span>
+                <a href="${externalUrl}" target="_blank" rel="noopener noreferrer" style="color:#10b981;font-weight:700;text-decoration:none;">🌐 Read Full Article ↗</a>
               </div>
             </div>
           </div>`;
@@ -397,13 +397,13 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
     ];
 
     return `
-      <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:12px;">
-        <h4 style="margin:0 0 10px 0; color:#0284c7; font-size:14px;">📊 विस्तृत वैल्यूएशन, सुरक्षा और कैश फ़्लो</h4>
+      <div style="background:var(--bg-input); border:1px solid var(--border-color); border-radius:10px; padding:12px;">
+        <h4 style="margin:0 0 10px 0; color:var(--accent); font-size:14px;">📊 Detailed Valuation, Safety &amp; Cash Flow</h4>
         <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(130px, 1fr)); gap:8px;">
           ${cards.map(([label, val]) => `
-            <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:6px; padding:8px;">
-              <div style="font-size:10px; color:#64748b; font-weight:600;">${label}</div>
-              <div style="font-size:13px; color:#0f172a; font-weight:700; margin-top:2px;">${val}</div>
+            <div style="background:var(--bg-card); border:1px solid var(--border-color); border-radius:6px; padding:8px;">
+              <div style="font-size:10px; color:var(--text-muted); font-weight:600;">${label}</div>
+              <div style="font-size:13px; color:var(--text-main); font-weight:700; margin-top:2px;">${val}</div>
             </div>
           `).join("")}
         </div>
@@ -435,7 +435,7 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
           <button type="button" id="btn_${symbol}_tab_custom" class="btn btn-secondary btn-sm" onclick="window.switchProTab('${symbol}','tab_custom',this)">✍️ My Note</button>
         </div>
         <div style="display:flex;gap:6px;">
-          <button type="button" class="btn btn-secondary btn-sm" onclick="window.speakStockSummary()">🔊 सुनें</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="window.speakStockSummary()">🔊 Listen</button>
           <button type="button" class="btn btn-secondary btn-sm" onclick="window.print()">🖨️ PDF</button>
         </div>
       </div>
@@ -444,7 +444,7 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
       <div id="${symbol}_tab_overview" style="display:flex;flex-direction:column;gap:12px;">
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;">
           <div class="stat-card" style="border-color:#38bdf8;">
-            <div class="stat-label">TRENDLYNE-STYLE QVM SCORE</div>
+            <div class="stat-label">QVM COMPOSITE SCORE</div>
             <div class="stat-val" style="color:#38bdf8;font-size:18px;">${dvmTotal}/100</div>
             <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">Durability: <b>${dScore}</b> • Valuation: <b>${vScore}</b> • Momentum: <b>${mScore}</b></div>
           </div>
@@ -454,13 +454,13 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
             <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">${(safeData.piotroski?.points || []).slice(0, 2).join(" • ")}</div>
           </div>
           <div class="stat-card" style="border-color:${outlook.badgeColor || '#38bdf8'};">
-            <div class="stat-label">बिक्री की दिशा (SALES OUTLOOK)</div>
-            <div class="stat-val" style="color:${outlook.badgeColor || '#38bdf8'};font-size:13px;">${outlook.direction || "स्थिर रुझान"}</div>
+            <div class="stat-label">SALES OUTLOOK</div>
+            <div class="stat-val" style="color:${outlook.badgeColor || '#38bdf8'};font-size:13px;">${outlook.direction || "Stable Trend"}</div>
             <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">QoQ: ${outlook.qoqChange ?? "-"}% | YoY: ${outlook.yoyChange ?? "-"}%</div>
           </div>
           <div class="stat-card">
             <div class="stat-label">UPCOMING RESULT &amp; DIVIDEND</div>
-            <div style="font-size:12px;margin-top:4px;">📅 Next Result: <b style="color:#f59e0b;">${events.nextEarningsDate || "प्रतीक्षित"}</b></div>
+            <div style="font-size:12px;margin-top:4px;">📅 Next Result: <b style="color:#f59e0b;">${events.nextEarningsDate || "Awaited"}</b></div>
             <div style="font-size:12px;margin-top:2px;">💰 Last Div: <b style="color:#10b981;">${events.lastDividendAmount || "-"}</b></div>
           </div>
         </div>
@@ -468,8 +468,8 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
         ${safeData.businessOverview ? `
           <div style="background:rgba(255,255,255,0.04);border:1px solid var(--border-color);border-radius:10px;padding:14px;">
             <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
-              <h4 style="margin:0;color:#0284c7;">🏢 कंपनी का परिचय (Business Overview)</h4>
-              <a href="https://www.google.com/search?q=${encodeURIComponent(cleanComp + ' major clients customers investor presentation')}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="text-decoration:none;">👥 प्रमुख क्लाइंट्स देखें ↗</a>
+              <h4 style="margin:0;color:var(--accent);">🏢 Business Overview</h4>
+              <a href="https://www.google.com/search?q=${encodeURIComponent(cleanComp + ' major clients customers investor presentation')}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="text-decoration:none;">👥 View Key Clients ↗</a>
             </div>
             <p style="margin:0;font-size:13px;line-height:1.6;color:var(--text-main);">${safeData.businessOverview}</p>
           </div>` : ''}
@@ -477,7 +477,7 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
         ${detailedValuationHtml}
 
         <div style="background:linear-gradient(135deg,rgba(14,165,233,0.12),rgba(16,185,129,0.08));border:1px solid ${outlook.badgeColor || '#38bdf8'};border-radius:10px;padding:14px;">
-          <div style="font-size:14.5px;font-weight:700;margin-bottom:6px;">🧭 बिक्री की दिशा, कारण और भविष्य का आउटलुक</div>
+          <div style="font-size:14.5px;font-weight:700;margin-bottom:6px;">🧭 Revenue Direction, Key Drivers &amp; Outlook</div>
           <div style="font-size:12.5px;margin-bottom:8px;">${outlook.outlookSummary || ""}</div>
           <ul style="margin:0;padding-left:18px;font-size:12px;line-height:1.6;">
             ${(outlook.drivers || []).map(d => `<li>${d}</li>`).join("")}
@@ -485,12 +485,12 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
         </div>
 
         <div style="padding:10px 14px;border-radius:8px;background:var(--bg-input);border:1px solid var(--border-color);font-size:12.5px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;">
-          <span>🏭 <b>Sub-Industry Benchmark (${targetSector}):</b></span>
-          <span>Industry Median P/E: <b style="color:#38bdf8;">${medianPE}</b> (Stock P/E: <b>${formatNumLocal(ratios.pe)}</b>)</span>
-          <span>Industry Median ROE: <b style="color:#10b981;">${medianROE}</b> (Stock ROE: <b>${formatNumLocal(ratios.roe, "%")}</b>)</span>
+          <span>🏭 <b>Industry Benchmark (${targetSector}):</b></span>
+          <span>Median P/E: <b style="color:#38bdf8;">${medianPE}</b> (Stock P/E: <b>${formatNumLocal(ratios.pe)}</b>)</span>
+          <span>Median ROE: <b style="color:#10b981;">${medianROE}</b> (Stock ROE: <b>${formatNumLocal(ratios.roe, "%")}</b>)</span>
         </div>
 
-        ${buildVisualChart(safeData.profitLoss, "📊 सालाना Sales vs Net Profit ट्रेंड (₹ Cr)")}
+        ${buildVisualChart(safeData.profitLoss, "📊 Annual Sales vs Net Profit Trend (₹ Cr)")}
 
         <div class="modal-grid">
           <div class="stat-card"><div class="stat-label">Market Cap</div><div class="stat-val">₹${formatNumLocal(ratios.marketCap)} Cr</div></div>
@@ -509,36 +509,36 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
 
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;">
           <div style="background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.35);border-radius:10px;padding:12px;">
-            <div style="color:#10b981;font-weight:700;margin-bottom:6px;">💪 Strengths (ताक़त)</div>
-            ${(safeData.pros?.length ? safeData.pros : [{title:"मज़बूत बुनियादी आधार", detail:"मुख्य वित्तीय अनुपात संतुलित हैं।"}]).map(p => `<div style="font-size:12px;margin-bottom:5px;"><b>• ${p.title}:</b> ${p.detail}</div>`).join("")}
+            <div style="color:#10b981;font-weight:700;margin-bottom:6px;">💪 Strengths</div>
+            ${(safeData.pros?.length ? safeData.pros : [{title:"Strong Fundamentals", detail:"Key financial ratios appear balanced."}]).map(p => `<div style="font-size:12px;margin-bottom:5px;"><b>• ${p.title}:</b> ${p.detail}</div>`).join("")}
           </div>
           <div style="background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.35);border-radius:10px;padding:12px;">
-            <div style="color:#ef4444;font-weight:700;margin-bottom:6px;">⚠️ Weaknesses (कमज़ोरी)</div>
-            ${(safeData.cons?.length ? safeData.cons : [{title:"कोई बड़ा रेड फ्लैग नहीं", detail:"वर्तमान डेटा में कोई गंभीर गिरावट नहीं दिख रही।"}]).map(c => `<div style="font-size:12px;margin-bottom:5px;"><b>• ${c.title}:</b> ${c.detail}</div>`).join("")}
+            <div style="color:#ef4444;font-weight:700;margin-bottom:6px;">⚠️ Weaknesses</div>
+            ${(safeData.cons?.length ? safeData.cons : [{title:"No Major Red Flags", detail:"No severe deterioration visible in current data."}]).map(c => `<div style="font-size:12px;margin-bottom:5px;"><b>• ${c.title}:</b> ${c.detail}</div>`).join("")}
           </div>
           <div style="background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.35);border-radius:10px;padding:12px;">
-            <div style="color:#38bdf8;font-weight:700;margin-bottom:6px;">🚀 Opportunities (भविष्य के अवसर)</div>
-            <div style="font-size:12px;">• ${validFutureTitle || `${cleanComp} के लिए क्षमता विस्तार (Capex), नए ऑर्डर और मार्जिन सुधार प्रमुख ग्रोथ ट्रिगर बन सकते हैं।`}</div>
+            <div style="color:#38bdf8;font-weight:700;margin-bottom:6px;">🚀 Opportunities</div>
+            <div style="font-size:12px;">• ${validFutureTitle || `Capacity expansion (Capex), new orders, and margin improvements may act as growth triggers for ${cleanComp}.`}</div>
           </div>
           <div style="background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.35);border-radius:10px;padding:12px;">
-            <div style="color:#f59e0b;font-weight:700;margin-bottom:6px;">🛡️ Threats &amp; Governance (जोखिम)</div>
-            <div style="font-size:12px;">• Promoter Pledge: <b>${pledgePct}%</b> • कच्चे माल की कीमतों में उतार-चढ़ाव और सेक्टर प्रतिस्पर्धा पर नज़र रखें।</div>
+            <div style="color:#f59e0b;font-weight:700;margin-bottom:6px;">🛡️ Threats &amp; Governance</div>
+            <div style="font-size:12px;">• Promoter Pledge: <b>${pledgePct}%</b> • Monitor input cost fluctuations and sector competition.</div>
           </div>
         </div>
       </div>
 
-      <!-- TAB 2: QUARTERLY & ANNUAL FINANCIALS (COLLAPSIBLE BS & CF) -->
+      <!-- TAB 2: QUARTERLY & ANNUAL FINANCIALS -->
       <div id="${symbol}_tab_fin" style="display:none;flex-direction:column;gap:14px;">
-        ${buildVisualChart(safeData.quarterlyResults, "📊 तिमाही Sales vs Net Profit विज़ुअल ग्राफ़ (₹ Cr)")}
-        <div class="fin-block"><h3>📅 तिमाही नतीजे (Quarterly Results — QoQ % बदलाव सहित)</h3>${buildFinancialTable(safeData.quarterlyResults, "तिमाही नतीजे", "PL")}</div>
-        <div class="fin-block"><h3>📈 सालाना प्रॉफ़िट और लॉस (Annual Profit &amp; Loss)</h3>${buildFinancialTable(safeData.profitLoss, "सालाना नतीजे", "PL")}</div>
+        ${buildVisualChart(safeData.quarterlyResults, "📊 Quarterly Sales vs Net Profit Chart (₹ Cr)")}
+        <div class="fin-block"><h3>📅 Quarterly Results (with QoQ % Change)</h3>${buildFinancialTable(safeData.quarterlyResults, "Quarterly Results", "PL")}</div>
+        <div class="fin-block"><h3>📈 Annual Profit &amp; Loss</h3>${buildFinancialTable(safeData.profitLoss, "Annual Profit & Loss", "PL")}</div>
         <details style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:10px;padding:10px;">
-          <summary style="cursor:pointer;font-weight:700;color:#0284c7;font-size:14px;">🏦 + पूरी बैलेंस शीट देखें (Balance Sheet)</summary>
-          <div style="margin-top:8px;">${buildFinancialTable(safeData.balanceSheet, "बैलेंस शीट", "BS")}</div>
+          <summary style="cursor:pointer;font-weight:700;color:var(--accent);font-size:14px;">🏦 + View Full Balance Sheet</summary>
+          <div style="margin-top:8px;">${buildFinancialTable(safeData.balanceSheet, "Balance Sheet", "BS")}</div>
         </details>
         <details style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:10px;padding:10px;">
-          <summary style="cursor:pointer;font-weight:700;color:#0284c7;font-size:14px;">💵 + कैश फ़्लो स्टेटमेंट देखें (Cash Flow)</summary>
-          <div style="margin-top:8px;">${buildFinancialTable(safeData.cashFlow, "कैश फ़्लो", "CF")}</div>
+          <summary style="cursor:pointer;font-weight:700;color:var(--accent);font-size:14px;">💵 + View Cash Flow Statement</summary>
+          <div style="margin-top:8px;">${buildFinancialTable(safeData.cashFlow, "Cash Flow", "CF")}</div>
         </details>
       </div>
 
@@ -547,15 +547,15 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
         <div id="${symbol}_inapp_reader" style="display:none;background:rgba(14,165,233,0.12);border:1px solid #38bdf8;border-radius:10px;padding:14px;">
           <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
             <span id="${symbol}_reader_meta" style="font-size:11.5px;color:#38bdf8;font-weight:700;"></span>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('${symbol}_inapp_reader').style.display='none'">✕ बंद करें</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('${symbol}_inapp_reader').style.display='none'">✕ Close</button>
           </div>
           <div id="${symbol}_reader_title" style="font-size:14.5px;font-weight:700;margin-bottom:6px;"></div>
           <div id="${symbol}_reader_body" style="font-size:13px;line-height:1.6;"></div>
-          <a id="${symbol}_reader_ext" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="display:inline-block;margin-top:10px;text-decoration:none;">🌐 असली वेबसाइट पर पूरा आर्टिकल पढ़ें ↗</a>
+          <a id="${symbol}_reader_ext" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="display:inline-block;margin-top:10px;text-decoration:none;">🌐 Read Full Article on Source Website ↗</a>
         </div>
 
         <div class="fin-block">
-          <h3>📥 Concall Transcripts, Investor PPT &amp; Results (सीधा PDF डाउनलोड)</h3>
+          <h3>📥 Concall Transcripts, Investor PPT &amp; Results (Direct PDF)</h3>
           ${filings.length ? `
             <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
               ${filings.map(f => `
@@ -569,15 +569,15 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
             </div>` : `<a href="${exchangeDirectUrl}" target="_blank" rel="noopener" class="btn btn-primary btn-sm" style="margin-top:8px;">📥 ${safeData.exchange || "NSE/BSE"} Direct Announcements &amp; Concall PDFs ↗</a>`}
         </div>
 
-        <div class="fin-block"><h3>🚀 ${cleanComp} का भविष्य का प्लान (Capex &amp; Orders)</h3><div id="${symbol}_future_box">${renderInAppNewsCards(cleanFuture, "fut")}</div></div>
-        <div class="fin-block"><h3>🏦 Forecaster &amp; Analyst Consensus (ब्रोकरेज व फंड हाउस कमेंट्री)</h3><div id="${symbol}_fund_box">${renderInAppNewsCards(cleanFund, "fnd")}</div></div>
-        <div class="fin-block"><h3>📰 ${cleanComp} की ताज़ा मार्केट न्यूज़</h3><div id="${symbol}_news_box">${renderInAppNewsCards(cleanNews, "morn")}</div></div>
+        <div class="fin-block"><h3>🚀 ${cleanComp} Expansion, Capex &amp; Orders</h3><div id="${symbol}_future_box">${renderInAppNewsCards(cleanFuture, "fut")}</div></div>
+        <div class="fin-block"><h3>🏦 Brokerage &amp; Fund House Commentary</h3><div id="${symbol}_fund_box">${renderInAppNewsCards(cleanFund, "fnd")}</div></div>
+        <div class="fin-block"><h3>📰 Latest ${cleanComp} Market News</h3><div id="${symbol}_news_box">${renderInAppNewsCards(cleanNews, "morn")}</div></div>
       </div>
 
       <!-- TAB 4: INVESTORS & SUB-INDUSTRY PEERS -->
       <div id="${symbol}_tab_peers" style="display:none;flex-direction:column;gap:12px;">
         <div class="fin-block">
-          <h3>👥 शेयरहोल्डिंग पैटर्न व Promoter Pledge स्थिति</h3>
+          <h3>👥 Shareholding Pattern &amp; Promoter Pledge</h3>
           <div class="modal-grid">
             <div class="stat-card"><div class="stat-label">Promoters</div><div class="stat-val" style="color:#f59e0b;">${sh.promoter || "-"}%</div></div>
             <div class="stat-card"><div class="stat-label">Promoter Pledge %</div><div class="stat-val" style="color:${pledgePct === 0 ? '#10b981' : '#ef4444'};">${pledgePct}%</div></div>
@@ -585,14 +585,14 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
             <div class="stat-card"><div class="stat-label">Public / Retail</div><div class="stat-val" style="color:#10b981;">${sh.public || "-"}%</div></div>
           </div>
           ${(pVal + iVal + rVal) > 0 ? `<div style="display:flex;height:12px;border-radius:6px;overflow:hidden;margin-top:10px;"><div style="width:${pVal}%;background:#f59e0b;"></div><div style="width:${iVal}%;background:#38bdf8;"></div><div style="width:${rVal}%;background:#10b981;"></div></div>` : ""}
-          ${topInvestors.length ? `<div class="fin-table-wrap" style="margin-top:12px;"><table class="fin-table"><thead><tr><th>प्रमुख संस्थागत निवेशक / फंड हाउस</th><th>हिस्सेदारी (%)</th></tr></thead><tbody>${topInvestors.map(inv => `<tr><td><strong>${inv.name}</strong></td><td>${inv.pct}%</td></tr>`).join("")}</tbody></table></div>` : ""}
+          ${topInvestors.length ? `<div class="fin-table-wrap" style="margin-top:12px;"><table class="fin-table"><thead><tr><th>Top Institutional Investor / Fund House</th><th>Holding (%)</th></tr></thead><tbody>${topInvestors.map(inv => `<tr><td><strong>${inv.name}</strong></td><td>${inv.pct}%</td></tr>`).join("")}</tbody></table></div>` : ""}
         </div>
 
         <div class="fin-block">
-          <h3>🏢 सेक्टर पीयर कंपैरिजन (${targetSector})</h3>
+          <h3>🏢 Sector Peer Comparison (${targetSector})</h3>
           <div class="fin-table-wrap">
             <table class="fin-table">
-              <thead><tr><th>कंपनी</th><th>CMP</th><th>M.Cap (Cr)</th><th>QVM</th><th>P/E</th><th>ROE %</th><th>Pledge %</th></tr></thead>
+              <thead><tr><th>Company</th><th>CMP</th><th>M.Cap (Cr)</th><th>QVM</th><th>P/E</th><th>ROE %</th><th>Pledge %</th></tr></thead>
               <tbody>
                 ${peerRows.map(p => `<tr style="background:${p.symbol === symbol ? 'rgba(56,189,248,0.14)' : 'transparent'};cursor:pointer;" onclick="window.renderProResearch('${p.symbol}','${containerId}',window.allStocks || [])"><td><strong>${p.symbol}</strong></td><td>₹${p.cmp}</td><td>${p.mcap ? Number(p.mcap).toLocaleString('en-IN') : '-'}</td><td>${p.dvm}/100</td><td>${p.pe}</td><td>${p.roe}</td><td>${p.pledge}%</td></tr>`).join("")}
               </tbody>
@@ -601,13 +601,13 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
         </div>
       </div>
 
-      <!-- TAB 5: CUSTOM RESEARCH STUDIO -->
+      <!-- TAB 5: CUSTOM RESEARCH NOTE -->
       <div id="${symbol}_tab_custom" style="display:none;flex-direction:column;gap:12px;">
         <div class="fin-block">
-          <h3>✍️ मेरा निजी रिसर्च नोट (${symbol})</h3>
-          <textarea id="${symbol}_custom_note_input" rows="5" placeholder="यहाँ Concall निचोड़, मैनेजमेंट गाइडेंस या टारगेट ज़ोन लिखकर सेव करें...">${savedCustomNote}</textarea>
+          <h3>✍️ My Personal Research Note (${symbol})</h3>
+          <textarea id="${symbol}_custom_note_input" rows="5" placeholder="Write your concall takeaways, management guidance, or target zone here...">${savedCustomNote}</textarea>
           <div style="display:flex;gap:8px;margin-top:8px;">
-            <button type="button" class="btn btn-primary btn-sm" onclick="window.saveCustomResearchNote('${symbol}')">💾 मेरा नोट सेव करें</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="window.saveCustomResearchNote('${symbol}')">💾 Save Note</button>
             <span id="${symbol}_note_status" style="font-size:12px;color:#10b981;align-self:center;"></span>
           </div>
         </div>
@@ -625,7 +625,7 @@ window.openInAppNewsReader = function (nid, symbol) {
   const item = (window.__inAppNewsStore || {})[nid];
   const box = document.getElementById(`${symbol}_inapp_reader`);
   if (!item || !box) return;
-  document.getElementById(`${symbol}_reader_meta`).textContent = `📰 स्रोत: ${item.source} • 📅 ${item.date}`;
+  document.getElementById(`${symbol}_reader_meta`).textContent = `📰 Source: ${item.source} • 📅 ${item.date}`;
   document.getElementById(`${symbol}_reader_title`).textContent = item.title;
   document.getElementById(`${symbol}_reader_body`).textContent = item.summary || item.title;
   const extBtn = document.getElementById(`${symbol}_reader_ext`);
@@ -641,7 +641,7 @@ window.saveCustomResearchNote = function (symbol) {
   const st = document.getElementById(`${symbol}_note_status`);
   if (!inp) return;
   localStorage.setItem(`bharatstock_custom_${symbol}`, inp.value);
-  if (st) { st.textContent = "✅ नोट सेव हो गया!"; setTimeout(() => { st.textContent = ""; }, 3000); }
+  if (st) { st.textContent = "✅ Note saved!"; setTimeout(() => { st.textContent = ""; }, 3000); }
 };
 
 window.switchProTab = function (symbol, tabKey, btnEl) {
@@ -657,7 +657,7 @@ window.speakStockSummary = function () {
   const d = window.__currentResearchData;
   if (!d || !("speechSynthesis" in window)) return;
   window.speechSynthesis.cancel();
-  const utter = new SpeechSynthesisUtterance(`${d.name} का भाव ${d.technicalAnalysis?.cmp || ""} रुपये है। बिक्री की दिशा ${d.salesOutlook?.direction || "स्थिर"} है।`);
-  utter.lang = "hi-IN";
+  const utter = new SpeechSynthesisUtterance(`${d.name} is trading at ${d.technicalAnalysis?.cmp || ""} rupees. Sales outlook is ${d.salesOutlook?.direction || "stable"}.`);
+  utter.lang = "en-IN";
   window.speechSynthesis.speak(utter);
 };
