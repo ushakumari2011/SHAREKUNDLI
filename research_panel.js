@@ -1,7 +1,6 @@
 async function fetchLiveNewsFallback(cleanComp, sym, keywords) {
   try {
-    const searchEntity = sym.length <= 4 ? `"${cleanComp}"` : `("${cleanComp}" OR "${sym}")`;
-    const query = `${searchEntity} ${keywords}`.trim();
+    const query = `"${cleanComp}" ${keywords}`.trim();
     const rssUrl = `https://news.google.com/rss/search?q=${encodeURIComponent(query)}&hl=en-IN&gl=IN&ceid=IN:en`;
     const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`;
     const res = await fetch(apiUrl);
@@ -9,13 +8,16 @@ async function fetchLiveNewsFallback(cleanComp, sym, keywords) {
     const json = await res.json();
     if (json.status !== "ok" || !Array.isArray(json.items)) return [];
 
-    const firstWord = (cleanComp.split(/\s+/)[0] || sym).toLowerCase();
-    const symLow = sym.toLowerCase();
+    const fullCompLow = cleanComp.toLowerCase().trim();
+    const symLow = sym.toLowerCase().trim();
 
     return json.items
       .filter(it => {
-        const words = (it.title || "").toLowerCase().match(/[a-z0-9]+/g) || [];
-        return (firstWord.length >= 2 && words.includes(firstWord)) || (symLow.length >= 3 && words.includes(symLow));
+        const titleLow = (it.title || "").toLowerCase();
+        const cleanedTitle = titleLow.replace(/\b(icici direct|hdfc securities|kotak securities|axis direct|motilal oswal|sharekhan)\b/g, "");
+        const hasExactName = fullCompLow.length >= 3 && cleanedTitle.includes(fullCompLow);
+        const hasSymbol = symLow.length >= 3 && new RegExp(`\\b${symLow}\\b`, "i").test(cleanedTitle);
+        return hasExactName || hasSymbol;
       })
       .slice(0, 4)
       .map(it => ({
@@ -121,6 +123,25 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
   const filings = safeData.nseFilings || [];
   const outlook = safeData.salesOutlook || {};
   const cleanComp = (safeData.name || symbol).replace(/Limited|Ltd\.?/gi, "").trim();
+
+  // सख्त कंपनी न्यूज़ फ़िल्टर (JSON और Live दोनों के लिए)
+  const filterStrictCompanyNews = (items) => {
+    if (!Array.isArray(items) || !items.length) return [];
+    const compLow = cleanComp.toLowerCase().trim();
+    const symLow = symbol.toLowerCase().trim();
+
+    return items.filter(n => {
+      const titleLow = (n.title || "").toLowerCase();
+      const cleanedTitle = titleLow.replace(/\b(icici direct|hdfc securities|kotak securities|axis direct|motilal oswal|sharekhan)\b/g, "");
+      const hasFullName = compLow.length >= 3 && cleanedTitle.includes(compLow);
+      const hasSymbol = symLow.length >= 3 && new RegExp(`\\b${symLow}\\b`, "i").test(cleanedTitle);
+      return hasFullName || hasSymbol;
+    });
+  };
+
+  const cleanFuture = filterStrictCompanyNews(safeData.futurePlans);
+  const cleanFund = filterStrictCompanyNews(safeData.fundHouseCommentary);
+  const cleanNews = filterStrictCompanyNews(safeData.morningNews);
 
   const dvmTotal = liveStock.dvmScore || 55;
   const dScore = liveStock.durabilityScore || 55;
@@ -261,7 +282,6 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
       <tbody>${allMetrics.map(m => `<tr style="border-bottom:1px solid var(--border-color);"><td style="position:sticky;left:0;z-index:1;background:var(--bg-card);text-align:left;padding:8px 14px;font-weight:600;">${m}</td>${periods.map(p => `<td style="padding:8px 14px;">${fmtCellWithGrowth(objData[p]?.[m], null)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   };
 
-  // CLICKABLE NEWS CARDS (दोनों ऑप्शन: अंदर निचोड़ पढ़ें + बाहर असली वेबसाइट पर खोलें)
   const renderInAppNewsCards = (items, sectionPrefix) => {
     if (!items || !items.length) return `<p style="color:var(--text-muted);font-size:12.5px;margin:8px 0;">इस कंपनी के लिए हालिया समाचार सिंक हो रहा है।</p>`;
     return `<div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
@@ -298,13 +318,8 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
   const rVal = Number(sh.public) || 0;
   const savedCustomNote = localStorage.getItem(`bharatstock_custom_${symbol}`) || "";
 
-  const validFutureTitle = (safeData.futurePlans || []).find(fp => {
-    const words = (fp.title || "").toLowerCase().match(/[a-z0-9]+/g) || [];
-    const fw = (cleanComp.split(/\s+/)[0] || symbol).toLowerCase();
-    return words.includes(fw) || words.includes(symbol.toLowerCase());
-  })?.title;
+  const validFutureTitle = cleanFuture[0]?.title;
 
-  // विस्तृत वैल्यूएशन कार्ड ब्लॉक (अब Tab 1 में साफ़-सुथरा दिखेगा)
   const detailedValuationHtml = (() => {
     const r = safeData.ratios || {};
     const sortLatest = (obj) => Object.keys(obj || {}).sort((a, b) => new Date(b) - new Date(a));
@@ -527,7 +542,7 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
         </details>
       </div>
 
-      <!-- TAB 3: DIRECT CONCALL PDFS & CLICKABLE NEWS -->
+      <!-- TAB 3: DIRECT CONCALL PDFS & STRICT COMPANY NEWS -->
       <div id="${symbol}_tab_news" style="display:none;flex-direction:column;gap:12px;">
         <div id="${symbol}_inapp_reader" style="display:none;background:rgba(14,165,233,0.12);border:1px solid #38bdf8;border-radius:10px;padding:14px;">
           <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
@@ -554,9 +569,9 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
             </div>` : `<a href="${exchangeDirectUrl}" target="_blank" rel="noopener" class="btn btn-primary btn-sm" style="margin-top:8px;">📥 ${safeData.exchange || "NSE/BSE"} Direct Announcements &amp; Concall PDFs ↗</a>`}
         </div>
 
-        <div class="fin-block"><h3>🚀 ${cleanComp} का भविष्य का प्लान (Capex &amp; Orders)</h3><div id="${symbol}_future_box">${renderInAppNewsCards(safeData.futurePlans, "fut")}</div></div>
-        <div class="fin-block"><h3>🏦 Forecaster &amp; Analyst Consensus (ब्रोकरेज व फंड हाउस कमेंट्री)</h3><div id="${symbol}_fund_box">${renderInAppNewsCards(safeData.fundHouseCommentary, "fnd")}</div></div>
-        <div class="fin-block"><h3>📰 ${cleanComp} की ताज़ा मार्केट न्यूज़</h3><div id="${symbol}_news_box">${renderInAppNewsCards(safeData.morningNews, "morn")}</div></div>
+        <div class="fin-block"><h3>🚀 ${cleanComp} का भविष्य का प्लान (Capex &amp; Orders)</h3><div id="${symbol}_future_box">${renderInAppNewsCards(cleanFuture, "fut")}</div></div>
+        <div class="fin-block"><h3>🏦 Forecaster &amp; Analyst Consensus (ब्रोकरेज व फंड हाउस कमेंट्री)</h3><div id="${symbol}_fund_box">${renderInAppNewsCards(cleanFund, "fnd")}</div></div>
+        <div class="fin-block"><h3>📰 ${cleanComp} की ताज़ा मार्केट न्यूज़</h3><div id="${symbol}_news_box">${renderInAppNewsCards(cleanNews, "morn")}</div></div>
       </div>
 
       <!-- TAB 4: INVESTORS & SUB-INDUSTRY PEERS -->
@@ -601,9 +616,9 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
     </div>
   `;
 
-  if (!safeData.futurePlans?.length) fetchLiveNewsFallback(cleanComp, symbol, "expansion OR capex OR order").then(items => { const el = document.getElementById(`${symbol}_future_box`); if (el && items.length) el.innerHTML = renderInAppNewsCards(items, "fut"); });
-  if (!safeData.fundHouseCommentary?.length) fetchLiveNewsFallback(cleanComp, symbol, "target price OR brokerage OR mutual fund").then(items => { const el = document.getElementById(`${symbol}_fund_box`); if (el && items.length) el.innerHTML = renderInAppNewsCards(items, "fnd"); });
-  if (!safeData.morningNews?.length) fetchLiveNewsFallback(cleanComp, symbol, "share news OR results").then(items => { const el = document.getElementById(`${symbol}_news_box`); if (el && items.length) el.innerHTML = renderInAppNewsCards(items, "morn"); });
+  if (!cleanFuture.length) fetchLiveNewsFallback(cleanComp, symbol, "expansion OR capex OR order").then(items => { const el = document.getElementById(`${symbol}_future_box`); if (el && items.length) el.innerHTML = renderInAppNewsCards(items, "fut"); });
+  if (!cleanFund.length) fetchLiveNewsFallback(cleanComp, symbol, "target price OR brokerage OR mutual fund").then(items => { const el = document.getElementById(`${symbol}_fund_box`); if (el && items.length) el.innerHTML = renderInAppNewsCards(items, "fnd"); });
+  if (!cleanNews.length) fetchLiveNewsFallback(cleanComp, symbol, "share news OR results").then(items => { const el = document.getElementById(`${symbol}_news_box`); if (el && items.length) el.innerHTML = renderInAppNewsCards(items, "morn"); });
 };
 
 window.openInAppNewsReader = function (nid, symbol) {
