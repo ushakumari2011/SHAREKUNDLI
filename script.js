@@ -219,7 +219,12 @@ async function loadStocksData() {
     if (state.scanned || state.showAll) {
       applyFilters();
     } else {
-      renderTable([]);
+      state.scanned = true;
+      state.sortKey = "marketCap";
+      state.sortDir = "desc";
+      const top20 = [...allStocks].sort((a, b) => (b.marketCap || 0) - (a.marketCap || 0)).slice(0, 20);
+      lastFilteredRows = top20;
+      renderTable(top20);
     }
   } catch (err) {
     badge.textContent = "● Data Load Error";
@@ -904,17 +909,38 @@ document.addEventListener("DOMContentLoaded", () => {
     renderTable([]);
   });
 
-  document.querySelectorAll(".presets-bar .chip[data-preset]").forEach((btn) => {
+  
+ document.querySelectorAll(".presets-bar .chip[data-preset]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const key = btn.getAttribute("data-preset");
       document.querySelectorAll(".presets-bar .chip").forEach((c) => c.classList.remove("active"));
       if (state.activePreset === key) {
         state.activePreset = null;
         state.rules = [];
+        runScan();
       } else {
         state.activePreset = key;
-        state.rules = PRESETS[key].map((r) => ({ ...r }));
         btn.classList.add("active");
+        if (key === "special_picks") {
+          state.rules = [];
+          const specials = allStocks.filter((s) => SPECIAL_PICKS_SYMBOLS.includes(s.symbol));
+          state.scanned = true;
+          lastFilteredRows = specials;
+          renderTable(specials);
+        } else if (key === "best_results_20") {
+          state.rules = PRESETS[key].map((r) => ({ ...r }));
+          state.scanned = true;
+          state.sortKey = "roe";
+          state.sortDir = "desc";
+          applyFilters();
+          const top20 = lastFilteredRows.slice(0, 20);
+          lastFilteredRows = top20;
+          renderTable(top20);
+        } else {
+          state.rules = (PRESETS[key] || []).map((r) => ({ ...r }));
+          renderRules();
+          runScan();
+        }
       }
       renderRules();
     });
