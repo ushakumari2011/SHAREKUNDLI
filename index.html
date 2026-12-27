@@ -5,26 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SHAREKUNDLI — Free Indian Stock Screener (NSE &amp; BSE) | QVM Score &amp; Zero-Pledge Stocks</title>
   <link rel="canonical" href="https://sharekundli.com/" />
-<script>if(window.location.pathname.endsWith('/index.html')) history.replaceState(null,'','/');</script>
+  <script>if(window.location.pathname.endsWith('/index.html')) history.replaceState(null,'','/');</script>
   <link rel="icon" type="image/png" href="logo.png">
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#0f172a" />
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7797746259098513"
-     crossorigin="anonymous"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7797746259098513" crossorigin="anonymous"></script>
+
   <!-- Primary SEO Meta Tags -->
   <meta name="description" content="SHAREKUNDLI is a free Indian stock screener for NSE & BSE stocks. Screen 5,499+ companies by QVM Score, Zero Promoter Pledge, P/E Ratio, ROE, RSI Oversold, 20/50/200 EMA, and Quarterly Financials." />
   <meta name="keywords" content="stock screener, Indian stock screener, free stock screener India, NSE stock screener, BSE stock screener, screener.in alternative, zero pledge stocks, QVM score stocks, fundamental stock screener, technical stock screener, ShareKundli" />
   <meta name="author" content="ShareKundli" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
 
-  <!-- Open Graph / WhatsApp / Social Preview -->
+  <!-- Open Graph / Social Preview -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://sharekundli.com/" />
   <meta property="og:title" content="SHAREKUNDLI — Free Indian Stock Screener for NSE & BSE" />
   <meta property="og:description" content="Analyze 5,499+ NSE & BSE stocks with QVM Scores, Zero-Pledge Gems, Candlestick Patterns, RSI, EMA & Quarterly Financials." />
   <meta property="og:site_name" content="SHAREKUNDLI" />
 
-  <!-- Google Rich Snippet Schema (WebApplication) -->
+  <!-- Google Rich Snippet Schema -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -33,24 +36,22 @@
     "url": "https://sharekundli.com/",
     "applicationCategory": "FinanceApplication",
     "operatingSystem": "Web, Android, iOS, Windows",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "INR"
-    },
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
     "description": "Free institutional-grade NSE and BSE stock screener with QVM Score, Zero-Pledge filter, RSI, Moving Averages (20/50/200 EMA), Sector Heatmap, and Quarterly financial analysis."
   }
   </script>
   <script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
+
   <style>
     :root, [data-theme="dark"] {
-      --bg-body: #090e1a;
-      --bg-card: #111827;
+      --bg-body: #070b14;
+      --bg-card: #0f172a;
+      --bg-card-elevated: #131c31;
       --bg-input: #1e293b;
       --bg-hover: rgba(56, 189, 248, 0.08);
-      --border-color: #1f2937;
+      --border-color: #1e293b;
       --border-strong: #334155;
-      --text-main: #f1f5f9;
+      --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --accent: #38bdf8;
       --accent-green: #10b981;
@@ -58,9 +59,10 @@
       --accent-amber: #f59e0b;
     }
     [data-theme="light"] {
-      --bg-body: #f1f5f9;
+      --bg-body: #f4f6f9;
       --bg-card: #ffffff;
-      --bg-input: #f8fafc;
+      --bg-card-elevated: #f8fafc;
+      --bg-input: #f1f5f9;
       --bg-hover: rgba(2, 132, 199, 0.06);
       --border-color: #e2e8f0;
       --border-strong: #cbd5e1;
@@ -74,6 +76,7 @@
     [data-theme="bw"] {
       --bg-body: #000000;
       --bg-card: #0a0a0a;
+      --bg-card-elevated: #121212;
       --bg-input: #171717;
       --bg-hover: #262626;
       --border-color: #262626;
@@ -86,10 +89,11 @@
       --accent-amber: #d4d4d4;
     }
     [data-theme="colorful"] {
-      --bg-body: #130924;
-      --bg-card: #1e1138;
+      --bg-body: #110722;
+      --bg-card: #1b0e33;
+      --bg-card-elevated: #231242;
       --bg-input: #2b184f;
-      --bg-hover: rgba(168, 85, 247, 0.14);
+      --bg-hover: rgba(192, 132, 252, 0.14);
       --border-color: #3b216b;
       --border-strong: #6d28d9;
       --text-main: #f5f3ff;
@@ -103,33 +107,32 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background: var(--bg-body);
       color: var(--text-main);
-      line-height: 1.45;
+      line-height: 1.5;
+      letter-spacing: -0.01em;
     }
+
+    /* TOPBAR */
     .topbar {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      padding: 14px 22px;
+      padding: 12px 24px;
       background: var(--bg-card);
       border-bottom: 1px solid var(--border-color);
       position: sticky;
       top: 0;
       z-index: 40;
+      backdrop-filter: blur(10px);
     }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .brand-logo {
-      width: 38px; height: 38px; border-radius: 10px;
-      background: linear-gradient(135deg, #0ea5e9, #10b981);
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 800; font-size: 18px; color: #0f172a;
-    }
-    .brand h1 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.3px; }
-    .brand small { display: block; font-size: 11.5px; color: var(--text-muted); }
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: inherit; }
+    .brand-logo { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent); }
+    .brand h1 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.4px; }
+    .brand small { display: block; font-size: 11px; color: var(--text-muted); }
 
     .top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .badge-live {
@@ -137,46 +140,151 @@
       border: 1px solid rgba(16, 185, 129, 0.35);
       color: var(--accent-green);
       padding: 5px 11px;
-      border-radius: 20px;
+      border-radius: 999px;
       font-size: 12px;
       font-weight: 600;
     }
+
+    /* CLEAN NAV TABS */
     .nav-tabs {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      padding: 10px 22px;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 20px;
       background: var(--bg-card);
       border-bottom: 1px solid var(--border-color);
     }
     .nav-tab {
-      background: var(--bg-input);
-      color: var(--text-main);
-      border: 1px solid var(--border-color);
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid transparent;
       padding: 7px 14px;
-      border-radius: 8px;
+      border-radius: 999px;
       font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
-      transition: 0.18s;
+      transition: all 0.18s ease;
     }
+    .nav-tab:hover { color: var(--text-main); background: var(--bg-input); }
     .nav-tab.active {
       background: var(--accent);
-      color: #090e1a;
-      border-color: var(--accent);
+      color: #070b14;
       font-weight: 700;
     }
 
-    .container { max-width: 1440px; margin: 16px auto; padding: 0 18px; }
-    .panel-card {
+    .container { max-width: 1320px; margin: 22px auto; padding: 0 18px; }
+
+    /* MODERN HERO SECTION */
+    .hero-box {
+      text-align: center;
+      padding: 36px 20px 28px;
+      margin-bottom: 20px;
+      background: radial-gradient(circle at top center, rgba(56, 189, 248, 0.12), transparent 68%), var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+    }
+    .hero-title {
+      margin: 0 0 8px;
+      font-size: clamp(22px, 3vw, 32px);
+      font-weight: 800;
+      letter-spacing: -0.6px;
+    }
+    .hero-subtitle {
+      margin: 0 auto 20px;
+      max-width: 620px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .hero-search-wrap {
+      max-width: 640px;
+      margin: 0 auto;
+      position: relative;
+    }
+    #search-input {
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-input);
+      color: var(--text-main);
+      font-size: 14.5px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    #search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+    }
+
+    /* SMART SCAN PILLS */
+    .presets-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin: 20px auto 0;
+      max-width: 980px;
+    }
+    .chip {
+      background: var(--bg-card-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border-strong);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .chip:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+      color: var(--accent);
+    }
+    .chip.active {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* COLLAPSIBLE ADVANCED FILTER DRAWER */
+    .adv-filter-box {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
       border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
+      overflow: hidden;
     }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-    label { display: block; font-size: 11px; font-weight: 700; color: var(--text-muted); margin-bottom: 5px; text-transform: uppercase; }
+    .adv-filter-box > summary {
+      cursor: pointer;
+      padding: 13px 20px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--accent);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(56, 189, 248, 0.05);
+    }
+    .adv-filter-box > summary::-webkit-details-marker { display: none; }
+    .adv-filter-content {
+      padding: 18px 20px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .panel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-bottom: 14px; }
+    label { display: block; font-size: 11px; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.4px; }
     input, select, textarea {
       width: 100%;
       padding: 9px 12px;
@@ -189,29 +297,12 @@
     }
     input:focus, select:focus { border-color: var(--accent); }
 
-    .presets-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin: 12px 0; }
-    .chip {
-      background: var(--bg-input);
-      color: var(--text-main);
-      border: 1px solid var(--border-strong);
-      padding: 5px 11px;
-      border-radius: 18px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .chip.active, .chip:hover {
-      border-color: var(--accent);
-      background: rgba(56, 189, 248, 0.16);
-      color: var(--accent);
-    }
-
     .rule-builder {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       align-items: center;
-      padding-top: 10px;
+      padding-top: 14px;
       border-top: 1px dashed var(--border-strong);
     }
     .rule-builder select, .rule-builder input { width: auto; min-width: 130px; }
@@ -220,21 +311,23 @@
       padding: 8px 14px;
       border-radius: 8px;
       border: 1px solid transparent;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 5px;
       text-decoration: none;
+      transition: opacity 0.15s;
     }
-    .btn-sm { padding: 5px 10px; font-size: 12px; }
+    .btn:hover { opacity: 0.92; }
+    .btn-sm { padding: 6px 11px; font-size: 12px; }
     .btn-primary { background: #10b981; color: #06281e; }
     .btn-secondary { background: var(--bg-input); color: var(--text-main); border-color: var(--border-strong); }
     .btn-accent { background: #0284c7; color: #ffffff; }
     .btn-danger { background: rgba(239, 68, 68, 0.16); color: #f87171; border-color: rgba(239, 68, 68, 0.4); }
 
-    .active-rules { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .active-rules { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
     .rule-tag {
       background: rgba(56, 189, 248, 0.14);
       border: 1px solid rgba(56, 189, 248, 0.35);
@@ -249,19 +342,29 @@
     }
     .rule-tag button { background: none; border: none; color: #f87171; cursor: pointer; font-weight: 800; }
 
+    /* CLEAN SPACIOUS TABLE */
     .table-toolbar {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
-    .table-wrap { overflow-x: auto; border: 1px solid var(--border-color); border-radius: 10px; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border-color); border-radius: 12px; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; white-space: nowrap; }
-    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border-color); text-align: left; }
-    th { background: var(--bg-input); color: var(--text-muted); font-size: 11.5px; cursor: pointer; user-select: none; }
+    th, td { padding: 12px 14px; border-bottom: 1px solid var(--border-color); text-align: left; }
+    th {
+      background: var(--bg-input);
+      color: var(--text-muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      user-select: none;
+    }
     th:hover { color: var(--accent); }
+    tbody tr { transition: background 0.12s; }
     tbody tr:hover { background: var(--bg-hover); }
 
     .chg-pill { padding: 3px 8px; border-radius: 6px; font-weight: 700; font-size: 12px; }
@@ -271,40 +374,29 @@
     .pat-bullish { background: rgba(16, 185, 129, 0.16); color: #10b981; }
     .pat-bearish { background: rgba(239, 68, 68, 0.16); color: #ef4444; }
     .pat-neutral { background: rgba(148, 163, 184, 0.14); color: var(--text-muted); }
-
     .dvm-pill { font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 6px; }
     .btn-mini-chart {
       background: rgba(56, 189, 248, 0.15);
       color: var(--accent);
       border: 1px solid rgba(56, 189, 248, 0.35);
-      padding: 4px 9px;
+      padding: 5px 10px;
       border-radius: 6px;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
 
-    /* Heatmap Grid */
-    .heatmap-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
-      gap: 10px;
-    }
-    .heat-tile {
-      padding: 14px;
-      border-radius: 10px;
-      cursor: pointer;
-      border: 1px solid rgba(255,255,255,0.1);
-      transition: transform 0.15s;
-    }
+    /* HEATMAP */
+    .heatmap-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 12px; }
+    .heat-tile { padding: 15px; border-radius: 12px; cursor: pointer; border: 1px solid rgba(255,255,255,0.08); transition: transform 0.15s; }
     .heat-tile:hover { transform: translateY(-2px); }
 
-    /* Modal & Command Palette */
+    /* MODAL */
     .modal-backdrop {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.82);
+      background: rgba(2, 6, 23, 0.84);
       z-index: 100;
       justify-content: center;
       align-items: flex-start;
@@ -314,10 +406,10 @@
     .modal-box {
       background: var(--bg-card);
       border: 1px solid var(--border-strong);
-      border-radius: 14px;
+      border-radius: 16px;
       width: 100%;
       max-width: 1140px;
-      padding: 20px;
+      padding: 22px;
       margin: auto;
     }
     .modal-header {
@@ -330,191 +422,188 @@
       padding-bottom: 12px;
       margin-bottom: 14px;
     }
-    .modal-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
-      gap: 10px;
-      margin-top: 14px;
-    }
-    .stat-card {
-      background: var(--bg-input);
-      border: 1px solid var(--border-color);
-      border-radius: 9px;
-      padding: 10px 12px;
-    }
+    .modal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 10px; margin-top: 14px; }
+    .stat-card { background: var(--bg-input); border: 1px solid var(--border-color); border-radius: 10px; padding: 11px 13px; }
     .stat-label { font-size: 10.5px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; }
     .stat-val { font-size: 15px; font-weight: 800; margin-top: 3px; }
-    .fin-block {
-      background: var(--bg-input);
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
-      padding: 14px;
-    }
-    .fin-block h3 { margin: 0 0 8px 0; font-size: 14.5px; color: var(--accent); }
-    .fin-summary { font-size: 12.5px; color: var(--text-main); line-height: 1.55; }
+    .fin-block { background: var(--bg-input); border: 1px solid var(--border-color); border-radius: 10px; padding: 14px; }
+    .fin-block h3 { margin: 0 0 8px; font-size: 14.5px; color: var(--accent); }
     .fin-table-wrap { overflow-x: auto; }
     .fin-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
     .fin-table th, .fin-table td { padding: 8px 10px; border-bottom: 1px solid var(--border-color); }
 
     footer {
       text-align: center;
-      padding: 22px;
+      padding: 24px 16px;
+      font-size: 13px;
       color: var(--text-muted);
-      font-size: 12px;
+      background: var(--bg-card);
       border-top: 1px solid var(--border-color);
-      margin-top: 28px;
+      margin-top: 36px;
     }
   </style>
 </head>
 <body>
 
-  <!-- TOP HEADER -->
+  <!-- CLEAN TOP HEADER -->
   <header class="topbar">
-    <div class="brand">
-      <img src="logo.png" alt="SHAREKUNDLI Logo" class="brand-logo" style="object-fit: cover; padding: 0; border-radius: 50%; background: transparent;">
+    <a href="index.html" class="brand">
+      <img src="logo.png" alt="SHAREKUNDLI Logo" class="brand-logo">
       <div>
-        <h1>SHAREKUNDLI <span style="font-size:11px;background:#38bdf8;color:#090e1a;padding:2px 7px;border-radius:6px;vertical-align:middle;">PRO 360°</span></h1>
-        <small>NSE &amp; BSE Institutional Screener • QVM Scores • Zero-Pledge • Quarterly Financials</small>
+        <h1>SHAREKUNDLI <span style="font-size:10px;background:#38bdf8;color:#070b14;padding:2px 7px;border-radius:999px;vertical-align:middle;font-weight:800;">PRO</span></h1>
+        <small>Indian Stock Screener • NSE &amp; BSE</small>
       </div>
-    </div>
+    </a>
     <div class="top-actions">
-      <button type="button" class="btn btn-secondary btn-sm" onclick="window.openCommandPalette()">🔍 Quick Search (Ctrl+K)</button>
-      <span id="status-badge" class="badge-live">● Loading NSE &amp; BSE...</span>
+      <button type="button" class="btn btn-secondary btn-sm" onclick="window.openCommandPalette()">🔍 Quick Find (Ctrl+K)</button>
+      <span id="status-badge" class="badge-live">● Loading...</span>
       <select id="theme-select" style="width:auto;padding:5px 10px;font-size:12px;">
-        <option value="dark">🌙 Dark Pro</option>
-        <option value="light">☀️ White (Light)</option>
-        <option value="bw">⚫ High Contrast B&amp;W</option>
-        <option value="colorful">🟣 Royal Violet</option>
+        <option value="dark">🌙 Dark</option>
+        <option value="light">☀️ Light</option>
+        <option value="bw">⚫ B&amp;W</option>
+        <option value="colorful">🟣 Violet</option>
       </select>
     </div>
   </header>
 
-  <!-- INSTITUTIONAL MODULE TABS -->
+  <!-- STEP-BY-STEP MODULE NAVIGATION -->
   <nav class="nav-tabs">
-    <button type="button" class="nav-tab active" data-view="screener" onclick="window.switchMainView('screener', this)">🔎 Multi-Condition Screener</button>
-    <button type="button" class="nav-tab" data-view="heatmap" onclick="window.switchMainView('heatmap', this)">🗺️ Sector &amp; Market Heatmap</button>
-    <button type="button" class="nav-tab" data-view="watchlist" onclick="window.switchMainView('watchlist', this)">⭐ My Watchlist &amp; Portfolio (<span id="wl-count">0</span>)</button>
-    <button type="button" class="nav-tab" data-view="compare" onclick="window.switchMainView('compare', this)">⚖️ Head-to-Head Compare (<span id="cmp-count">0</span>)</button>
-    <button type="button" class="nav-tab" data-view="superstars" onclick="window.switchMainView('superstars', this)">🏆 QVM Toppers &amp; Zero-Pledge Gems</button>
+    <button type="button" class="nav-tab active" data-view="screener" onclick="window.switchMainView('screener', this)">🔎 Screener</button>
+    <button type="button" class="nav-tab" data-view="heatmap" onclick="window.switchMainView('heatmap', this)">🗺️ Sector Heatmap</button>
+    <button type="button" class="nav-tab" data-view="watchlist" onclick="window.switchMainView('watchlist', this)">⭐ Watchlist (<span id="wl-count">0</span>)</button>
+    <button type="button" class="nav-tab" data-view="compare" onclick="window.switchMainView('compare', this)">⚖️ Compare (<span id="cmp-count">0</span>)</button>
+    <button type="button" class="nav-tab" data-view="superstars" onclick="window.switchMainView('superstars', this)">🏆 QVM Toppers</button>
+    <a href="blog-promoter-pledge.html" class="nav-tab" style="text-decoration:none;">📚 Learn / Blog</a>
   </nav>
 
   <main class="container">
 
-    <!-- VIEW 1: SCREENER VIEW -->
+    <!-- VIEW 1: CLEAN SCREENER HOME -->
     <section id="view-screener">
-      <div class="panel-card">
-        <div class="grid-3">
-          <div>
-            <label>Stock / Company / BSE Code Search</label>
-            <input type="text" id="search-input" placeholder="नाम, NSE Symbol या BSE Code लिखें (जैसे RELIANCE, 500325)..." />
-          </div>
-          <div>
-            <label>Sector / Industry</label>
-            <select id="sector-filter"><option value="ALL">All Sectors</option></select>
-          </div>
-          <div>
-            <label>Candlestick &amp; Technical Pattern</label>
-            <select id="pattern-filter">
-              <option value="ALL">All Patterns</option>
-              <option value="ANY_BULLISH">▲ All Bullish Patterns</option>
-              <option value="ANY_BEARISH">▼ All Bearish Patterns</option>
-              <option value="Morning Star">Morning Star (Bullish)</option>
-              <option value="Bullish Engulfing">Bullish Engulfing</option>
-              <option value="Hammer">Hammer (Bullish)</option>
-              <option value="Piercing Line">Piercing Line (Bullish)</option>
-              <option value="Evening Star">Evening Star (Bearish)</option>
-              <option value="Bearish Engulfing">Bearish Engulfing</option>
-              <option value="Shooting Star">Shooting Star (Bearish)</option>
-              <option value="Dark Cloud Cover">Dark Cloud Cover</option>
-              <option value="Doji">Doji (Reversal Watch)</option>
-            </select>
-          </div>
+
+      <!-- HERO SEARCH + SMART SCANS -->
+      <div class="hero-box">
+        <h2 class="hero-title">भारतीय शेयरों की पूरी कुंडली, एक क्लिक में</h2>
+        <p class="hero-subtitle">5,499+ NSE &amp; BSE कंपनियों का QVM स्कोर, Zero Promoter Pledge, तिमाही नतीजे और तकनीकी चार्ट आसानी से जाँचें।</p>
+        <div class="hero-search-wrap">
+          <input type="text" id="search-input" placeholder="🔍 कंपनी का नाम, NSE Symbol या BSE Code खोजें (जैसे RELIANCE, TCS, 500325)..." />
         </div>
 
-        <!-- QUICK SCANS (SCREENER + TRENDLYNE + CHARTINK PRESETS) -->
+        <!-- 1-CLICK SMART SCANS -->
         <div class="presets-bar">
-          <span style="font-size:12px;font-weight:700;color:var(--accent);">⚡ Smart Scans:</span>
-          <button type="button" class="chip" data-preset="zero_pledge_quality">🛡️ Zero Pledge &amp; High ROE</button>
-          <button type="button" class="chip" data-preset="dvm_champions">🏆 High QVM Score (&gt;65)</button>
-          <button type="button" class="chip" data-preset="bullish_ema">📈 Above 20/50/200 EMA</button>
-          <button type="button" class="chip" data-preset="weekly_breakout">🔥 Weekly + Daily Momentum</button>
-          <button type="button" class="chip" data-preset="rsi_oversold">💎 RSI Oversold (&lt;35)</button>
-          <button type="button" class="chip" data-preset="volume_breakout">🚀 Volume Breakout (&gt;1.5x)</button>
-          <button type="button" class="chip" data-preset="value_graham">💰 Low P/E &amp; Low Debt</button>
           <button type="button" class="chip" data-preset="special_picks">⭐ Special Picks</button>
-        <button type="button" class="chip" data-preset="turnaround_story">🔄 Turnaround Story</button>
-        <button type="button" class="chip" data-preset="mauka_stocks">🎯 मौका स्टॉक</button>
-        <button type="button" class="chip" data-preset="breakout_stocks">🚀 Breakout Stocks</button>
-        <button type="button" class="chip" data-preset="best_results_20">🏆 Top 20 Results</button>
+          <button type="button" class="chip" data-preset="mauka_stocks">🎯 मौका स्टॉक</button>
+          <button type="button" class="chip" data-preset="turnaround_story">🔄 Turnaround Story</button>
+          <button type="button" class="chip" data-preset="breakout_stocks">🚀 Breakout Stocks</button>
+          <button type="button" class="chip" data-preset="best_results_20">🏆 Top 20 Results</button>
+          <button type="button" class="chip" data-preset="zero_pledge_quality">🛡️ Zero Pledge &amp; High ROE</button>
+          <button type="button" class="chip" data-preset="dvm_champions">💎 High QVM (&gt;65)</button>
+          <button type="button" class="chip" data-preset="bullish_ema">📈 Above 20/50/200 EMA</button>
+          <button type="button" class="chip" data-preset="rsi_oversold">📉 RSI Oversold (&lt;35)</button>
+          <button type="button" class="chip" data-preset="volume_breakout">🔥 Volume Breakout</button>
+          <button type="button" class="chip" data-preset="value_graham">💰 Low P/E &amp; Low Debt</button>
+          <button type="button" class="chip" data-preset="weekly_breakout">⚡ Weekly Momentum</button>
         </div>
-
-        <!-- CHARTINK-STYLE AND/OR + FIELD-TO-FIELD RULE BUILDER -->
-        <form id="rule-form" class="rule-builder">
-          <select id="rule-logic" title="Match ALL (AND) or ANY (OR)">
-            <option value="AND">Match ALL (AND)</option>
-            <option value="OR">Match ANY (OR)</option>
-          </select>
-
-          <select id="rule-field">
-            <option value="cmp">Price (CMP)</option>
-            <option value="promoterPledge">Promoter Pledge %</option>
-            <option value="dvmScore">QVM Total Score (0-100)</option>
-            <option value="durabilityScore">Durability Score</option>
-            <option value="valuationScore">Valuation Score</option>
-            <option value="momentumScore">Momentum Score</option>
-            <option value="pe">P/E Ratio</option>
-            <option value="peg">PEG Ratio</option>
-            <option value="roe">ROE %</option>
-            <option value="roce">ROCE %</option>
-            <option value="debtToEquity">Debt / Equity</option>
-            <option value="piotroski">Piotroski F-Score (0-9)</option>
-            <option value="rsi">Daily RSI (14)</option>
-            <option value="weeklyRsi">Weekly RSI (14)</option>
-            <option value="ema20">20 EMA</option>
-            <option value="ema50">50 EMA</option>
-            <option value="ema200">200 EMA</option>
-            <option value="volRatio">Volume Ratio (Vol/Avg)</option>
-            <option value="marketCap">Market Cap (Cr)</option>
-          </select>
-
-          <select id="rule-op">
-            <option value=">">&gt; (Greater than)</option>
-            <option value=">=">&gt;= (Greater or Equal)</option>
-            <option value="<">&lt; (Less than)</option>
-            <option value="<=">&lt;= (Less or Equal)</option>
-            <option value="==">== (Equal to)</option>
-          </select>
-
-          <select id="rule-target-type" onchange="window.toggleRuleTargetInput()">
-            <option value="value">Number Value</option>
-            <option value="field">Compare Field (Chartink)</option>
-          </select>
-
-          <input type="number" step="any" id="rule-val" placeholder="मान लिखें (जैसे 0 या 50)" />
-
-          <select id="rule-target-field" style="display:none;">
-            <option value="ema20">20 EMA</option>
-            <option value="ema50">50 EMA</option>
-            <option value="ema200">200 EMA</option>
-            <option value="weeklyEma20">Weekly 20 EMA</option>
-            <option value="cmp">Price (CMP)</option>
-          </select>
-
-          <button type="submit" class="btn btn-secondary">+ Add Rule</button>
-
-          <div style="margin-left:auto;display:flex;flex-wrap:wrap;gap:8px;">
-            <button type="button" id="btn-save-scan" class="btn btn-secondary">💾 Save Scan</button>
-            <button type="button" id="btn-run-scan" class="btn btn-primary">🔍 Run Scan / Search</button>
-            <button type="button" id="btn-show-all" class="btn btn-accent">📋 Show All Stocks</button>
-            <button type="button" id="btn-clear" class="btn btn-danger">↺ Reset</button>
-          </div>
-        </form>
-
-        <div id="active-rules" class="active-rules"></div>
-        <div id="saved-scans-bar" class="presets-bar" style="margin-top:8px;"></div>
       </div>
 
-      <!-- RESULTS TABLE -->
+      <!-- COLLAPSIBLE ADVANCE SCREENER (क्लिक करने पर ही खुलेगा) -->
+      <details class="adv-filter-box">
+        <summary>
+          <span>⚙️ Advance Custom Screener &amp; Rule Builder (Sector, Pattern, AND/OR Rules)</span>
+          <span style="font-size:11.5px;color:var(--text-muted);">क्लिक करके खोलें / बंद करें ▾</span>
+        </summary>
+        <div class="adv-filter-content">
+          <div class="grid-2">
+            <div>
+              <label>Sector / Industry</label>
+              <select id="sector-filter"><option value="ALL">All Sectors</option></select>
+            </div>
+            <div>
+              <label>Candlestick &amp; Technical Pattern</label>
+              <select id="pattern-filter">
+                <option value="ALL">All Patterns</option>
+                <option value="ANY_BULLISH">▲ All Bullish Patterns</option>
+                <option value="ANY_BEARISH">▼ All Bearish Patterns</option>
+                <option value="Morning Star">Morning Star (Bullish)</option>
+                <option value="Bullish Engulfing">Bullish Engulfing</option>
+                <option value="Hammer">Hammer (Bullish)</option>
+                <option value="Piercing Line">Piercing Line (Bullish)</option>
+                <option value="Evening Star">Evening Star (Bearish)</option>
+                <option value="Bearish Engulfing">Bearish Engulfing</option>
+                <option value="Shooting Star">Shooting Star (Bearish)</option>
+                <option value="Dark Cloud Cover">Dark Cloud Cover</option>
+                <option value="Doji">Doji (Reversal Watch)</option>
+              </select>
+            </div>
+          </div>
+
+          <form id="rule-form" class="rule-builder">
+            <select id="rule-logic" title="Match ALL (AND) or ANY (OR)">
+              <option value="AND">Match ALL (AND)</option>
+              <option value="OR">Match ANY (OR)</option>
+            </select>
+
+            <select id="rule-field">
+              <option value="cmp">Price (CMP)</option>
+              <option value="promoterPledge">Promoter Pledge %</option>
+              <option value="dvmScore">QVM Total Score (0-100)</option>
+              <option value="durabilityScore">Durability Score</option>
+              <option value="valuationScore">Valuation Score</option>
+              <option value="momentumScore">Momentum Score</option>
+              <option value="pe">P/E Ratio</option>
+              <option value="peg">PEG Ratio</option>
+              <option value="roe">ROE %</option>
+              <option value="roce">ROCE %</option>
+              <option value="debtToEquity">Debt / Equity</option>
+              <option value="piotroski">Piotroski F-Score (0-9)</option>
+              <option value="rsi">Daily RSI (14)</option>
+              <option value="weeklyRsi">Weekly RSI (14)</option>
+              <option value="ema20">20 EMA</option>
+              <option value="ema50">50 EMA</option>
+              <option value="ema200">200 EMA</option>
+              <option value="volRatio">Volume Ratio (Vol/Avg)</option>
+              <option value="marketCap">Market Cap (Cr)</option>
+            </select>
+
+            <select id="rule-op">
+              <option value=">">&gt;</option>
+              <option value=">=">&gt;=</option>
+              <option value="<">&lt;</option>
+              <option value="<=">&lt;=</option>
+              <option value="==">==</option>
+            </select>
+
+            <select id="rule-target-type" onchange="window.toggleRuleTargetInput()">
+              <option value="value">Number</option>
+              <option value="field">Compare Field</option>
+            </select>
+
+            <input type="number" step="any" id="rule-val" placeholder="मान (जैसे 0 या 50)" />
+
+            <select id="rule-target-field" style="display:none;">
+              <option value="ema20">20 EMA</option>
+              <option value="ema50">50 EMA</option>
+              <option value="ema200">200 EMA</option>
+              <option value="weeklyEma20">Weekly 20 EMA</option>
+              <option value="cmp">Price (CMP)</option>
+            </select>
+
+            <button type="submit" class="btn btn-secondary">+ Add Rule</button>
+
+            <div style="margin-left:auto;display:flex;flex-wrap:wrap;gap:8px;">
+              <button type="button" id="btn-save-scan" class="btn btn-secondary">💾 Save Scan</button>
+              <button type="button" id="btn-run-scan" class="btn btn-primary">🔍 Run Scan</button>
+              <button type="button" id="btn-show-all" class="btn btn-accent">📋 Show All</button>
+              <button type="button" id="btn-clear" class="btn btn-danger">↺ Reset</button>
+            </div>
+          </form>
+
+          <div id="active-rules" class="active-rules"></div>
+          <div id="saved-scans-bar" class="presets-bar" style="justify-content:flex-start;margin-top:10px;"></div>
+        </div>
+      </details>
+
+      <!-- CLEAN RESULTS TABLE -->
       <div class="panel-card">
         <div class="table-toolbar">
           <div>
@@ -522,12 +611,12 @@
             <span id="active-filter-summary" style="font-size:12px;color:var(--text-muted);margin-left:8px;"></span>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-            <select id="exchange-quick-filter" style="width:auto;padding:5px 10px;font-size:12px;" onchange="applyFilters()">
-              <option value="ALL">🏛️ All (NSE + BSE)</option>
+            <select id="exchange-quick-filter" style="width:auto;padding:6px 10px;font-size:12px;" onchange="applyFilters()">
+              <option value="ALL">All (NSE + BSE)</option>
               <option value="NSE">NSE Listed</option>
               <option value="BSE">BSE Only</option>
             </select>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="window.exportFilteredCSV()">📥 Export Excel / CSV</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="window.exportFilteredCSV()">📥 Export CSV</button>
           </div>
         </div>
 
@@ -559,32 +648,30 @@
     <!-- VIEW 2: SECTOR HEATMAP -->
     <section id="view-heatmap" style="display:none;">
       <div class="panel-card">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-          <div>
-            <h2 style="margin:0;font-size:16px;">🗺️ Sector &amp; Market Performance Heatmap</h2>
-            <small style="color:var(--text-muted);">किसी भी सेक्टर बॉक्स पर क्लिक करके सीधे उस सेक्टर के सभी स्टॉक्स स्कैन करें</small>
-          </div>
+        <div style="margin-bottom:14px;">
+          <h2 style="margin:0;font-size:17px;">🗺️ Sector &amp; Market Performance Heatmap</h2>
+          <small style="color:var(--text-muted);">किसी भी सेक्टर बॉक्स पर क्लिक करके सीधे उस सेक्टर के सभी स्टॉक्स स्कैन करें</small>
         </div>
         <div id="heatmap-container" class="heatmap-grid"></div>
       </div>
     </section>
 
-    <!-- VIEW 3: MY WATCHLIST & PORTFOLIO TRACKER -->
+    <!-- VIEW 3: MY WATCHLIST -->
     <section id="view-watchlist" style="display:none;">
       <div class="panel-card">
-        <h2 style="margin:0 0 10px 0;font-size:16px;">⭐ My Watchlist &amp; Personal Portfolio Tracker</h2>
-        <p style="font-size:12.5px;color:var(--text-muted);margin-bottom:12px;">मुख्य टेबल में किसी भी स्टॉक के आगे <b>☆</b> दबाकर उसे अपनी वॉचलिस्ट में जोड़ें और अपना Buy Price व Quantity डालकर लाइव मुनाफ़ा/नुकसान ट्रैक करें।</p>
+        <h2 style="margin:0 0 8px;font-size:17px;">⭐ My Watchlist &amp; Personal Portfolio Tracker</h2>
+        <p style="font-size:13px;color:var(--text-muted);margin-bottom:14px;">मुख्य टेबल में किसी भी स्टॉक के आगे <b>☆</b> दबाकर उसे अपनी वॉचलिस्ट में जोड़ें और Buy Price व Quantity डालकर लाइव मुनाफ़ा/नुकसान ट्रैक करें।</p>
         <div id="watchlist-container"></div>
       </div>
     </section>
 
-    <!-- VIEW 4: HEAD-TO-HEAD COMPARISON -->
+    <!-- VIEW 4: COMPARE -->
     <section id="view-compare" style="display:none;">
       <div class="panel-card">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
           <div>
-            <h2 style="margin:0;font-size:16px;">⚖️ Head-to-Head Stock Comparison (2 से 4 कंपनियों की सीधी तुलना)</h2>
-            <small style="color:var(--text-muted);">टेबल में <b>⚖️</b> आइकन दबाकर किन्हीं भी 4 कंपनियों को तुलना के लिए चुनें</small>
+            <h2 style="margin:0;font-size:17px;">⚖️ Head-to-Head Stock Comparison</h2>
+            <small style="color:var(--text-muted);">टेबल में <b>⚖️</b> आइकन दबाकर किन्हीं भी 4 कंपनियों की सीधी तुलना करें</small>
           </div>
           <button type="button" class="btn btn-danger btn-sm" onclick="window.clearCompareList()">Clear All</button>
         </div>
@@ -592,11 +679,11 @@
       </div>
     </section>
 
-    <!-- VIEW 5: QVM TOPPERS & ZERO PLEDGE GEMS -->
+    <!-- VIEW 5: QVM TOPPERS -->
     <section id="view-superstars" style="display:none;">
       <div class="panel-card">
-        <h2 style="margin:0 0 10px 0;font-size:16px;">🏆 Institutional QVM Champions &amp; Zero-Pledge Quality Leaders</h2>
-        <p style="font-size:12.5px;color:var(--text-muted);margin-bottom:12px;">उच्च Durability, उचित Valuation, मज़बूत Momentum और 0% Promoter Pledge वाले शीर्ष भारतीय स्टॉक्स।</p>
+        <h2 style="margin:0 0 8px;font-size:17px;">🏆 Institutional QVM Champions &amp; Zero-Pledge Leaders</h2>
+        <p style="font-size:13px;color:var(--text-muted);margin-bottom:14px;">उच्च Durability, उचित Valuation, मज़बूत Momentum और 0% Promoter Pledge वाले शीर्ष भारतीय स्टॉक्स।</p>
         <div id="superstars-container"></div>
       </div>
     </section>
@@ -613,19 +700,15 @@
         </div>
         <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
           <span id="modal-pattern-badge" class="pat-pill pat-neutral">Pattern</span>
-          
           <button type="button" id="close-modal" class="btn btn-danger btn-sm">✕ बंद करें</button>
         </div>
       </div>
 
-      <!-- MODAL TOP TABS -->
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
         <button type="button" id="tab-nse-chart" class="btn btn-primary btn-sm">🕯️ Exchange Listing-to-Date Chart</button>
-        
-        <button type="button" id="tab-financials" class="btn btn-secondary btn-sm">🏢 360° Pro Research, QVM, SWOT &amp; Quarterly Financials</button>
+        <button type="button" id="tab-financials" class="btn btn-secondary btn-sm">🏢 360° Pro Research, QVM, SWOT &amp; Financials</button>
       </div>
 
-      <!-- CHART VIEW -->
       <div id="chart-view-section">
         <div id="nse-tf-buttons" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;align-items:center;">
           <button type="button" class="chip active" data-tf="1D">1D</button>
@@ -645,14 +728,13 @@
         <div id="modal-body" class="modal-grid"></div>
       </div>
 
-      <!-- 360 PRO RESEARCH VIEW -->
       <div id="financials-view-section" style="display:none;">
         <div id="financials-content"></div>
       </div>
     </div>
   </div>
 
-  <!-- CTRL+K COMMAND PALETTE MODAL -->
+  <!-- CTRL+K COMMAND PALETTE -->
   <div id="cmd-modal" class="modal-backdrop" onclick="if(event.target.id==='cmd-modal') this.style.display='none'">
     <div class="modal-box" style="max-width:600px;margin-top:60px;">
       <input type="text" id="cmd-input" placeholder="तुरंत किसी भी कंपनी, सिंबल या BSE कोड को खोजें..." oninput="window.filterCommandPalette(this.value)" style="font-size:15px;padding:12px;" />
@@ -660,88 +742,51 @@
     </div>
   </div>
 
- <!-- SEO & AdSense Educational Guide Section -->
-<section style="max-width:1280px;margin:28px auto 12px;padding:20px 24px;background:#111827;border:1px solid #1f2937;border-radius:12px;color:#cbd5e1;font-size:13.5px;line-height:1.7;">
-  <h2 style="color:#38bdf8;font-size:17px;margin:0 0 10px;">ShareKundli Institutional Equity Screener — उपयोग और वित्तीय मानकों की मार्गदर्शिका</h2>
-  <p style="margin:0 0 10px;">
-    <strong>ShareKundli</strong> भारतीय शेयर बाजार (NSE एवं BSE) में सूचीबद्ध 5,400+ कंपनियों का बुनियादी (Fundamental) और तकनीकी (Technical) विश्लेषण करने के लिए बनाया गया एक निःशुल्क शैक्षणिक अनुसंधान प्लेटफॉर्म है। यहाँ निवेशक और विद्यार्थी एक ही स्थान पर कंपनी के तिमाही परिणाम (Quarterly Financials), बैलेंस शीट, कैश फ्लो, और सब-इंडस्ट्री बेंचमार्क की तुलना कर सकते हैं।
-  </p>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:12px;">
-    <div style="background:#0f172a;padding:12px 14px;border-radius:8px;border:1px solid #1e293b;">
-      <strong style="color:#f8fafc;">1. QVM Score (Durability, Valuation, Momentum):</strong>
-      <p style="margin:4px 0 0;font-size:12.5px;color:#94a3b8;">यह 100 अंकों का समग्र स्कोर है जो कंपनी की वित्तीय मजबूती (Durability), उचित मूल्यांकन (Valuation) और शेयर की कीमत की गति (Momentum) को मापता है।</p>
-    </div>
-    <div style="background:#0f172a;padding:12px 14px;border-radius:8px;border:1px solid #1e293b;">
-      <strong style="color:#f8fafc;">2. Piotroski F-Score एवं Zero Promoter Pledge:</strong>
-      <p style="margin:4px 0 0;font-size:12.5px;color:#94a3b8;">0 से 9 के पैमाने पर Piotroski F-Score कंपनी की लाभप्रदता और ऋण-क्षमता दर्शाता है, जबकि Zero Promoter Pledge यह सुनिश्चित करता है कि प्रमोटर्स ने अपने शेयर गिरवी नहीं रखे हैं।</p>
-    </div>
-    <div style="background:#0f172a;padding:12px 14px;border-radius:8px;border:1px solid #1e293b;">
-      <strong style="color:#f8fafc;">3. Technical EMA एवं RSI फिल्टर्स:</strong>
-      <p style="margin:4px 0 0;font-size:12.5px;color:#94a3b8;">20, 50 और 200 एक्सपोनेंशियल मूविंग एवरेज (EMA), वॉल्यूम ब्रेकआउट और दैनिक/साप्ताहिक RSI के माध्यम से शेयरों के ट्रेंड की पहचान की जा सकती है।</p>
-    </div>
-  </div>
-</section>
-
-
-   <!-- ABOUT SHAREKUNDLI SECTION (सही कंट्रास्ट और बिना फिक्स नंबर के) -->
-<section style="background: #0f172a; color: #f8fafc; padding: 36px 20px; margin-top: 28px; border-radius: 12px; border: 1px solid #1e293b; text-align: center;">
-  <h2 style="margin: 0 0 10px 0; font-size: 22px; color: #ffffff;">
-    About SHAREKUNDLI — Free Indian Stock Screener (NSE &amp; BSE)
-  </h2>
-  <p style="max-width: 820px; margin: 0 auto 24px auto; font-size: 14px; line-height: 1.65; color: #cbd5e1;">
-    <strong>SHAREKUNDLI</strong> is a free fundamental and technical stock screener built for Indian retail investors and traders. Filter <strong>NSE &amp; BSE listed companies</strong> using institutional-grade metrics, multi-condition rules, sector heatmaps, and quarterly financial results.
-  </p>
-
-  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; max-width: 960px; margin: 0 auto;">
-    <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 16px;">
-      <h3 style="margin: 0 0 6px 0; font-size: 15px; color: #38bdf8;">QVM Score (Durability, Valuation, Momentum)</h3>
-      <p style="margin: 0; font-size: 13px; line-height: 1.55; color: #cbd5e1;">
-        Evaluate financial strength, fair valuation, and price trend together to spot high-quality Indian stocks.
+  <!-- EDUCATIONAL GUIDE (CLEAN & COMPACT) -->
+  <section style="max-width:1320px;margin:28px auto 12px;padding:0 18px;">
+    <div class="panel-card">
+      <h2 style="color:var(--accent);font-size:16px;margin:0 0 8px;">ShareKundli Institutional Equity Screener — उपयोग मार्गदर्शिका</h2>
+      <p style="margin:0 0 14px;font-size:13.5px;color:var(--text-muted);">
+        <strong>ShareKundli</strong> भारतीय शेयर बाजार (NSE एवं BSE) में सूचीबद्ध 5,400+ कंपनियों का Fundamental और Technical विश्लेषण करने के लिए निःशुल्क शैक्षणिक प्लेटफॉर्म है।
       </p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;">
+        <div class="stat-card">
+          <strong style="color:var(--text-main);font-size:13px;">1. QVM Score (0–100)</strong>
+          <p style="margin:4px 0 0;font-size:12.5px;color:var(--text-muted);">कंपनी की वित्तीय मजबूती (Durability), मूल्यांकन (Valuation) और गति (Momentum) का समग्र स्कोर।</p>
+        </div>
+        <div class="stat-card">
+          <strong style="color:var(--text-main);font-size:13px;">2. Piotroski F-Score &amp; Zero Pledge</strong>
+          <p style="margin:4px 0 0;font-size:12.5px;color:var(--text-muted);">0 से 9 के पैमाने पर लाभप्रदता और ऋण-क्षमता दर्शाता है, जबकि Zero Pledge का मतलब 0% गिरवी शेयर।</p>
+        </div>
+        <div class="stat-card">
+          <strong style="color:var(--text-main);font-size:13px;">3. Technical EMA &amp; RSI</strong>
+          <p style="margin:4px 0 0;font-size:12.5px;color:var(--text-muted);">20, 50 और 200 EMA, वॉल्यूम ब्रेकआउट और RSI से शेयर के ट्रेंड की तुरंत पहचान करें।</p>
+        </div>
+      </div>
     </div>
+  </section>
 
-    <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 16px;">
-      <h3 style="margin: 0 0 6px 0; font-size: 15px; color: #38bdf8;">Zero Promoter Pledge &amp; High ROE</h3>
-      <p style="margin: 0; font-size: 13px; line-height: 1.55; color: #cbd5e1;">
-        Screen debt-disciplined businesses with 0% promoter share pledging, strong Return on Equity (ROE), and healthy P/E ratios.
-      </p>
+  <!-- CLEAN FOOTER -->
+  <footer>
+    <div>
+      <strong style="color:var(--text-main);">SHAREKUNDLI</strong> — NSE &amp; BSE Equity Analytics • केवल शैक्षणिक एवं शोध (Research) उद्देश्य हेतु (SEBI-पंजीकृत निवेश सलाह नहीं)।
     </div>
-
-    <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 16px;">
-      <h3 style="margin: 0 0 6px 0; font-size: 15px; color: #38bdf8;">Technical &amp; Candlestick Patterns</h3>
-      <p style="margin: 0; font-size: 13px; line-height: 1.55; color: #cbd5e1;">
-        Identify RSI Oversold (&lt;35), 20/50/200 EMA breakouts, high-volume surges, and weekly/daily momentum setups.
-      </p>
+    <div style="margin-top:10px;">
+      <a href="index.html" style="color:var(--accent);font-weight:600;text-decoration:none;margin:0 8px;">Home</a> |
+      <a href="about.html" style="color:var(--accent);font-weight:600;text-decoration:none;margin:0 8px;">About Us</a> |
+      <a href="contact.html" style="color:var(--accent);font-weight:600;text-decoration:none;margin:0 8px;">Contact Us</a> |
+      <a href="privacy.html" style="color:var(--accent);font-weight:600;text-decoration:none;margin:0 8px;">Privacy Policy</a> |
+      <a href="disclaimer.html" style="color:var(--accent);font-weight:600;text-decoration:none;margin:0 8px;">Disclaimer</a> |
+      <a href="terms.html" style="color:var(--accent);font-weight:600;text-decoration:none;margin:0 8px;">Terms &amp; Conditions</a> |
+      <a href="blog-promoter-pledge.html" style="color:var(--accent);font-weight:600;text-decoration:none;margin:0 8px;">Learn / Blog</a> |
+      <span style="margin-left:8px;">&copy; 2026 ShareKundli</span>
     </div>
-  </div>
-</section>
-<!-- SHAREKUNDLI Banner -->
-<div style="text-align: center; margin: 20px auto; max-width: 1000px; padding: 0 12px;">
-  <img src="banner.png" alt="SHAREKUNDLI - Free Indian Stock Screener" style="width: 100%; height: auto; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
-</div>
-<!-- COPYRIGHT FOOTER (साफ़, गहरा और बिना शैडो के) -->
-<footer style="text-align: center; padding: 20px 12px; font-size: 13.5px; color: #1e293b; background: #f8fafc; border-top: 1px solid #cbd5e1; margin-top: 20px; text-shadow: none; opacity: 1;">
-  <div>
-    <strong style="color: #0f172a;">SHAREKUNDLI</strong> — NSE &amp; BSE All-India Equity Analytics • केवल शैक्षणिक एवं शोध (Research) उद्देश्य हेतु निर्मित (SEBI-पंजीकृत निवेश सलाह नहीं)।
-  </div>
-  <div style="margin-top: 8px;">
-    <a href="index.html" style="color: #0369a1; font-weight: 600; text-decoration: none; margin: 0 8px;">Home</a> |
-    <a href="about.html" style="color: #0369a1; font-weight: 600; text-decoration: none; margin: 0 8px;">About Us</a> |
-    <a href="contact.html" style="color: #0369a1; font-weight: 600; text-decoration: none; margin: 0 8px;">Contact Us</a> |
-    <a href="privacy.html" style="color: #0369a1; font-weight: 600; text-decoration: none; margin: 0 8px;">Privacy Policy</a> |
-    <a href="disclaimer.html" style="color: #0369a1; font-weight: 600; text-decoration: none; margin: 0 8px;">Disclaimer</a> |
-    <a href="terms.html" style="color: #0369a1; font-weight: 600; text-decoration: none; margin: 0 8px;">Terms & Conditions</a> |
-<a href="blog-promoter-pledge.html" style="color: #0369a1; font-weight: 600; text-decoration: none; margin: 0 8px;">Learn / Blog</a> |
-    <span style="color: #334155; font-weight: 600; margin-left: 8px;">&copy; 2026 ShareKundli</span>
-  </div>
-  <div style="margin-top: 12px;">
-    <a href="https://www.youtube.com/channel/UCH4cWzh-PWeLqohZGiMctSg" target="_blank" rel="noopener" style="display: inline-block; padding: 6px 14px; background-color: #ef4444; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: bold;">
-      ▶ Subscribe on YouTube (@sharekundli)
-    </a>
-  </div>
-</footer>
-   
-  
+    <div style="margin-top:12px;">
+      <a href="https://www.youtube.com/channel/UCH4cWzh-PWeLqohZGiMctSg" target="_blank" rel="noopener" style="display:inline-block;padding:6px 14px;background:#ef4444;color:#ffffff;text-decoration:none;border-radius:6px;font-size:12.5px;font-weight:700;">
+        ▶ Subscribe on YouTube (@sharekundli)
+      </a>
+    </div>
+  </footer>
 
   <script src="research_panel.js"></script>
   <script src="script.js"></script>
