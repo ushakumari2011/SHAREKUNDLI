@@ -88,23 +88,23 @@
   ],
   "fundHouseCommentary": [],
   "ratios": {
-    "marketCap": 87.77,
+    "marketCap": 84.07,
     "pe": 0,
-    "pb": -2.08,
+    "pb": -1.99,
     "peg": 0,
-    "evEbitda": -7.92,
+    "evEbitda": -7.82,
     "roe": 0.0,
     "roce": 22.15,
     "debtToEquity": 0.0,
     "bookValue": -4.68,
     "eps": -0.09,
     "fiftyTwoWeekHigh": 16.78,
-    "fiftyTwoWeekLow": 9.02,
+    "fiftyTwoWeekLow": 9.0,
     "opm": -27.0,
     "npm": -0.77,
     "currentRatio": 1.11,
-    "priceToSales": 0.84,
-    "enterpriseValue": 196.44
+    "priceToSales": 0.81,
+    "enterpriseValue": 193.83
   },
   "quarterlyResults": {
     "Sep 2026": {

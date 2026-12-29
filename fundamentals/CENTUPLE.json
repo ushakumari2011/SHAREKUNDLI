@@ -98,11 +98,11 @@
   ],
   "fundHouseCommentary": [],
   "ratios": {
-    "marketCap": 15.26,
-    "pe": 77.5,
+    "marketCap": 15.28,
+    "pe": 77.64,
     "pb": 0.65,
     "peg": 1.6,
-    "evEbitda": 66.88,
+    "evEbitda": 67.0,
     "roe": 0.0,
     "roce": 9.82,
     "debtToEquity": 0.29,
@@ -113,7 +113,7 @@
     "opm": 0.36,
     "npm": 0.22,
     "priceToSales": 0.03,
-    "enterpriseValue": 134.57
+    "enterpriseValue": 134.8
   },
   "quarterlyResults": {
     "Sep 2026": {
