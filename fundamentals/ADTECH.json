@@ -88,10 +88,10 @@
     }
   ],
   "ratios": {
-    "marketCap": 43.95,
-    "pe": 33.23,
+    "marketCap": 43.96,
+    "pe": 33.24,
     "pb": 0,
-    "peg": 3.31,
+    "peg": 3.26,
     "evEbitda": 0,
     "roe": 0.0,
     "roce": 8.79,
@@ -100,7 +100,7 @@
     "eps": 1.11,
     "fiftyTwoWeekHigh": 74.0,
     "fiftyTwoWeekLow": 34.1,
-    "dividendYield": 293.0,
+    "dividendYield": 298.0,
     "interestCoverage": 271.29
   },
   "quarterlyResults": {
