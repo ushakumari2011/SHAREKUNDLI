@@ -13,126 +13,146 @@
       --muted: #9ca3af;
       --primary: #2563eb;
       --primary-hover: #1d4ed8;
-      --success: #10b981;
-      --danger: #ef4444;
-      --input-bg: #0f172a;
+      --success: #16a34a;
+      --danger: #dc2626;
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); padding: 20px; }
-    .container { max-width: 960px; margin: 0 auto; }
-    header {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 16px 20px; background: var(--card); border: 1px solid var(--border);
-      border-radius: 12px; margin-bottom: 20px;
-    }
-    header h1 { margin: 0; font-size: 20px; }
-    header p { margin: 4px 0 0; font-size: 13px; color: #60a5fa; }
+    .container { max-width: 980px; margin: 0 auto; }
     .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 12px; padding: 20px; margin-bottom: 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
     }
-    .card h2 { margin: 0 0 8px; font-size: 18px; }
-    .card .sub { margin: 0 0 16px; font-size: 13px; color: var(--muted); }
-    .dropzone {
-      border: 2px dashed #374151; border-radius: 10px; padding: 28px;
-      text-align: center; cursor: pointer; background: rgba(15, 23, 42, 0.5);
-      transition: border-color 0.2s;
+    h1, h2, h3 { margin-top: 0; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 5px; }
+    input, textarea, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text);
+      font-size: 14px;
     }
-    .dropzone:hover { border-color: var(--primary); }
-    .grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 14px; margin-bottom: 14px;
+    textarea { resize: vertical; min-height: 75px; }
+    button {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      color: #fff;
+      background: var(--primary);
+      transition: 0.2s;
     }
-    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
-    input, textarea {
-      width: 100%; padding: 10px 12px; background: var(--input-bg);
-      border: 1px solid #374151; border-radius: 8px; color: var(--text); font-size: 14px;
-    }
-    input:focus, textarea:focus { outline: none; border-color: var(--primary); }
-    textarea { min-height: 75px; resize: vertical; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 10px 18px; border: none; border-radius: 8px;
-      font-size: 14px; font-weight: 600; cursor: pointer; color: #fff;
-    }
-    .btn-primary { background: var(--primary); }
-    .btn-primary:hover { background: var(--primary-hover); }
+    button:hover { background: var(--primary-hover); }
     .btn-success { background: var(--success); }
     .btn-danger { background: var(--danger); }
     .btn-secondary { background: #374151; }
-    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
-    .status {
-      margin-top: 14px; padding: 12px 14px; border-radius: 8px;
-      font-size: 13px; display: none;
-    }
-    .status.ok { display: block; background: rgba(16, 185, 129, 0.15); border: 1px solid var(--success); color: #6ee7b7; }
-    .status.err { display: block; background: rgba(239, 68, 68, 0.15); border: 1px solid var(--danger); color: #fca5a5; }
     .hidden { display: none !important; }
-    .login-box { max-width: 400px; margin: 80px auto; }
+    .status {
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      margin-top: 12px;
+      background: #1e293b;
+      border-left: 4px solid var(--primary);
+    }
+    .status.ok { border-left-color: var(--success); color: #86efac; }
+    .status.err { border-left-color: var(--danger); color: #fca5a5; }
+    .drop-zone {
+      border: 2px dashed #374151;
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+      color: var(--muted);
+      cursor: pointer;
+      margin-bottom: 12px;
+    }
+    .drop-zone:hover { border-color: var(--primary); color: var(--text); }
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      background: #1e293b;
+      color: #93c5fd;
+    }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
+    th, td { padding: 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-weight: 600; }
   </style>
 </head>
 <body>
   <div class="container">
-    <!-- Login View -->
-    <div id="loginView" class="card login-box">
-      <h2>ShareKundli Admin Login</h2>
-      <p class="sub">Firebase से कनेक्ट होने के लिए अपना Admin ईमेल और पासवर्ड डालें।</p>
-      <div style="margin-bottom: 12px;">
-        <label>ईमेल</label>
-        <input type="email" id="loginEmail" placeholder="admin@example.com" />
+    <!-- LOGIN CARD -->
+    <div id="loginCard" class="card" style="max-width:420px; margin:60px auto;">
+      <h2>🔐 ShareKundli Admin Login</h2>
+      <p style="color:var(--muted); font-size:14px;">सिर्फ़ अधिकृत एडमिन ही XBRL/XML डेटा अपडेट कर सकते हैं।</p>
+      <div style="margin-bottom:12px;">
+        <label>Admin Email</label>
+        <input type="email" id="loginEmail" placeholder="apna_email@gmail.com" />
       </div>
-      <div style="margin-bottom: 16px;">
-        <label>पासवर्ड</label>
-        <input type="password" id="loginPassword" placeholder="••••••••" />
+      <div style="margin-bottom:14px;">
+        <label>Password</label>
+        <input type="password" id="loginPassword" placeholder="अपना पासवर्ड डालें" />
       </div>
-      <button class="btn btn-primary" id="loginBtn" style="width:100%; justify-content:center;">लॉगिन करें</button>
-      <div id="loginStatus" class="status"></div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button id="loginBtn" style="flex:1;">लॉगिन करें</button>
+        <button id="resetPwdBtn" class="btn-secondary" type="button">Forgot Password?</button>
+      </div>
+      <div id="loginStatus" class="status hidden"></div>
     </div>
 
-    <!-- Admin Panel View -->
-    <div id="adminView" class="hidden">
-      <header>
+    <!-- ADMIN PANEL -->
+    <div id="adminPanel" class="hidden">
+      <div class="card topbar">
         <div>
-          <h1>📊 ShareKundli — Admin Panel</h1>
-          <p id="adminUser">Admin</p>
+          <h2 style="margin-bottom:4px;">📊 ShareKundli — Admin Panel</h2>
+          <span class="badge" id="userBadge">Logged in</span>
         </div>
-        <button class="btn btn-danger" id="logoutBtn">Logout</button>
-      </header>
-
-      <!-- 1) XBRL/XML Upload -->
-      <div class="card">
-        <h2>1) XBRL / XML फ़ाइल अपलोड करें (ऑटो-पार्स)</h2>
-        <p class="sub">NSE/BSE से डाउनलोड की गई Shareholding Pattern या Financial Results XML/XBRL फ़ाइल चुनें — डेटा नीचे फ़ॉर्म में अपने-आप भर जाएगा।</p>
-        <div class="dropzone" id="dropZone">
-          <strong>यहाँ क्लिक करें या XML / XBRL फ़ाइल ड्रॉप करें</strong>
-          <input type="file" id="xmlFileInput" accept=".xml,.xbrl,.txt" style="display:none;" />
-        </div>
-        <div id="parseStatus" class="status"></div>
+        <button id="logoutBtn" class="btn-danger">Logout</button>
       </div>
 
-      <!-- 2) Stock Fundamental Form -->
+      <!-- STEP 1: XBRL/XML UPLOADER -->
       <div class="card">
-        <h2>2) स्टॉक फंडामेंटल डेटा जाँचें और Firebase में सेव करें</h2>
+        <h3>1) XBRL / XML फ़ाइल अपलोड करें (ऑटो-पार्स)</h3>
+        <p style="color:var(--muted); font-size:13px; margin-top:-6px;">
+          NSE/BSE से डाउनलोड की गई Shareholding Pattern या Financial Results XML/XBRL फ़ाइल चुनें — डेटा नीचे फ़ॉर्म में अपने-आप भर जाएगा।
+        </p>
+        <div class="drop-zone" id="dropZone">
+          <strong>यहाँ क्लिक करें या XML / XBRL फ़ाइल ड्रॉप करें</strong>
+          <input type="file" id="xmlInput" accept=".xml,.xbrl,.txt" style="display:none;" />
+        </div>
+        <div id="parseStatus" class="status hidden"></div>
+      </div>
+
+      <!-- STEP 2: EDIT & SAVE TO FIRESTORE -->
+      <div class="card">
+        <h3>2) स्टॉक फंडामेंटल डेटा जाँचें और Firebase में सेव करें</h3>
         <div class="grid">
           <div>
             <label>Stock Symbol (Document ID) *</label>
-            <input type="text" id="symbol" placeholder="उदा: ASHOKLEY" />
+            <input type="text" id="symbol" placeholder="उदा: RELIANCE, STARHEALTH" />
           </div>
           <div>
             <label>Company Name</label>
-            <input type="text" id="companyName" placeholder="उदा: ASHOK LEYLAND LIMITED" />
+            <input type="text" id="companyName" placeholder="उदा: Star Health Insurance" />
           </div>
           <div>
             <label>Promoter Holding (%)</label>
-            <input type="number" step="0.01" id="promoterHolding" placeholder="उदा: 51.52" />
+            <input type="number" step="0.01" id="promoterHolding" placeholder="उदा: 57.62" />
           </div>
           <div>
             <label>Promoter Pledge (%)</label>
             <input type="number" step="0.01" id="promoterPledge" placeholder="उदा: 0.00" />
           </div>
-        </div>
-
-        <div class="grid">
           <div>
             <label>FII Holding (%)</label>
             <input type="number" step="0.01" id="fiiHolding" placeholder="उदा: 12.40" />
@@ -149,12 +169,9 @@
             <label>Total Shares (Crores में)</label>
             <input type="number" step="0.0001" id="totalSharesCr" placeholder="उदा: 58.65" />
           </div>
-        </div>
-
-        <div class="grid">
           <div>
             <label>Quarter / Period (YYYY-MM-DD या Q3 FY27)</label>
-            <input type="text" id="period" placeholder="उदा: 2026-09-30" />
+            <input type="text" id="period" placeholder="उदा: 2026-12-31" />
           </div>
           <div>
             <label>Quarterly Revenue (₹ Cr)</label>
@@ -166,53 +183,90 @@
           </div>
         </div>
 
-        <div class="grid">
+        <div class="grid" style="margin-top:14px;">
           <div>
-            <label>Order Book (₹ Cr)</label>
+            <label>📦 Order Book (₹ Cr)</label>
             <input type="text" id="orderBook" placeholder="उदा: 1,250 Cr" />
           </div>
           <div>
-            <label>Key Customers (मुख्य कस्टमर)</label>
+            <label>👥 Key Customers (मुख्य कस्टमर)</label>
             <input type="text" id="keyCustomers" placeholder="उदा: Tata Motors, L&T, Reliance" />
           </div>
           <div>
-            <label>Latest Result / Concall PDF Link (Optional)</label>
-            <input type="url" id="pdfLink" placeholder="https://nsearchives.nseindia.com/..." />
+            <label>📄 Latest Result / Concall PDF Link (Optional)</label>
+            <input type="url" id="latestPdfUrl" placeholder="https://nsearchives.nseindia.com/..." />
           </div>
           <div>
-            <label>Latest XBRL File Link (Optional)</label>
-            <input type="url" id="xbrlLink" placeholder="https://nsearchives.nseindia.com/..." />
+            <label>🧾 Latest XBRL File Link (Optional)</label>
+            <input type="url" id="latestXbrlUrl" placeholder="https://nsearchives.nseindia.com/..." />
           </div>
         </div>
 
-        <div>
-          <label>Important Notes / Business Update</label>
-          <textarea id="importantNotes" placeholder="कंपनी का नया प्लांट, मैनेजमेंट गाइडेंस या कोई ज़रूरी नोट लिखें..."></textarea>
+        <div style="margin-top:14px;">
+          <label>📝 Important Notes / Business Update</label>
+          <textarea id="adminNotes" placeholder="कंपनी का नया प्लांट, मैनेजमेंट गाइडेंस या कोई ज़रूरी नोट लिखें..."></textarea>
         </div>
 
-        <div class="actions">
-          <button class="btn btn-success" id="saveBtn">💾 Save to Firebase (stock_overrides)</button>
-          <button class="btn btn-secondary" id="clearBtn">फ़ॉर्म साफ़ करें</button>
+        <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
+          <button id="saveBtn" class="btn-success">💾 Save to Firebase (stock_overrides)</button>
+          <button id="clearBtn" class="btn-secondary" type="button">फ़ॉर्म साफ़ करें</button>
         </div>
-        <div id="saveStatus" class="status"></div>
+        <div id="saveStatus" class="status hidden"></div>
+      </div>
+
+      <!-- STEP 3: RECENT SAVED RECORDS -->
+      <div class="card">
+        <div class="topbar">
+          <h3 style="margin:0;">3) Firebase में सेव हुए स्टॉक्स (stock_overrides)</h3>
+          <button id="refreshBtn" class="btn-secondary">↻ Refresh List</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Symbol</th>
+                <th>Promoter %</th>
+                <th>Pledge %</th>
+                <th>TTM EPS</th>
+                <th>Order Book</th>
+                <th>Period</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="recordsBody">
+              <tr><td colspan="7" style="color:var(--muted);">लोड हो रहा है...</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- Firebase SDK (v10 Modular) -->
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged,
+      sendPasswordResetEmail
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      getDocs,
+      collection,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-    // अपना Firebase Config यहाँ वही रहने दें जो पहले था
     const firebaseConfig = {
-      apiKey: "AIzaSyA_YOUR_API_KEY",
+      apiKey: "AIzaSyCjSpYU40CN3r8JJfzM24XmHbyLtthszpA",
       authDomain: "sharekundli-db.firebaseapp.com",
       projectId: "sharekundli-db",
-      storageBucket: "sharekundli-db.appspot.com",
-      messagingSenderId: "YOUR_SENDER_ID",
-      appId: "YOUR_APP_ID"
+      storageBucket: "sharekundli-db.firebasestorage.app",
+      messagingSenderId: "930942289267",
+      appId: "1:930942289267:web:918a7801b8e8800f99f106"
     };
 
     const app = initializeApp(firebaseConfig);
@@ -221,44 +275,54 @@
 
     const $ = (id) => document.getElementById(id);
 
-    function showStatus(id, msg, type = "ok") {
-      const el = $(id);
+    function showStatus(elId, msg, type = "ok") {
+      const el = $(elId);
       el.textContent = msg;
       el.className = "status " + type;
+      el.classList.remove("hidden");
     }
 
     onAuthStateChanged(auth, (user) => {
       if (user) {
-        $("loginView").classList.add("hidden");
-        $("adminView").classList.remove("hidden");
-        $("adminUser").textContent = "Admin: " + user.email;
+        $("loginCard").classList.add("hidden");
+        $("adminPanel").classList.remove("hidden");
+        $("userBadge").textContent = "Admin: " + user.email;
+        loadStocks();
       } else {
-        $("loginView").classList.remove("hidden");
-        $("adminView").classList.add("hidden");
+        $("loginCard").classList.remove("hidden");
+        $("adminPanel").classList.add("hidden");
       }
     });
 
     $("loginBtn").addEventListener("click", async () => {
+      const email = $("loginEmail").value.trim();
+      const pass = $("loginPassword").value;
+      if (!email || !pass) return showStatus("loginStatus", "कृपया ईमेल और पासवर्ड दोनों डालें।", "err");
       try {
-        await signInWithEmailAndPassword(auth, $("loginEmail").value.trim(), $("loginPassword").value);
-      } catch (err) {
-        showStatus("loginStatus", "लॉगिन फ़ेल: " + err.message, "err");
+        await signInWithEmailAndPassword(auth, email, pass);
+      } catch (e) {
+        showStatus("loginStatus", "लॉगिन फ़ेल हुआ: " + e.message, "err");
+      }
+    });
+
+    $("resetPwdBtn").addEventListener("click", async () => {
+      const email = $("loginEmail").value.trim();
+      if (!email) return showStatus("loginStatus", "पहले ऊपर अपना ईमेल लिखें।", "err");
+      try {
+        await sendPasswordResetEmail(auth, email);
+        showStatus("loginStatus", "पासवर्ड रिसेट लिंक आपके ईमेल पर भेज दिया गया है।", "ok");
+      } catch (e) {
+        showStatus("loginStatus", "त्रुटि: " + e.message, "err");
       }
     });
 
     $("logoutBtn").addEventListener("click", () => signOut(auth));
 
-    // Dropzone & File Input
     const dropZone = $("dropZone");
-    const xmlInput = $("xmlFileInput");
+    const xmlInput = $("xmlInput");
     dropZone.addEventListener("click", () => xmlInput.click());
-    dropZone.addEventListener("dragover", (e) => {
-      e.preventDefault();
-      dropZone.style.borderColor = "#2563eb";
-    });
-    dropZone.addEventListener("dragleave", () => {
-      dropZone.style.borderColor = "#374151";
-    });
+    dropZone.addEventListener("dragover", (e) => { e.preventDefault(); dropZone.style.borderColor = "#2563eb"; });
+    dropZone.addEventListener("dragleave", () => { dropZone.style.borderColor = "#374151"; });
     dropZone.addEventListener("drop", (e) => {
       e.preventDefault();
       dropZone.style.borderColor = "#374151";
@@ -292,7 +356,6 @@
         if (!isTagMatch) continue;
 
         const ctx = (el.getAttribute("contextRef") || "").toLowerCase();
-        // व्यक्तिगत शेयरधारक (D_*) को छोड़कर मुख्य (कुल) context चुनें
         if (ctx.startsWith("d_")) continue;
 
         const isCtxMatch = contextKeywords.some((kw) => ctx.includes(kw.toLowerCase()));
@@ -320,7 +383,7 @@
           if (name) $("companyName").value = name;
           if (period) $("period").value = period;
 
-          // 2. Shareholding Pattern (असली in-bse-shp टैग नाम)
+          // 2. Shareholding Pattern (in-bse-shp असली टैग नाम)
           const pctTags = [
             "ShareholdingAsAPercentageOfTotalNumberOfShares",
             "ShareholdingAsAPercentageOfTotalNoOfShares"
@@ -350,7 +413,7 @@
           if (fii !== null) $("fiiHolding").value = (fii <= 1 && fii > 0 ? fii * 100 : fii).toFixed(2);
           if (dii !== null) $("diiHolding").value = (dii <= 1 && dii > 0 ? dii * 100 : dii).toFixed(2);
 
-          // 3. Promoter Pledge % (असली in-bse-shp टैग नाम)
+          // 3. Promoter Pledge % (in-bse-shp असली टैग नाम)
           const pledgeTags = [
             "EncumberedShareUnderPledgedAsPercentageOfTotalNumberOfShares",
             "EncumberedSharesHeldAsPercentageOfTotalNumberOfShares",
@@ -394,54 +457,101 @@
       reader.readAsText(file);
     }
 
-    // Save to Firebase
-    const numOrNull = (id) => {
-      const v = $(id).value.trim();
-      return v === "" ? null : Number(v);
-    };
-
     $("saveBtn").addEventListener("click", async () => {
       const symbol = $("symbol").value.trim().toUpperCase();
-      if (!symbol) {
-        showStatus("saveStatus", "कृपया कम से कम Stock Symbol भरें!", "err");
-        return;
-      }
+      if (!symbol) return showStatus("saveStatus", "कृपया कम से कम Stock Symbol ज़रूर भरें।", "err");
 
-      const data = {
+      const numOrNull = (id) => {
+        const v = $(id).value.trim();
+        return v === "" ? null : parseFloat(v);
+      };
+
+      const payload = {
         symbol,
-        companyName: $("companyName").value.trim() || null,
+        companyName: $("companyName").value.trim(),
         promoterHolding: numOrNull("promoterHolding"),
         promoterPledge: numOrNull("promoterPledge"),
         fiiHolding: numOrNull("fiiHolding"),
         diiHolding: numOrNull("diiHolding"),
         ttmEps: numOrNull("ttmEps"),
         totalSharesCr: numOrNull("totalSharesCr"),
-        period: $("period").value.trim() || null,
+        period: $("period").value.trim(),
         revenueCr: numOrNull("revenueCr"),
         netProfitCr: numOrNull("netProfitCr"),
-        orderBook: $("orderBook").value.trim() || null,
-        keyCustomers: $("keyCustomers").value.trim() || null,
-        pdfLink: $("pdfLink").value.trim() || null,
-        xbrlLink: $("xbrlLink").value.trim() || null,
-        importantNotes: $("importantNotes").value.trim() || null,
-        updatedAt: serverTimestamp()
+        orderBook: $("orderBook").value.trim(),
+        keyCustomers: $("keyCustomers").value.trim(),
+        adminNotes: $("adminNotes").value.trim(),
+        latestPdfUrl: $("latestPdfUrl").value.trim(),
+        latestXbrlUrl: $("latestXbrlUrl").value.trim(),
+        updatedAt: serverTimestamp(),
+        updatedBy: auth.currentUser ? auth.currentUser.email : ""
       };
 
       try {
-        await setDoc(doc(db, "stock_overrides", symbol), data, { merge: true });
+        await setDoc(doc(db, "stock_overrides", symbol), payload, { merge: true });
         showStatus("saveStatus", `✅ ${symbol} का डेटा Firebase (stock_overrides) में सफलतापूर्वक सेव हो गया!`, "ok");
-      } catch (err) {
-        showStatus("saveStatus", "सेव करने में एरर: " + err.message, "err");
+        loadStocks();
+      } catch (e) {
+        showStatus("saveStatus", "सेव करने में त्रुटि (Firestore Rules जाँचें): " + e.message, "err");
       }
     });
 
+    const allIds = ["symbol","companyName","promoterHolding","promoterPledge","fiiHolding","diiHolding","ttmEps","totalSharesCr","period","revenueCr","netProfitCr","orderBook","keyCustomers","adminNotes","latestPdfUrl","latestXbrlUrl"];
     $("clearBtn").addEventListener("click", () => {
-      document.querySelectorAll("input, textarea").forEach((el) => {
-        if (el.type !== "file" && el.id !== "loginEmail" && el.id !== "loginPassword") el.value = "";
-      });
-      $("parseStatus").className = "status";
-      $("saveStatus").className = "status";
+      allIds.forEach((id) => $(id).value = "");
     });
+
+    async function loadStocks() {
+      const tbody = $("recordsBody");
+      tbody.innerHTML = '<tr><td colspan="7" style="color:var(--muted);">लोड हो रहा है...</td></tr>';
+      try {
+        const snap = await getDocs(collection(db, "stock_overrides"));
+        if (snap.empty) {
+          tbody.innerHTML = '<tr><td colspan="7" style="color:var(--muted);">अभी कोई स्टॉक सेव नहीं है।</td></tr>';
+          return;
+        }
+        tbody.innerHTML = "";
+        snap.forEach((docSnap) => {
+          const d = docSnap.data();
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td><strong>${docSnap.id}</strong></td>
+            <td>${d.promoterHolding ?? "-"}%</td>
+            <td>${d.promoterPledge ?? "-"}%</td>
+            <td>${d.ttmEps ?? "-"}</td>
+            <td>${d.orderBook || "-"}</td>
+            <td>${d.period || "-"}</td>
+            <td><button class="btn-secondary" style="padding:5px 10px; font-size:12px;">Edit</button></td>
+          `;
+          tr.querySelector("button").addEventListener("click", () => fillForm(docSnap.id, d));
+          tbody.appendChild(tr);
+        });
+      } catch (e) {
+        tbody.innerHTML = `<tr><td colspan="7" style="color:#fca5a5;">लोड त्रुटि: ${e.message}</td></tr>`;
+      }
+    }
+
+    function fillForm(id, d) {
+      $("symbol").value = id;
+      $("companyName").value = d.companyName || "";
+      $("promoterHolding").value = d.promoterHolding ?? "";
+      $("promoterPledge").value = d.promoterPledge ?? "";
+      $("fiiHolding").value = d.fiiHolding ?? "";
+      $("diiHolding").value = d.diiHolding ?? "";
+      $("ttmEps").value = d.ttmEps ?? "";
+      $("totalSharesCr").value = d.totalSharesCr ?? "";
+      $("period").value = d.period || "";
+      $("revenueCr").value = d.revenueCr ?? "";
+      $("netProfitCr").value = d.netProfitCr ?? "";
+      $("orderBook").value = d.orderBook || "";
+      $("keyCustomers").value = d.keyCustomers || "";
+      $("adminNotes").value = d.adminNotes || "";
+      $("latestPdfUrl").value = d.latestPdfUrl || "";
+      $("latestXbrlUrl").value = d.latestXbrlUrl || "";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    $("refreshBtn").addEventListener("click", loadStocks);
   </script>
 </body>
 </html>
