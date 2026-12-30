@@ -32,6 +32,48 @@ async function fetchLiveNewsFallback(cleanComp, sym, keywords) {
   }
 }
 
+// =====================================================
+// FIREBASE OVERRIDE LOADER (sharekundli-db)
+// =====================================================
+const SK_FIREBASE_CONFIG = {
+  apiKey: "AIzaSyCjSpYU40CN3r8JJfzM24XmHbyLtthszpA",
+  authDomain: "sharekundli-db.firebaseapp.com",
+  projectId: "sharekundli-db",
+  storageBucket: "sharekundli-db.firebasestorage.app",
+  messagingSenderId: "930942289267",
+  appId: "1:930942289267:web:918a7801b8e8800f99f106"
+};
+
+let __skDbPromise = null;
+function getShareKundliFirestore() {
+  if (!__skDbPromise) {
+    __skDbPromise = (async () => {
+      try {
+        const { initializeApp, getApps } = await import("https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js");
+        const { getFirestore, doc, getDoc } = await import("https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js");
+        const app = getApps().find(a => a.name === "sharekundli-db") || initializeApp(SK_FIREBASE_CONFIG, "sharekundli-db");
+        return { db: getFirestore(app), doc, getDoc };
+      } catch (e) {
+        console.warn("Firebase load skipped:", e);
+        return null;
+      }
+    })();
+  }
+  return __skDbPromise;
+}
+
+async function fetchStockOverride(symbol) {
+  try {
+    const fb = await getShareKundliFirestore();
+    if (!fb) return null;
+    const snap = await fb.getDoc(fb.doc(fb.db, "stock_overrides", symbol.toUpperCase()));
+    return snap.exists() ? snap.data() : null;
+  } catch (e) {
+    console.warn("Override fetch error:", e);
+    return null;
+  }
+}
+
 window.renderProResearch = async function (symbol, containerId, allStocksList = []) {
   const container = document.getElementById(containerId);
   if (!container) return;
@@ -41,12 +83,17 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
 
   let data = null;
   let fundCache = window.__fundCache || null;
+  let fbOverride = null;
 
   try {
-    const reqs = [fetch(`fundamentals/${encodeURIComponent(symbol)}.json`).catch(() => null)];
+    const reqs = [
+      fetch(`fundamentals/${encodeURIComponent(symbol)}.json`).catch(() => null),
+      fetchStockOverride(symbol)
+    ];
     if (!fundCache) reqs.push(fetch(`fundamentals_cache.json`).catch(() => null));
-    const [res, cacheRes] = await Promise.all(reqs);
+    const [res, ovrRes, cacheRes] = await Promise.all(reqs);
     if (res && res.ok) data = await res.json();
+    fbOverride = ovrRes || null;
     if (cacheRes && cacheRes.ok) {
       fundCache = await cacheRes.json();
       window.__fundCache = fundCache;
@@ -96,6 +143,44 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
     },
     quarterlyResults: {}, profitLoss: {}, balanceSheet: {}, cashFlow: {}
   };
+
+  // =====================================================
+  // MERGE FIREBASE OVERRIDE + AUTO-CALC P/E & MARKET CAP
+  // =====================================================
+  const liveCmp = Number(liveStock.cmp || safeData.technicalAnalysis?.cmp || 0);
+  if (fbOverride) {
+    if (fbOverride.companyName) safeData.name = fbOverride.companyName;
+    safeData.shareholding = safeData.shareholding || {};
+    if (fbOverride.promoterHolding !== null && fbOverride.promoterHolding !== undefined) {
+      safeData.shareholding.promoter = fbOverride.promoterHolding;
+    }
+    if (fbOverride.promoterPledge !== null && fbOverride.promoterPledge !== undefined) {
+      safeData.shareholding.pledgePct = fbOverride.promoterPledge;
+    }
+    const fii = Number(fbOverride.fiiHolding || 0);
+    const dii = Number(fbOverride.diiHolding || 0);
+    if (fii > 0 || dii > 0) {
+      safeData.shareholding.institutions = +(fii + dii).toFixed(2);
+    }
+    safeData.ratios = safeData.ratios || {};
+    if (fbOverride.ttmEps !== null && fbOverride.ttmEps !== undefined && Number(fbOverride.ttmEps) !== 0) {
+      safeData.ratios.eps = Number(fbOverride.ttmEps);
+      if (liveCmp > 0 && Number(fbOverride.ttmEps) > 0) {
+        safeData.ratios.pe = +(liveCmp / Number(fbOverride.ttmEps)).toFixed(2);
+      }
+    }
+    if (fbOverride.totalSharesCr !== null && fbOverride.totalSharesCr !== undefined && Number(fbOverride.totalSharesCr) > 0) {
+      if (liveCmp > 0) {
+        safeData.ratios.marketCap = +(liveCmp * Number(fbOverride.totalSharesCr)).toFixed(2);
+      }
+    }
+    if (fbOverride.keyCustomers) {
+      const noteLine = `<b>Key Customers / Admin Update${fbOverride.period ? ` (${fbOverride.period})` : ""}:</b> ${fbOverride.keyCustomers}`;
+      safeData.businessOverview = safeData.businessOverview
+        ? `${safeData.businessOverview}<br><br>${noteLine}`
+        : noteLine;
+    }
+  }
 
   window.__currentResearchData = safeData;
   window.__inAppNewsStore = {};
@@ -421,6 +506,7 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
           <span style="margin-left:8px;padding:2px 8px;border-radius:12px;background:${pledgePct === 0 ? 'rgba(16,185,129,0.2)' : 'rgba(239,68,68,0.2)'};color:${pledgePct === 0 ? '#10b981' : '#ef4444'};font-weight:700;">
             ${pledgePct === 0 ? "🛡️ Zero Promoter Pledge (0%)" : `⚠️ Promoter Pledge: ${pledgePct}%`}
           </span>
+          ${fbOverride ? `<span style="margin-left:6px;padding:2px 8px;border-radius:12px;background:rgba(16,185,129,0.18);color:#10b981;font-weight:700;">✅ Verified Admin Data</span>` : ""}
         </div>
         <div style="font-weight:700;color:#38bdf8;">Valuation Meter: ${valZone}</div>
       </div>
