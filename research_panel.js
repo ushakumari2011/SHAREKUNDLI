@@ -145,7 +145,7 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
   };
 
   // =====================================================
-  // MERGE FIREBASE OVERRIDE + AUTO-CALC P/E & MARKET CAP
+  // MERGE FIREBASE OVERRIDE + AUTO-CALC + NEW QTR COLUMN
   // =====================================================
   const liveCmp = Number(liveStock.cmp || safeData.technicalAnalysis?.cmp || 0);
   if (fbOverride) {
@@ -174,11 +174,53 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
         safeData.ratios.marketCap = +(liveCmp * Number(fbOverride.totalSharesCr)).toFixed(2);
       }
     }
+
+    // 1) Quarterly Results टेबल और Chart में नया क्वार्टर कॉलम ऑटो-ऐड
+    if (fbOverride.period && (fbOverride.revenueCr !== null || fbOverride.netProfitCr !== null || fbOverride.ttmEps !== null)) {
+      safeData.quarterlyResults = safeData.quarterlyResults || {};
+      const qKey = fbOverride.period.trim();
+      const existingQ = safeData.quarterlyResults[qKey] || {};
+      if (fbOverride.revenueCr !== null && fbOverride.revenueCr !== undefined) {
+        existingQ["Total Revenue"] = Number(fbOverride.revenueCr);
+        existingQ["Operating Revenue"] = Number(fbOverride.revenueCr);
+      }
+      if (fbOverride.netProfitCr !== null && fbOverride.netProfitCr !== undefined) {
+        existingQ["Net Income"] = Number(fbOverride.netProfitCr);
+      }
+      if (fbOverride.ttmEps !== null && fbOverride.ttmEps !== undefined) {
+        existingQ["Basic EPS"] = Number(fbOverride.ttmEps);
+      }
+      safeData.quarterlyResults[qKey] = existingQ;
+    }
+
+    // 2) Order Book, Key Customers और Important Notes के 3 अलग-अलग कार्ड
+    const adminCards = [];
+    if (fbOverride.orderBook) {
+      adminCards.push(`
+        <div style="background:var(--bg-card);border:1px solid #10b981;border-radius:8px;padding:10px;">
+          <div style="font-size:11px;color:var(--text-muted);font-weight:700;">📦 ORDER BOOK</div>
+          <div style="font-size:14px;color:#10b981;font-weight:700;margin-top:4px;">₹${fbOverride.orderBook}</div>
+        </div>`);
+    }
     if (fbOverride.keyCustomers) {
-      const noteLine = `<b>Key Customers / Admin Update${fbOverride.period ? ` (${fbOverride.period})` : ""}:</b> ${fbOverride.keyCustomers}`;
+      adminCards.push(`
+        <div style="background:var(--bg-card);border:1px solid #38bdf8;border-radius:8px;padding:10px;">
+          <div style="font-size:11px;color:var(--text-muted);font-weight:700;">👥 KEY CUSTOMERS</div>
+          <div style="font-size:12.5px;color:var(--text-main);font-weight:600;margin-top:4px;">${fbOverride.keyCustomers}</div>
+        </div>`);
+    }
+    if (fbOverride.adminNotes) {
+      adminCards.push(`
+        <div style="background:var(--bg-card);border:1px solid #f59e0b;border-radius:8px;padding:10px;">
+          <div style="font-size:11px;color:var(--text-muted);font-weight:700;">📝 IMPORTANT NOTE${fbOverride.period ? ` (${fbOverride.period})` : ""}</div>
+          <div style="font-size:12.5px;color:var(--text-main);margin-top:4px;">${fbOverride.adminNotes}</div>
+        </div>`);
+    }
+    if (adminCards.length) {
+      const gridHtml = `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:12px;">${adminCards.join("")}</div>`;
       safeData.businessOverview = safeData.businessOverview
-        ? `${safeData.businessOverview}<br><br>${noteLine}`
-        : noteLine;
+        ? `${safeData.businessOverview}${gridHtml}`
+        : gridHtml;
     }
   }
 
@@ -209,7 +251,6 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
   const outlook = safeData.salesOutlook || {};
   const cleanComp = (safeData.name || symbol).replace(/Limited|Ltd\.?/gi, "").trim();
 
-  // Strict Double-Layer Company News Filter (JSON + Live)
   const filterStrictCompanyNews = (items) => {
     if (!Array.isArray(items) || !items.length) return [];
     const compLow = cleanComp.toLowerCase().trim();
@@ -402,7 +443,6 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
   const iVal = Number(sh.institutions) || 0;
   const rVal = Number(sh.public) || 0;
   const savedCustomNote = localStorage.getItem(`bharatstock_custom_${symbol}`) || "";
-
   const validFutureTitle = cleanFuture[0]?.title;
 
   const detailedValuationHtml = (() => {
@@ -438,24 +478,12 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
     const curAssets = pick(latestBS, ["Current Assets"]);
     const curLiab = pick(latestBS, ["Current Liabilities"]);
 
-    const opmVal = (r.opm !== undefined && r.opm !== null && r.opm !== 0)
-      ? Number(r.opm).toFixed(2)
-      : (revenue && ebitda !== null && revenue > 0 ? ((ebitda / revenue) * 100).toFixed(2) : null);
-    const npmVal = (r.npm !== undefined && r.npm !== null && r.npm !== 0)
-      ? Number(r.npm).toFixed(2)
-      : (revenue && netIncome !== null && revenue > 0 ? ((netIncome / revenue) * 100).toFixed(2) : null);
-    const curRatioVal = (r.currentRatio !== undefined && r.currentRatio !== null && r.currentRatio !== 0)
-      ? Number(r.currentRatio).toFixed(2)
-      : (curAssets && curLiab && curLiab > 0 ? (curAssets / curLiab).toFixed(2) : null);
-    const intCovVal = (r.interestCoverage !== undefined && r.interestCoverage !== null && r.interestCoverage !== 0)
-      ? Number(r.interestCoverage).toFixed(2)
-      : (ebit !== null && intExp && Math.abs(intExp) > 0 ? (ebit / Math.abs(intExp)).toFixed(2) : null);
-    const psVal = (r.priceToSales !== undefined && r.priceToSales !== null && r.priceToSales !== 0)
-      ? Number(r.priceToSales).toFixed(2)
-      : (r.marketCap > 0 && revenue && revenue > 0 ? (r.marketCap / revenue).toFixed(2) : null);
-    const evVal = (r.enterpriseValue !== undefined && r.enterpriseValue !== null && r.enterpriseValue !== 0)
-      ? Number(r.enterpriseValue).toFixed(2)
-      : (r.marketCap > 0 ? (r.marketCap + debt - cash).toFixed(2) : null);
+    const opmVal = (r.opm !== undefined && r.opm !== null && r.opm !== 0) ? Number(r.opm).toFixed(2) : (revenue && ebitda !== null && revenue > 0 ? ((ebitda / revenue) * 100).toFixed(2) : null);
+    const npmVal = (r.npm !== undefined && r.npm !== null && r.npm !== 0) ? Number(r.npm).toFixed(2) : (revenue && netIncome !== null && revenue > 0 ? ((netIncome / revenue) * 100).toFixed(2) : null);
+    const curRatioVal = (r.currentRatio !== undefined && r.currentRatio !== null && r.currentRatio !== 0) ? Number(r.currentRatio).toFixed(2) : (curAssets && curLiab && curLiab > 0 ? (curAssets / curLiab).toFixed(2) : null);
+    const intCovVal = (r.interestCoverage !== undefined && r.interestCoverage !== null && r.interestCoverage !== 0) ? Number(r.interestCoverage).toFixed(2) : (ebit !== null && intExp && Math.abs(intExp) > 0 ? (ebit / Math.abs(intExp)).toFixed(2) : null);
+    const psVal = (r.priceToSales !== undefined && r.priceToSales !== null && r.priceToSales !== 0) ? Number(r.priceToSales).toFixed(2) : (r.marketCap > 0 && revenue && revenue > 0 ? (r.marketCap / revenue).toFixed(2) : null);
+    const evVal = (r.enterpriseValue !== undefined && r.enterpriseValue !== null && r.enterpriseValue !== 0) ? Number(r.enterpriseValue).toFixed(2) : (r.marketCap > 0 ? (r.marketCap + debt - cash).toFixed(2) : null);
 
     let rawDy = Number(r.dividendYield || liveStock.dy || fundCache[symbol]?.dy || 0);
     if (rawDy > 100) rawDy = +(rawDy / 100).toFixed(2);
@@ -526,7 +554,7 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
         </div>
       </div>
 
-      <!-- TAB 1: OVERVIEW, INTRO, CLIENTS, QVM, SWOT & RATIOS -->
+      <!-- TAB 1: OVERVIEW -->
       <div id="${symbol}_tab_overview" style="display:flex;flex-direction:column;gap:12px;">
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;">
           <div class="stat-card" style="border-color:#38bdf8;">
@@ -557,7 +585,7 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
               <h4 style="margin:0;color:var(--accent);">🏢 Business Overview</h4>
               <a href="https://www.google.com/search?q=${encodeURIComponent(cleanComp + ' major clients customers investor presentation')}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="text-decoration:none;">👥 View Key Clients ↗</a>
             </div>
-            <p style="margin:0;font-size:13px;line-height:1.6;color:var(--text-main);">${safeData.businessOverview}</p>
+            <div style="margin:0;font-size:13px;line-height:1.6;color:var(--text-main);">${safeData.businessOverview}</div>
           </div>` : ''}
 
         ${detailedValuationHtml}
@@ -628,8 +656,23 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
         </details>
       </div>
 
-      <!-- TAB 3: DIRECT CONCALL PDFS & STRICT COMPANY NEWS -->
+      <!-- TAB 3: NSE/BSE DAILY UPDATES, XBRL, PDF & NEWS -->
       <div id="${symbol}_tab_news" style="display:none;flex-direction:column;gap:12px;">
+        <div class="fin-block" style="background:rgba(14,165,233,0.08);border:1px solid rgba(56,189,248,0.35);border-radius:10px;padding:12px;">
+          <h3 style="margin-top:0;">🏛️ NSE / BSE Daily Updates, XBRL &amp; PDF Download Hub (${symbol})</h3>
+          <p style="font-size:12px;color:var(--text-muted);margin:4px 0 10px 0;">
+            यहाँ से कंपनी के लेटेस्ट तिमाही रिजल्ट, कॉर्पोरेट अनाउंसमेंट, PDF और XBRL फ़ाइलें सीधे डाउनलोड करें:
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <a href="https://www.nseindia.com/companies-listing/corporate-filings-announcements?symbol=${encodeURIComponent(symbol)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="text-decoration:none;">📥 NSE Daily Updates &amp; PDFs ↗</a>
+            <a href="https://www.nseindia.com/companies-listing/corporate-filings-financial-results?symbol=${encodeURIComponent(symbol)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="text-decoration:none;">📊 NSE Results &amp; XBRL ↗</a>
+            <a href="https://www.nseindia.com/companies-listing/corporate-filings-shareholding-pattern?symbol=${encodeURIComponent(symbol)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="text-decoration:none;">👥 NSE Shareholding XBRL ↗</a>
+            <a href="https://www.bseindia.com/corporates/ann.html" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="text-decoration:none;">🏛️ BSE Daily Announcements ↗</a>
+            ${fbOverride?.latestPdfUrl ? `<a href="${fbOverride.latestPdfUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-success btn-sm" style="text-decoration:none;">📄 Download Saved PDF ↗</a>` : ""}
+            ${fbOverride?.latestXbrlUrl ? `<a href="${fbOverride.latestXbrlUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-success btn-sm" style="text-decoration:none;">🧾 Download Saved XBRL ↗</a>` : ""}
+          </div>
+        </div>
+
         <div id="${symbol}_inapp_reader" style="display:none;background:rgba(14,165,233,0.12);border:1px solid #38bdf8;border-radius:10px;padding:14px;">
           <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
             <span id="${symbol}_reader_meta" style="font-size:11.5px;color:#38bdf8;font-weight:700;"></span>
@@ -660,7 +703,7 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
         <div class="fin-block"><h3>📰 Latest ${cleanComp} Market News</h3><div id="${symbol}_news_box">${renderInAppNewsCards(cleanNews, "morn")}</div></div>
       </div>
 
-      <!-- TAB 4: INVESTORS & SUB-INDUSTRY PEERS -->
+      <!-- TAB 4: INVESTORS & PEERS -->
       <div id="${symbol}_tab_peers" style="display:none;flex-direction:column;gap:12px;">
         <div class="fin-block">
           <h3>👥 Shareholding Pattern &amp; Promoter Pledge</h3>
