@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShareKundli — Admin Panel</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --border: #1f2937;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #d97706;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    h1, h2, h3 { margin-top: 0; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text);
+      font-size: 14px;
+    }
+    textarea { resize: vertical; min-height: 75px; }
+    button {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      color: #fff;
+      background: var(--primary);
+      transition: 0.2s;
+    }
+    button:hover { background: var(--primary-hover); }
+    .btn-success { background: var(--success); }
+    .btn-danger { background: var(--danger); }
+    .btn-secondary { background: #374151; }
+    .hidden { display: none !important; }
+    .status {
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      margin-top: 12px;
+      background: #1e293b;
+      border-left: 4px solid var(--primary);
+    }
+    .status.ok { border-left-color: var(--success); color: #86efac; }
+    .status.err { border-left-color: var(--danger); color: #fca5a5; }
+    .drop-zone {
+      border: 2px dashed #374151;
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+      color: var(--muted);
+      cursor: pointer;
+      margin-bottom: 12px;
+    }
+    .drop-zone:hover { border-color: var(--primary); color: var(--text); }
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      background: #1e293b;
+      color: #93c5fd;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+    th, td {
+      padding: 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th { color: var(--muted); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- LOGIN CARD -->
+    <div id="loginCard" class="card" style="max-width:420px; margin:60px auto;">
+      <h2>🔐 ShareKundli Admin Login</h2>
+      <p style="color:var(--muted); font-size:14px;">सिर्फ़ अधिकृत एडमिन ही XBRL/XML डेटा अपडेट कर सकते हैं।</p>
+      <div style="margin-bottom:12px;">
+        <label>Admin Email</label>
+        <input type="email" id="loginEmail" placeholder="apna_email@gmail.com" />
+      </div>
+      <div style="margin-bottom:14px;">
+        <label>Password</label>
+        <input type="password" id="loginPassword" placeholder="अपना पासवर्ड डालें" />
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button id="loginBtn" style="flex:1;">लॉगिन करें</button>
+        <button id="resetPwdBtn" class="btn-secondary" type="button">Forgot Password?</button>
+      </div>
+      <div id="loginStatus" class="status hidden"></div>
+    </div>
+
+    <!-- ADMIN PANEL -->
+    <div id="adminPanel" class="hidden">
+      <div class="card topbar">
+        <div>
+          <h2 style="margin-bottom:4px;">📊 ShareKundli — Admin Panel</h2>
+          <span class="badge" id="userBadge">Logged in</span>
+        </div>
+        <button id="logoutBtn" class="btn-danger">Logout</button>
+      </div>
+
+      <!-- STEP 1: XBRL/XML UPLOADER -->
+      <div class="card">
+        <h3>1) XBRL / XML फ़ाइल अपलोड करें (ऑटो-पार्स)</h3>
+        <p style="color:var(--muted); font-size:13px; margin-top:-6px;">
+          NSE/BSE से डाउनलोड की गई Shareholding Pattern या Financial Results XML/XBRL फ़ाइल चुनें — डेटा नीचे फ़ॉर्म में अपने-आप भर जाएगा।
+        </p>
+        <div class="drop-zone" id="dropZone">
+          <strong>यहाँ क्लिक करें या XML / XBRL फ़ाइल ड्रॉप करें</strong>
+          <input type="file" id="xmlInput" accept=".xml,.xbrl,.txt" style="display:none;" />
+        </div>
+        <div id="parseStatus" class="status hidden"></div>
+      </div>
+
+      <!-- STEP 2: EDIT & SAVE TO FIRESTORE -->
+      <div class="card">
+        <h3>2) स्टॉक फंडामेंटल डेटा जाँचें और Firebase में सेव करें</h3>
+        <div class="grid">
+          <div>
+            <label>Stock Symbol (Document ID) *</label>
+            <input type="text" id="symbol" placeholder="उदा: RELIANCE, STARHEALTH" />
+          </div>
+          <div>
+            <label>Company Name</label>
+            <input type="text" id="companyName" placeholder="उदा: Star Health Insurance" />
+          </div>
+          <div>
+            <label>Promoter Holding (%)</label>
+            <input type="number" step="0.01" id="promoterHolding" placeholder="उदा: 57.62" />
+          </div>
+          <div>
+            <label>Promoter Pledge (%)</label>
+            <input type="number" step="0.01" id="promoterPledge" placeholder="उदा: 0.00" />
+          </div>
+          <div>
+            <label>FII Holding (%)</label>
+            <input type="number" step="0.01" id="fiiHolding" placeholder="उदा: 12.40" />
+          </div>
+          <div>
+            <label>DII Holding (%)</label>
+            <input type="number" step="0.01" id="diiHolding" placeholder="उदा: 15.10" />
+          </div>
+          <div>
+            <label>TTM EPS (₹)</label>
+            <input type="number" step="0.01" id="ttmEps" placeholder="उदा: 14.50" />
+          </div>
+          <div>
+            <label>Total Shares (Crores में)</label>
+            <input type="number" step="0.0001" id="totalSharesCr" placeholder="उदा: 58.65" />
+          </div>
+          <div>
+            <label>Quarter / Period</label>
+            <input type="text" id="period" placeholder="उदा: Q2 FY27" />
+          </div>
+          <div>
+            <label>Quarterly Revenue (₹ Cr)</label>
+            <input type="number" step="0.01" id="revenueCr" placeholder="उदा: 420.5" />
+          </div>
+          <div>
+            <label>Quarterly Net Profit (₹ Cr)</label>
+            <input type="number" step="0.01" id="netProfitCr" placeholder="उदा: 45.2" />
+          </div>
+        </div>
+        <div style="margin-top:14px;">
+          <label>Key Customers / Notes / Business Update</label>
+          <textarea id="keyCustomers" placeholder="मुख्य कस्टमर, ऑर्डर बुक, या कोई ज़रूरी नोट लिखें..."></textarea>
+        </div>
+        <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
+          <button id="saveBtn" class="btn-success">💾 Save to Firebase (stock_overrides)</button>
+          <button id="clearBtn" class="btn-secondary" type="button">फ़ॉर्म साफ़ करें</button>
+        </div>
+        <div id="saveStatus" class="status hidden"></div>
+      </div>
+
+      <!-- STEP 3: RECENT SAVED RECORDS -->
+      <div class="card">
+        <div class="topbar">
+          <h3 style="margin:0;">3) Firebase में सेव हुए स्टॉक्स (stock_overrides)</h3>
+          <button id="refreshBtn" class="btn-secondary">↻ Refresh List</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Symbol</th>
+                <th>Promoter %</th>
+                <th>Pledge %</th>
+                <th>TTM EPS</th>
+                <th>Period</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="recordsBody">
+              <tr><td colspan="6" style="color:var(--muted);">लोड हो रहा है...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged,
+      sendPasswordResetEmail
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      getDoc,
+      getDocs,
+      collection,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+    // Your web app's Firebase configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyCjSpYU40CN3r8JJfzM24XmHbyLtthszpA",
+      authDomain: "sharekundli-db.firebaseapp.com",
+      projectId: "sharekundli-db",
+      storageBucket: "sharekundli-db.firebasestorage.app",
+      messagingSenderId: "930942289267",
+      appId: "1:930942289267:web:918a7801b8e8800f99f106"
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const $ = (id) => document.getElementById(id);
+
+    function showStatus(elId, msg, type = "ok") {
+      const el = $(elId);
+      el.textContent = msg;
+      el.className = "status " + type;
+      el.classList.remove("hidden");
+    }
+
+    // AUTH STATE
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        $("loginCard").classList.add("hidden");
+        $("adminPanel").classList.remove("hidden");
+        $("userBadge").textContent = "Admin: " + user.email;
+        loadStocks();
+      } else {
+        $("loginCard").classList.remove("hidden");
+        $("adminPanel").classList.add("hidden");
+      }
+    });
+
+    // LOGIN
+    $("loginBtn").addEventListener("click", async () => {
+      const email = $("loginEmail").value.trim();
+      const pass = $("loginPassword").value;
+      if (!email || !pass) return showStatus("loginStatus", "कृपया ईमेल और पासवर्ड दोनों डालें।", "err");
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+      } catch (e) {
+        showStatus("loginStatus", "लॉगिन फ़ेल हुआ: " + e.message, "err");
+      }
+    });
+
+    // PASSWORD RESET
+    $("resetPwdBtn").addEventListener("click", async () => {
+      const email = $("loginEmail").value.trim();
+      if (!email) return showStatus("loginStatus", "पहले ऊपर अपना ईमेल लिखें।", "err");
+      try {
+        await sendPasswordResetEmail(auth, email);
+        showStatus("loginStatus", "पासवर्ड रिसेट लिंक आपके ईमेल पर भेज दिया गया है।", "ok");
+      } catch (e) {
+        showStatus("loginStatus", "त्रुटि: " + e.message, "err");
+      }
+    });
+
+    // LOGOUT
+    $("logoutBtn").addEventListener("click", () => signOut(auth));
+
+    // XBRL / XML PARSER
+    const dropZone = $("dropZone");
+    const xmlInput = $("xmlInput");
+    dropZone.addEventListener("click", () => xmlInput.click());
+    dropZone.addEventListener("dragover", (e) => { e.preventDefault(); dropZone.style.borderColor = "#2563eb"; });
+    dropZone.addEventListener("dragleave", () => { dropZone.style.borderColor = "#374151"; });
+    dropZone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropZone.style.borderColor = "#374151";
+      if (e.dataTransfer.files[0]) handleXMLFile(e.dataTransfer.files[0]);
+    });
+    xmlInput.addEventListener("change", (e) => {
+      if (e.target.files[0]) handleXMLFile(e.target.files[0]);
+    });
+
+    function getTagValue(xmlDoc, names) {
+      const all = xmlDoc.getElementsByTagName("*");
+      for (const target of names) {
+        const tLower = target.toLowerCase();
+        for (let i = 0; i < all.length; i++) {
+          const local = (all[i].localName || all[i].tagName).toLowerCase();
+          if (local === tLower) {
+            const val = (all[i].textContent || "").trim();
+            if (val !== "") return val;
+          }
+        }
+      }
+      return "";
+    }
+
+    function handleXMLFile(file) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parser = new DOMParser();
+          const xml = parser.parseFromString(e.target.result, "text/xml");
+
+          const symbol = getTagValue(xml, ["Symbol", "TradingSymbol", "ScripCode"]);
+          const name = getTagValue(xml, ["NameOfTheCompany", "CompanyName"]);
+          const period = getTagValue(xml, ["ReportingQuarter", "DateOfReport", "EndDateOfReportingPeriod"]);
+          const promoter = getTagValue(xml, [
+            "ShareholdingAsAPercentageOfTotalNumberOfSharesPromoterAndPromoterGroup",
+            "PercentageOfShareholdingOfPromoterAndPromoterGroup"
+          ]);
+          const pledge = getTagValue(xml, [
+            "NumberOfSharesPledgedOrOtherwiseEncumberedAsAPercentageOfTotalShares",
+            "PercentageOfSharesPledgedOrOtherwiseEncumbered"
+          ]);
+          const eps = getTagValue(xml, [
+            "BasicEarningsLossPerShareFromContinuingAndDiscontinuedOperations",
+            "BasicEarningsPerShare",
+            "DilutedEarningsPerShare"
+          ]);
+          const revenue = getTagValue(xml, ["RevenueFromOperations", "IncomeFromOperations"]);
+          const profit = getTagValue(xml, ["ProfitLossForPeriod", "NetProfitLossForPeriod"]);
+
+          if (symbol) $("symbol").value = symbol.toUpperCase();
+          if (name) $("companyName").value = name;
+          if (period) $("period").value = period;
+          if (promoter) $("promoterHolding").value = parseFloat(promoter);
+          if (pledge) $("promoterPledge").value = parseFloat(pledge);
+          if (eps) $("ttmEps").value = parseFloat(eps);
+          if (revenue) $("revenueCr").value = (parseFloat(revenue) / 10000000).toFixed(2);
+          if (profit) $("netProfitCr").value = (parseFloat(profit) / 10000000).toFixed(2);
+
+          showStatus(
+            "parseStatus",
+            `फ़ाइल "${file.name}" पढ़ ली गई! कृपया नीचे के मान जाँचकर "Save to Firebase" दबाएँ।`,
+            "ok"
+          );
+        } catch (err) {
+          showStatus("parseStatus", "XML पार्स करने में त्रुटि: " + err.message, "err");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // SAVE TO FIRESTORE
+    $("saveBtn").addEventListener("click", async () => {
+      const symbol = $("symbol").value.trim().toUpperCase();
+      if (!symbol) return showStatus("saveStatus", "कृपया कम से कम Stock Symbol ज़रूर भरें।", "err");
+
+      const numOrNull = (id) => {
+        const v = $(id).value.trim();
+        return v === "" ? null : parseFloat(v);
+      };
+
+      const payload = {
+        symbol,
+        companyName: $("companyName").value.trim(),
+        promoterHolding: numOrNull("promoterHolding"),
+        promoterPledge: numOrNull("promoterPledge"),
+        fiiHolding: numOrNull("fiiHolding"),
+        diiHolding: numOrNull("diiHolding"),
+        ttmEps: numOrNull("ttmEps"),
+        totalSharesCr: numOrNull("totalSharesCr"),
+        period: $("period").value.trim(),
+        revenueCr: numOrNull("revenueCr"),
+        netProfitCr: numOrNull("netProfitCr"),
+        keyCustomers: $("keyCustomers").value.trim(),
+        updatedAt: serverTimestamp(),
+        updatedBy: auth.currentUser ? auth.currentUser.email : ""
+      };
+
+      try {
+        await setDoc(doc(db, "stock_overrides", symbol), payload, { merge: true });
+        showStatus("saveStatus", `✅ ${symbol} का डेटा Firebase (stock_overrides) में सफलतापूर्वक सेव हो गया!`, "ok");
+        loadStocks();
+      } catch (e) {
+        showStatus("saveStatus", "सेव करने में त्रुटि (Firestore Rules जाँचें): " + e.message, "err");
+      }
+    });
+
+    // CLEAR FORM
+    $("clearBtn").addEventListener("click", () => {
+      ["symbol","companyName","promoterHolding","promoterPledge","fiiHolding","diiHolding","ttmEps","totalSharesCr","period","revenueCr","netProfitCr","keyCustomers"].forEach((id) => $(id).value = "");
+    });
+
+    // LOAD STOCKS TABLE
+    async function loadStocks() {
+      const tbody = $("recordsBody");
+      tbody.innerHTML = '<tr><td colspan="6" style="color:var(--muted);">लोड हो रहा है...</td></tr>';
+      try {
+        const snap = await getDocs(collection(db, "stock_overrides"));
+        if (snap.empty) {
+          tbody.innerHTML = '<tr><td colspan="6" style="color:var(--muted);">अभी कोई स्टॉक सेव नहीं है।</td></tr>';
+          return;
+        }
+        tbody.innerHTML = "";
+        snap.forEach((docSnap) => {
+          const d = docSnap.data();
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td><strong>${docSnap.id}</strong></td>
+            <td>${d.promoterHolding ?? "-"}%</td>
+            <td>${d.promoterPledge ?? "-"}%</td>
+            <td>${d.ttmEps ?? "-"}</td>
+            <td>${d.period || "-"}</td>
+            <td><button class="btn-secondary" style="padding:5px 10px; font-size:12px;" data-sym="${docSnap.id}">Edit</button></td>
+          `;
+          tr.querySelector("button").addEventListener("click", () => fillForm(docSnap.id, d));
+          tbody.appendChild(tr);
+        });
+      } catch (e) {
+        tbody.innerHTML = `<tr><td colspan="6" style="color:#fca5a5;">लोड त्रुटि: ${e.message}</td></tr>`;
+      }
+    }
+
+    function fillForm(id, d) {
+      $("symbol").value = id;
+      $("companyName").value = d.companyName || "";
+      $("promoterHolding").value = d.promoterHolding ?? "";
+      $("promoterPledge").value = d.promoterPledge ?? "";
+      $("fiiHolding").value = d.fiiHolding ?? "";
+      $("diiHolding").value = d.diiHolding ?? "";
+      $("ttmEps").value = d.ttmEps ?? "";
+      $("totalSharesCr").value = d.totalSharesCr ?? "";
+      $("period").value = d.period || "";
+      $("revenueCr").value = d.revenueCr ?? "";
+      $("netProfitCr").value = d.netProfitCr ?? "";
+      $("keyCustomers").value = d.keyCustomers || "";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    $("refreshBtn").addEventListener("click", loadStocks);
+  </script>
+</body>
+</html>
