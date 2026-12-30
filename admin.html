@@ -15,16 +15,10 @@
       --primary-hover: #1d4ed8;
       --success: #16a34a;
       --danger: #dc2626;
-      --warning: #d97706;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      padding: 20px;
-    }
-    .container { max-width: 960px; margin: 0 auto; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 20px; }
+    .container { max-width: 980px; margin: 0 auto; }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -33,24 +27,9 @@
       margin-bottom: 20px;
     }
     h1, h2, h3 { margin-top: 0; }
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-    }
-    label {
-      display: block;
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 5px;
-    }
+    .topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 5px; }
     input, textarea, select {
       width: 100%;
       padding: 10px 12px;
@@ -105,17 +84,8 @@
       background: #1e293b;
       color: #93c5fd;
     }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 12px;
-      font-size: 14px;
-    }
-    th, td {
-      padding: 10px;
-      border-bottom: 1px solid var(--border);
-      text-align: left;
-    }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
+    th, td { padding: 10px; border-bottom: 1px solid var(--border); text-align: left; }
     th { color: var(--muted); font-weight: 600; }
   </style>
 </head>
@@ -200,8 +170,8 @@
             <input type="number" step="0.0001" id="totalSharesCr" placeholder="उदा: 58.65" />
           </div>
           <div>
-            <label>Quarter / Period</label>
-            <input type="text" id="period" placeholder="उदा: Q2 FY27" />
+            <label>Quarter / Period (YYYY-MM-DD या Q3 FY27)</label>
+            <input type="text" id="period" placeholder="उदा: 2026-12-31" />
           </div>
           <div>
             <label>Quarterly Revenue (₹ Cr)</label>
@@ -212,10 +182,31 @@
             <input type="number" step="0.01" id="netProfitCr" placeholder="उदा: 45.2" />
           </div>
         </div>
-        <div style="margin-top:14px;">
-          <label>Key Customers / Notes / Business Update</label>
-          <textarea id="keyCustomers" placeholder="मुख्य कस्टमर, ऑर्डर बुक, या कोई ज़रूरी नोट लिखें..."></textarea>
+
+        <div class="grid" style="margin-top:14px;">
+          <div>
+            <label>📦 Order Book (₹ Cr)</label>
+            <input type="text" id="orderBook" placeholder="उदा: 1,250 Cr" />
+          </div>
+          <div>
+            <label>👥 Key Customers (मुख्य कस्टमर)</label>
+            <input type="text" id="keyCustomers" placeholder="उदा: Tata Motors, L&T, Reliance" />
+          </div>
+          <div>
+            <label>📄 Latest Result / Concall PDF Link (Optional)</label>
+            <input type="url" id="latestPdfUrl" placeholder="https://nsearchives.nseindia.com/..." />
+          </div>
+          <div>
+            <label>🧾 Latest XBRL File Link (Optional)</label>
+            <input type="url" id="latestXbrlUrl" placeholder="https://nsearchives.nseindia.com/..." />
+          </div>
         </div>
+
+        <div style="margin-top:14px;">
+          <label>📝 Important Notes / Business Update</label>
+          <textarea id="adminNotes" placeholder="कंपनी का नया प्लांट, मैनेजमेंट गाइडेंस या कोई ज़रूरी नोट लिखें..."></textarea>
+        </div>
+
         <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
           <button id="saveBtn" class="btn-success">💾 Save to Firebase (stock_overrides)</button>
           <button id="clearBtn" class="btn-secondary" type="button">फ़ॉर्म साफ़ करें</button>
@@ -237,12 +228,13 @@
                 <th>Promoter %</th>
                 <th>Pledge %</th>
                 <th>TTM EPS</th>
+                <th>Order Book</th>
                 <th>Period</th>
                 <th>Action</th>
               </tr>
             </thead>
             <tbody id="recordsBody">
-              <tr><td colspan="6" style="color:var(--muted);">लोड हो रहा है...</td></tr>
+              <tr><td colspan="7" style="color:var(--muted);">लोड हो रहा है...</td></tr>
             </tbody>
           </table>
         </div>
@@ -263,13 +255,11 @@
       getFirestore,
       doc,
       setDoc,
-      getDoc,
       getDocs,
       collection,
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-    // Your web app's Firebase configuration
     const firebaseConfig = {
       apiKey: "AIzaSyCjSpYU40CN3r8JJfzM24XmHbyLtthszpA",
       authDomain: "sharekundli-db.firebaseapp.com",
@@ -279,7 +269,6 @@
       appId: "1:930942289267:web:918a7801b8e8800f99f106"
     };
 
-    // Initialize Firebase
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
@@ -293,7 +282,6 @@
       el.classList.remove("hidden");
     }
 
-    // AUTH STATE
     onAuthStateChanged(auth, (user) => {
       if (user) {
         $("loginCard").classList.add("hidden");
@@ -306,7 +294,6 @@
       }
     });
 
-    // LOGIN
     $("loginBtn").addEventListener("click", async () => {
       const email = $("loginEmail").value.trim();
       const pass = $("loginPassword").value;
@@ -318,7 +305,6 @@
       }
     });
 
-    // PASSWORD RESET
     $("resetPwdBtn").addEventListener("click", async () => {
       const email = $("loginEmail").value.trim();
       if (!email) return showStatus("loginStatus", "पहले ऊपर अपना ईमेल लिखें।", "err");
@@ -330,10 +316,8 @@
       }
     });
 
-    // LOGOUT
     $("logoutBtn").addEventListener("click", () => signOut(auth));
 
-    // XBRL / XML PARSER
     const dropZone = $("dropZone");
     const xmlInput = $("xmlInput");
     dropZone.addEventListener("click", () => xmlInput.click());
@@ -372,7 +356,7 @@
 
           const symbol = getTagValue(xml, ["Symbol", "TradingSymbol", "ScripCode"]);
           const name = getTagValue(xml, ["NameOfTheCompany", "CompanyName"]);
-          const period = getTagValue(xml, ["ReportingQuarter", "DateOfReport", "EndDateOfReportingPeriod"]);
+          const period = getTagValue(xml, ["EndDateOfReportingPeriod", "DateOfReport", "ReportingQuarter"]);
           const promoter = getTagValue(xml, [
             "ShareholdingAsAPercentageOfTotalNumberOfSharesPromoterAndPromoterGroup",
             "PercentageOfShareholdingOfPromoterAndPromoterGroup"
@@ -398,11 +382,7 @@
           if (revenue) $("revenueCr").value = (parseFloat(revenue) / 10000000).toFixed(2);
           if (profit) $("netProfitCr").value = (parseFloat(profit) / 10000000).toFixed(2);
 
-          showStatus(
-            "parseStatus",
-            `फ़ाइल "${file.name}" पढ़ ली गई! कृपया नीचे के मान जाँचकर "Save to Firebase" दबाएँ।`,
-            "ok"
-          );
+          showStatus("parseStatus", `फ़ाइल "${file.name}" पढ़ ली गई! कृपया मान जाँचकर "Save to Firebase" दबाएँ।`, "ok");
         } catch (err) {
           showStatus("parseStatus", "XML पार्स करने में त्रुटि: " + err.message, "err");
         }
@@ -410,7 +390,6 @@
       reader.readAsText(file);
     }
 
-    // SAVE TO FIRESTORE
     $("saveBtn").addEventListener("click", async () => {
       const symbol = $("symbol").value.trim().toUpperCase();
       if (!symbol) return showStatus("saveStatus", "कृपया कम से कम Stock Symbol ज़रूर भरें।", "err");
@@ -432,7 +411,11 @@
         period: $("period").value.trim(),
         revenueCr: numOrNull("revenueCr"),
         netProfitCr: numOrNull("netProfitCr"),
+        orderBook: $("orderBook").value.trim(),
         keyCustomers: $("keyCustomers").value.trim(),
+        adminNotes: $("adminNotes").value.trim(),
+        latestPdfUrl: $("latestPdfUrl").value.trim(),
+        latestXbrlUrl: $("latestXbrlUrl").value.trim(),
         updatedAt: serverTimestamp(),
         updatedBy: auth.currentUser ? auth.currentUser.email : ""
       };
@@ -446,19 +429,18 @@
       }
     });
 
-    // CLEAR FORM
+    const allIds = ["symbol","companyName","promoterHolding","promoterPledge","fiiHolding","diiHolding","ttmEps","totalSharesCr","period","revenueCr","netProfitCr","orderBook","keyCustomers","adminNotes","latestPdfUrl","latestXbrlUrl"];
     $("clearBtn").addEventListener("click", () => {
-      ["symbol","companyName","promoterHolding","promoterPledge","fiiHolding","diiHolding","ttmEps","totalSharesCr","period","revenueCr","netProfitCr","keyCustomers"].forEach((id) => $(id).value = "");
+      allIds.forEach((id) => $(id).value = "");
     });
 
-    // LOAD STOCKS TABLE
     async function loadStocks() {
       const tbody = $("recordsBody");
-      tbody.innerHTML = '<tr><td colspan="6" style="color:var(--muted);">लोड हो रहा है...</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="7" style="color:var(--muted);">लोड हो रहा है...</td></tr>';
       try {
         const snap = await getDocs(collection(db, "stock_overrides"));
         if (snap.empty) {
-          tbody.innerHTML = '<tr><td colspan="6" style="color:var(--muted);">अभी कोई स्टॉक सेव नहीं है।</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="7" style="color:var(--muted);">अभी कोई स्टॉक सेव नहीं है।</td></tr>';
           return;
         }
         tbody.innerHTML = "";
@@ -470,14 +452,15 @@
             <td>${d.promoterHolding ?? "-"}%</td>
             <td>${d.promoterPledge ?? "-"}%</td>
             <td>${d.ttmEps ?? "-"}</td>
+            <td>${d.orderBook || "-"}</td>
             <td>${d.period || "-"}</td>
-            <td><button class="btn-secondary" style="padding:5px 10px; font-size:12px;" data-sym="${docSnap.id}">Edit</button></td>
+            <td><button class="btn-secondary" style="padding:5px 10px; font-size:12px;">Edit</button></td>
           `;
           tr.querySelector("button").addEventListener("click", () => fillForm(docSnap.id, d));
           tbody.appendChild(tr);
         });
       } catch (e) {
-        tbody.innerHTML = `<tr><td colspan="6" style="color:#fca5a5;">लोड त्रुटि: ${e.message}</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" style="color:#fca5a5;">लोड त्रुटि: ${e.message}</td></tr>`;
       }
     }
 
@@ -493,7 +476,11 @@
       $("period").value = d.period || "";
       $("revenueCr").value = d.revenueCr ?? "";
       $("netProfitCr").value = d.netProfitCr ?? "";
+      $("orderBook").value = d.orderBook || "";
       $("keyCustomers").value = d.keyCustomers || "";
+      $("adminNotes").value = d.adminNotes || "";
+      $("latestPdfUrl").value = d.latestPdfUrl || "";
+      $("latestXbrlUrl").value = d.latestXbrlUrl || "";
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
