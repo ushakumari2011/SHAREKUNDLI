@@ -6,6 +6,33 @@ let currentChartMode = "NSE";
 let currentTF = "1D";
 let lastFilteredRows = [];
 
+const SK_SCRIPT_FIREBASE_CONFIG = {
+  apiKey: "AIzaSyCjSpYU40CN3r8JJfzM24XmHbyLtthszpA",
+  authDomain: "sharekundli-db.firebaseapp.com",
+  projectId: "sharekundli-db",
+  storageBucket: "sharekundli-db.firebasestorage.app",
+  messagingSenderId: "930942289267",
+  appId: "1:930942289267:web:918a7801b8e8800f99f106"
+};
+
+async function fetchAllStockOverrides() {
+  try {
+    const { initializeApp, getApps } = await import("https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js");
+    const { getFirestore, collection, getDocs } = await import("https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js");
+    const app = getApps().find((a) => a.name === "sharekundli-db") || initializeApp(SK_SCRIPT_FIREBASE_CONFIG, "sharekundli-db");
+    const db = getFirestore(app);
+    const snap = await getDocs(collection(db, "stock_overrides"));
+    const map = {};
+    snap.forEach((d) => {
+      map[d.id.toUpperCase()] = d.data();
+    });
+    return map;
+  } catch (e) {
+    console.warn("Firebase overrides fetch skipped:", e);
+    return {};
+  }
+}
+
 const state = {
   search: "",
   sector: "ALL",
@@ -182,25 +209,55 @@ function getChartThemeColors() {
 async function loadStocksData() {
   const badge = document.getElementById("status-badge");
   try {
-    const res = await fetch(`stocks_data.json?t=${Date.now()}`, { cache: "no-store" });
+    const [res, overridesMap] = await Promise.all([
+      fetch(`stocks_data.json?t=${Date.now()}`, { cache: "no-store" }),
+      fetchAllStockOverrides(),
+    ]);
     if (!res.ok) throw new Error("stocks_data.json not found");
     const raw = await res.json();
 
     allStocks = raw.map((s) => {
-      const dvm = computeStockQVM(s);
+      const ov = overridesMap[(s.symbol || "").toUpperCase()] || null;
+      const merged = { ...s };
+
+      if (ov) {
+        if (ov.companyName) merged.name = ov.companyName;
+        if (ov.promoterHolding !== null && ov.promoterHolding !== undefined) merged.promoterHolding = Number(ov.promoterHolding);
+        if (ov.promoterPledge !== null && ov.promoterPledge !== undefined) merged.promoterPledge = Number(ov.promoterPledge);
+        if (ov.fiiHolding !== null && ov.fiiHolding !== undefined) merged.fiiHolding = Number(ov.fiiHolding);
+        if (ov.diiHolding !== null && ov.diiHolding !== undefined) merged.diiHolding = Number(ov.diiHolding);
+        if (ov.ttmEps !== null && ov.ttmEps !== undefined && Number(ov.ttmEps) > 0) {
+          merged.ttmEps = Number(ov.ttmEps);
+          if (merged.cmp > 0) merged.pe = +(merged.cmp / merged.ttmEps).toFixed(2);
+        }
+        if (ov.totalSharesCr !== null && ov.totalSharesCr !== undefined && Number(ov.totalSharesCr) > 0) {
+          merged.totalSharesCr = Number(ov.totalSharesCr);
+          if (merged.cmp > 0) merged.marketCap = +(merged.cmp * merged.totalSharesCr).toFixed(2);
+        }
+        if (ov.period) merged.period = ov.period;
+        if (ov.revenueCr !== null && ov.revenueCr !== undefined) merged.revenueCr = Number(ov.revenueCr);
+        if (ov.netProfitCr !== null && ov.netProfitCr !== undefined) merged.netProfitCr = Number(ov.netProfitCr);
+        if (ov.orderBook) merged.orderBook = ov.orderBook;
+        if (ov.keyCustomers) merged.keyCustomers = ov.keyCustomers;
+        if (ov.adminNotes) merged.adminNotes = ov.adminNotes;
+        if (ov.latestPdfUrl) merged.latestPdfUrl = ov.latestPdfUrl;
+        if (ov.latestXbrlUrl) merged.latestXbrlUrl = ov.latestXbrlUrl;
+      }
+
+      const dvm = computeStockQVM(merged);
       return {
-        ...s,
-        exchange: s.exchange || "NSE",
-        listedOn: s.listedOn || s.exchange || "NSE",
-        promoterPledge: s.promoterPledge ?? 0,
-        weeklyRsi: s.weeklyRsi || s.rsi || 50,
+        ...merged,
+        exchange: merged.exchange || "NSE",
+        listedOn: merged.listedOn || merged.exchange || "NSE",
+        promoterPledge: merged.promoterPledge ?? 0,
+        weeklyRsi: merged.weeklyRsi || merged.rsi || 50,
         dvmScore: dvm.total,
         durabilityScore: dvm.d,
         valuationScore: dvm.v,
         momentumScore: dvm.m,
-        pattern: s.pattern || "None",
-        patternSignal: s.patternSignal || "Neutral",
-        volRatio: s.avgVolume > 0 ? +(s.volume / s.avgVolume).toFixed(2) : 0,
+        pattern: merged.pattern || "None",
+        patternSignal: merged.patternSignal || "Neutral",
+        volRatio: merged.avgVolume > 0 ? +(merged.volume / merged.avgVolume).toFixed(2) : 0,
       };
     });
     window.allStocks = allStocks;
