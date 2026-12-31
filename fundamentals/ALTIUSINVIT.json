@@ -129,22 +129,23 @@
   "ratios": {
     "marketCap": 52826.68,
     "pe": 42.8,
-    "pb": 4.61,
-    "peg": 7.37,
-    "evEbitda": 11.77,
-    "roe": 0.0,
+    "pb": 5.57,
+    "peg": 7.31,
+    "evEbitda": 11.69,
+    "roe": 10.83,
     "roce": 8.53,
-    "debtToEquity": 4.59,
-    "bookValue": 37.62,
+    "debtToEquity": 5.56,
+    "bookValue": 31.11,
     "eps": 4.05,
     "fiftyTwoWeekHigh": 180.0,
     "fiftyTwoWeekLow": 145.5,
-    "dividendYield": 868.0,
-    "opm": 23.04,
-    "npm": 5.2,
+    "dividendYield": 876.0,
+    "opm": 23.81,
+    "npm": 5.1,
     "priceToSales": 2.19,
-    "enterpriseValue": 103912.08,
-    "interestCoverage": 1.32
+    "enterpriseValue": 104204.48,
+    "interestCoverage": 1.32,
+    "currentRatio": 0.72
   },
   "quarterlyResults": {
     "Sep 2026": {
@@ -1135,5 +1136,6 @@
       "Purchase Of Investment": -1880.0
     }
   },
-  "roce": 8.53
+  "roce": 8.53,
+  "roe": 10.83
 }
