@@ -74,6 +74,105 @@ async function fetchStockOverride(symbol) {
   }
 }
 
+window.switchEcQuarterTab = function (symbol, qKey, btnEl) {
+  const wrap = document.getElementById(`${symbol}_ec_wrap`);
+  if (!wrap) return;
+  wrap.querySelectorAll(".ec-q-pane").forEach(p => (p.style.display = "none"));
+  const target = document.getElementById(`${symbol}_ec_pane_${qKey.replace(/[^a-zA-Z0-9_-]/g, "_")}`);
+  if (target) target.style.display = "block";
+  wrap.querySelectorAll(".ec-q-btn").forEach(b => (b.className = "btn btn-secondary btn-sm ec-q-btn"));
+  if (btnEl) btnEl.className = "btn btn-primary btn-sm ec-q-btn";
+};
+
+function buildEarningsCallSummaryHTML(symbol, fbOverride, fallbackOutlook) {
+  const ecMap = {};
+  if (fbOverride && fbOverride.earningsCalls && typeof fbOverride.earningsCalls === "object") {
+    Object.keys(fbOverride.earningsCalls).forEach(k => {
+      if (fbOverride.earningsCalls[k]) ecMap[k] = fbOverride.earningsCalls[k];
+    });
+  }
+  // बैकवर्ड कम्पैटिबिलिटी: अगर पुराने रिकॉर्ड में सीधे orderBook/keyCustomers/adminNotes हैं
+  if (!Object.keys(ecMap).length && fbOverride && (fbOverride.orderBook || fbOverride.keyCustomers || fbOverride.adminNotes)) {
+    const fallbackKey = (fbOverride.period || "Latest").trim();
+    ecMap[fallbackKey] = {
+      orderBook: fbOverride.orderBook || "",
+      keyCustomers: fbOverride.keyCustomers || "",
+      adminNotes: fbOverride.adminNotes || "",
+      pdfUrl: fbOverride.latestPdfUrl || "",
+      xbrlUrl: fbOverride.latestXbrlUrl || ""
+    };
+  }
+
+  const qKeys = Object.keys(ecMap).sort((a, b) => b.localeCompare(a));
+  if (!qKeys.length) {
+    return `
+      <div class="fin-block" style="border:1px solid var(--border-color);background:rgba(56,189,248,0.04);">
+        <h3 style="margin-top:0;">🎙️ Earnings Call Summary</h3>
+        <div style="font-size:12.5px;color:var(--text-muted);line-height:1.6;">
+          इस कंपनी का मैनुअल <b>Earnings Call Summary</b> अभी अपडेट नहीं किया गया है। अभी के लिए <b>Yahoo Finance / Auto-Sync</b> से प्राप्त सारांश:
+          <div style="margin-top:8px;padding:10px 12px;border-radius:8px;background:var(--bg-card);border-left:3px solid #38bdf8;color:var(--text-main);">
+            <b>Outlook:</b> ${fallbackOutlook?.direction || "Stable Trend"} — ${fallbackOutlook?.outlookSummary || "Revenue trajectory will be updated after quarterly filings."}
+          </div>
+        </div>
+      </div>`;
+  }
+
+  const cardsConfig = [
+    { key: "orderBook", title: "📦 Order Book / Deal Pipeline / Loan Book", color: "#10b981", bg: "rgba(16,185,129,0.08)" },
+    { key: "marginCost", title: "📊 Margin & Cost Pressure", color: "#38bdf8", bg: "rgba(56,189,248,0.08)" },
+    { key: "capexInvestments", title: "🏗️ Capex & Investments", color: "#a855f7", bg: "rgba(168,85,247,0.08)" },
+    { key: "keyCustomers", title: "👥 Key Customers & Segments", color: "#0ea5e9", bg: "rgba(14,165,233,0.08)" },
+    { key: "operationalHighlights", title: "⚙️ Operational Highlights & Network", color: "#14b8a6", bg: "rgba(20,184,166,0.08)" },
+    { key: "managementGuidance", title: "🧭 Management Guidance & Future Roadmap", color: "#6366f1", bg: "rgba(99,102,241,0.08)" },
+    { key: "adminNotes", title: "🛡️ Important Notes & Risks (Debt, Cash Flow, Dividend & Auditor)", color: "#f59e0b", bg: "rgba(245,158,11,0.08)", fullWidth: true }
+  ];
+
+  const tabsHtml = qKeys.map((q, idx) => `
+    <button type="button" class="btn ${idx === 0 ? "btn-primary" : "btn-secondary"} btn-sm ec-q-btn" onclick="window.switchEcQuarterTab('${symbol}','${q.replace(/'/g, "\\'")}',this)">
+      📅 ${q}
+    </button>
+  `).join("");
+
+  const panesHtml = qKeys.map((q, idx) => {
+    const ec = ecMap[q] || {};
+    const safeId = `${symbol}_ec_pane_${q.replace(/[^a-zA-Z0-9_-]/g, "_")}`;
+    const visibleCards = cardsConfig.filter(c => (ec[c.key] || "").trim() !== "");
+
+    const cardsHtml = visibleCards.length
+      ? `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:10px;">
+          ${visibleCards.map(c => `
+            <div style="background:${c.bg};border:1px solid ${c.color};border-radius:10px;padding:12px;${c.fullWidth ? "grid-column:1 / -1;" : ""}">
+              <div style="font-size:11.5px;font-weight:700;color:${c.color};text-transform:uppercase;letter-spacing:0.3px;margin-bottom:6px;">${c.title}</div>
+              <div style="font-size:12.5px;line-height:1.6;color:var(--text-main);white-space:pre-line;">${ec[c.key]}</div>
+            </div>
+          `).join("")}
+        </div>`
+      : `<div style="font-size:12.5px;color:var(--text-muted);padding:10px 0;">इस क्वार्टर (${q}) के लिए अभी कोई नोट्स नहीं जोड़े गए हैं।</div>`;
+
+    const linksHtml = (ec.pdfUrl || ec.xbrlUrl)
+      ? `<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+          ${ec.pdfUrl ? `<a href="${ec.pdfUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="text-decoration:none;">📄 Concall / Result PDF (${q}) ↗</a>` : ""}
+          ${ec.xbrlUrl ? `<a href="${ec.xbrlUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="text-decoration:none;">🧾 XBRL Filing (${q}) ↗</a>` : ""}
+        </div>`
+      : "";
+
+    return `
+      <div id="${safeId}" class="ec-q-pane" style="display:${idx === 0 ? "block" : "none"};">
+        ${cardsHtml}
+        ${linksHtml}
+      </div>`;
+  }).join("");
+
+  return `
+    <div id="${symbol}_ec_wrap" class="fin-block" style="border:1px solid rgba(56,189,248,0.35);background:linear-gradient(180deg,rgba(15,23,42,0.85),rgba(15,23,42,0.55));">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+        <h3 style="margin:0;color:var(--accent);">🎙️ Earnings Call Summary (Quarter-wise)</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">${tabsHtml}</div>
+      </div>
+      ${panesHtml}
+    </div>`;
+}
+
 window.renderProResearch = async function (symbol, containerId, allStocksList = []) {
   const container = document.getElementById(containerId);
   if (!container) return;
@@ -175,7 +274,6 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
       }
     }
 
-    // 1) Quarterly Results टेबल और Chart में नया क्वार्टर कॉलम ऑटो-ऐड
     if (fbOverride.period && (fbOverride.revenueCr !== null || fbOverride.netProfitCr !== null || fbOverride.ttmEps !== null)) {
       safeData.quarterlyResults = safeData.quarterlyResults || {};
       const qKey = fbOverride.period.trim();
@@ -191,36 +289,6 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
         existingQ["Basic EPS"] = Number(fbOverride.ttmEps);
       }
       safeData.quarterlyResults[qKey] = existingQ;
-    }
-
-    // 2) Order Book, Key Customers और Important Notes के 3 अलग-अलग कार्ड
-    const adminCards = [];
-    if (fbOverride.orderBook) {
-      adminCards.push(`
-        <div style="background:var(--bg-card);border:1px solid #10b981;border-radius:8px;padding:10px;">
-          <div style="font-size:11px;color:var(--text-muted);font-weight:700;">📦 ORDER BOOK</div>
-          <div style="font-size:14px;color:#10b981;font-weight:700;margin-top:4px;">₹${fbOverride.orderBook}</div>
-        </div>`);
-    }
-    if (fbOverride.keyCustomers) {
-      adminCards.push(`
-        <div style="background:var(--bg-card);border:1px solid #38bdf8;border-radius:8px;padding:10px;">
-          <div style="font-size:11px;color:var(--text-muted);font-weight:700;">👥 KEY CUSTOMERS</div>
-          <div style="font-size:12.5px;color:var(--text-main);font-weight:600;margin-top:4px;">${fbOverride.keyCustomers}</div>
-        </div>`);
-    }
-    if (fbOverride.adminNotes) {
-      adminCards.push(`
-        <div style="background:var(--bg-card);border:1px solid #f59e0b;border-radius:8px;padding:10px;">
-          <div style="font-size:11px;color:var(--text-muted);font-weight:700;">📝 IMPORTANT NOTE${fbOverride.period ? ` (${fbOverride.period})` : ""}</div>
-          <div style="font-size:12.5px;color:var(--text-main);margin-top:4px;">${fbOverride.adminNotes}</div>
-        </div>`);
-    }
-    if (adminCards.length) {
-      const gridHtml = `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:12px;">${adminCards.join("")}</div>`;
-      safeData.businessOverview = safeData.businessOverview
-        ? `${safeData.businessOverview}${gridHtml}`
-        : gridHtml;
     }
   }
 
@@ -641,10 +709,11 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
         </div>
       </div>
 
-      <!-- TAB 2: QUARTERLY & ANNUAL FINANCIALS -->
+      <!-- TAB 2: QUARTERLY & ANNUAL FINANCIALS + EARNINGS CALL SUMMARY -->
       <div id="${symbol}_tab_fin" style="display:none;flex-direction:column;gap:14px;">
         ${buildVisualChart(safeData.quarterlyResults, "📊 Quarterly Sales vs Net Profit Chart (₹ Cr)")}
         <div class="fin-block"><h3>📅 Quarterly Results (with QoQ % Change)</h3>${buildFinancialTable(safeData.quarterlyResults, "Quarterly Results", "PL")}</div>
+        ${buildEarningsCallSummaryHTML(symbol, fbOverride, outlook)}
         <div class="fin-block"><h3>📈 Annual Profit &amp; Loss</h3>${buildFinancialTable(safeData.profitLoss, "Annual Profit & Loss", "PL")}</div>
         <details style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:10px;padding:10px;">
           <summary style="cursor:pointer;font-weight:700;color:var(--accent);font-size:14px;">🏦 + View Full Balance Sheet</summary>
