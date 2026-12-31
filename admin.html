@@ -15,10 +15,11 @@
       --primary-hover: #1d4ed8;
       --success: #16a34a;
       --danger: #dc2626;
+      --accent: #38bdf8;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); padding: 20px; }
-    .container { max-width: 980px; margin: 0 auto; }
+    .container { max-width: 1020px; margin: 0 auto; }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -26,10 +27,11 @@
       padding: 20px;
       margin-bottom: 20px;
     }
-    h1, h2, h3 { margin-top: 0; }
+    h1, h2, h3, h4 { margin-top: 0; }
     .topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
-    label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 5px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+    label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
     input, textarea, select {
       width: 100%;
       padding: 10px 12px;
@@ -39,7 +41,8 @@
       color: var(--text);
       font-size: 14px;
     }
-    textarea { resize: vertical; min-height: 75px; }
+    input:focus, textarea:focus { outline: none; border-color: var(--accent); }
+    textarea { resize: vertical; min-height: 82px; line-height: 1.45; }
     button {
       padding: 10px 16px;
       border: none;
@@ -84,6 +87,17 @@
       background: #1e293b;
       color: #93c5fd;
     }
+    .section-divider {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px dashed #334155;
+    }
+    .ec-box {
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 14px;
+    }
     table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
     th, td { padding: 10px; border-bottom: 1px solid var(--border); text-align: left; }
     th { color: var(--muted); font-weight: 600; }
@@ -94,7 +108,7 @@
     <!-- LOGIN CARD -->
     <div id="loginCard" class="card" style="max-width:420px; margin:60px auto;">
       <h2>🔐 ShareKundli Admin Login</h2>
-      <p style="color:var(--muted); font-size:14px;">सिर्फ़ अधिकृत एडमिन ही XBRL/XML डेटा अपडेट कर सकते हैं।</p>
+      <p style="color:var(--muted); font-size:14px;">सिर्फ़ अधिकृत एडमिन ही XBRL/XML व Earnings Call डेटा अपडेट कर सकते हैं।</p>
       <div style="margin-bottom:12px;">
         <label>Admin Email</label>
         <input type="email" id="loginEmail" placeholder="apna_email@gmail.com" />
@@ -139,19 +153,19 @@
         <div class="grid">
           <div>
             <label>Stock Symbol (Document ID) *</label>
-            <input type="text" id="symbol" placeholder="उदा: RELIANCE, STARHEALTH" />
+            <input type="text" id="symbol" placeholder="उदा: ASHOKLEY, RELIANCE" />
           </div>
           <div>
             <label>Company Name</label>
-            <input type="text" id="companyName" placeholder="उदा: Star Health Insurance" />
+            <input type="text" id="companyName" placeholder="उदा: ASHOK LEYLAND LIMITED" />
           </div>
           <div>
             <label>Promoter Holding (%)</label>
-            <input type="number" step="0.01" id="promoterHolding" placeholder="उदा: 57.62" />
+            <input type="number" step="0.01" id="promoterHolding" placeholder="उदा: 51.51" />
           </div>
           <div>
             <label>Promoter Pledge (%)</label>
-            <input type="number" step="0.01" id="promoterPledge" placeholder="उदा: 0.00" />
+            <input type="number" step="0.01" id="promoterPledge" placeholder="उदा: 40.10" />
           </div>
           <div>
             <label>FII Holding (%)</label>
@@ -159,7 +173,7 @@
           </div>
           <div>
             <label>DII Holding (%)</label>
-            <input type="number" step="0.01" id="diiHolding" placeholder="उदा: 15.10" />
+            <input type="number" step="0.01" id="diiHolding" placeholder="उदा: 9.94" />
           </div>
           <div>
             <label>TTM EPS (₹)</label>
@@ -170,8 +184,8 @@
             <input type="number" step="0.0001" id="totalSharesCr" placeholder="उदा: 58.65" />
           </div>
           <div>
-            <label>Quarter / Period (YYYY-MM-DD या Q3 FY27)</label>
-            <input type="text" id="period" placeholder="उदा: 2026-12-31" />
+            <label>Quarter / Period (YYYY-MM-DD या Q2 FY27) *</label>
+            <input type="text" id="period" placeholder="उदा: 2026-09-30" />
           </div>
           <div>
             <label>Quarterly Revenue (₹ Cr)</label>
@@ -185,14 +199,6 @@
 
         <div class="grid" style="margin-top:14px;">
           <div>
-            <label>📦 Order Book (₹ Cr)</label>
-            <input type="text" id="orderBook" placeholder="उदा: 1,250 Cr" />
-          </div>
-          <div>
-            <label>👥 Key Customers (मुख्य कस्टमर)</label>
-            <input type="text" id="keyCustomers" placeholder="उदा: Tata Motors, L&T, Reliance" />
-          </div>
-          <div>
             <label>📄 Latest Result / Concall PDF Link (Optional)</label>
             <input type="url" id="latestPdfUrl" placeholder="https://nsearchives.nseindia.com/..." />
           </div>
@@ -202,9 +208,49 @@
           </div>
         </div>
 
-        <div style="margin-top:14px;">
-          <label>📝 Important Notes / Business Update</label>
-          <textarea id="adminNotes" placeholder="कंपनी का नया प्लांट, मैनेजमेंट गाइडेंस या कोई ज़रूरी नोट लिखें..."></textarea>
+        <!-- 7-POINT QUARTER-WISE EARNINGS CALL SUMMARY -->
+        <div class="section-divider">
+          <div class="topbar" style="margin-bottom:10px;">
+            <div>
+              <h3 style="margin:0; color:var(--accent);">🎙️ Earnings Call Summary (7-Point Quarter-wise)</h3>
+              <p style="margin:4px 0 0; font-size:12.5px; color:var(--muted);">
+                ऊपर लिखे <b>Quarter / Period</b> के नाम से यह पूरा सेक्शन अलग टैब में सेव होगा — पिछली तिमाही का डेटा सुरक्षित रहेगा। जो बॉक्स खाली छोड़ेंगे, वेबसाइट उसे छोड़ देगी।
+              </p>
+            </div>
+          </div>
+
+          <div class="ec-box">
+            <div class="grid-2">
+              <div>
+                <label>1. 📦 Order Book / Deal Pipeline / Loan Book</label>
+                <textarea id="orderBook" placeholder="ऑर्डर बुक वैल्यू, नए बड़े कॉन्ट्रैक्ट, डील पाइपलाइन या लोन बुक ग्रोथ लिखें..."></textarea>
+              </div>
+              <div>
+                <label>2. 📊 Margin &amp; Cost Pressure</label>
+                <textarea id="marginCost" placeholder="EBITDA/OPM मार्जिन, कच्चे माल की लागत, प्राइसिंग पावर या कॉस्ट कंट्रोल अपडेट..."></textarea>
+              </div>
+              <div>
+                <label>3. 🏗️ Capex &amp; Investments</label>
+                <textarea id="capexInvestments" placeholder="नया प्लांट, क्षमता विस्तार (Capex), सब्सिडियरी निवेश या R&D खर्च..."></textarea>
+              </div>
+              <div>
+                <label>4. 👥 Key Customers &amp; Segments</label>
+                <textarea id="keyCustomers" placeholder="मुख्य कस्टमर, बड़े डिमांड सेगमेंट या एक्सपोर्ट/डोमेस्टिक ब्रेकअप..."></textarea>
+              </div>
+              <div>
+                <label>5. ⚙️ Operational Highlights &amp; Network</label>
+                <textarea id="operationalHighlights" placeholder="वॉल्यूम ग्रोथ, डीलरशिप/ब्रांच नेटवर्क विस्तार या नए प्रोडक्ट लॉन्च..."></textarea>
+              </div>
+              <div>
+                <label>6. 🧭 Management Guidance &amp; Future Roadmap</label>
+                <textarea id="managementGuidance" placeholder="अगली तिमाहियों या FY27/FY28 के लिए रेवेन्यू, मार्जिन या ग्रोथ टारगेट..."></textarea>
+              </div>
+            </div>
+            <div style="margin-top:14px;">
+              <label>7. 🛡️ Important Notes &amp; Risks (Debt, Cash Flow, Dividend &amp; Auditor Observations)</label>
+              <textarea id="adminNotes" style="min-height:100px;" placeholder="बैलेंस शीट डेट (कर्ज), फ्री कैश फ्लो, डिविडेंड अपडेट, मर्जर/लीगल केस या ऑडिटर की मुख्य टिप्पणी लिखें..."></textarea>
+            </div>
+          </div>
         </div>
 
         <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
@@ -228,8 +274,8 @@
                 <th>Promoter %</th>
                 <th>Pledge %</th>
                 <th>TTM EPS</th>
-                <th>Order Book</th>
-                <th>Period</th>
+                <th>Quarters Saved</th>
+                <th>Latest Period</th>
                 <th>Action</th>
               </tr>
             </thead>
@@ -374,7 +420,6 @@
           const parser = new DOMParser();
           const xml = parser.parseFromString(e.target.result, "text/xml");
 
-          // 1. बेसिक जानकारी
           const symbol = getTagValue(xml, ["Symbol", "TradingSymbol", "ScripCode"]);
           const name = getTagValue(xml, ["NameOfTheCompany", "CompanyName"]);
           const period = getTagValue(xml, ["EndDateOfReportingPeriod", "DateOfReport", "ReportingQuarter"]);
@@ -383,7 +428,6 @@
           if (name) $("companyName").value = name;
           if (period) $("period").value = period;
 
-          // 2. Shareholding Pattern (in-bse-shp असली टैग नाम)
           const pctTags = [
             "ShareholdingAsAPercentageOfTotalNumberOfShares",
             "ShareholdingAsAPercentageOfTotalNoOfShares"
@@ -413,7 +457,6 @@
           if (fii !== null) $("fiiHolding").value = (fii <= 1 && fii > 0 ? fii * 100 : fii).toFixed(2);
           if (dii !== null) $("diiHolding").value = (dii <= 1 && dii > 0 ? dii * 100 : dii).toFixed(2);
 
-          // 3. Promoter Pledge % (in-bse-shp असली टैग नाम)
           const pledgeTags = [
             "EncumberedShareUnderPledgedAsPercentageOfTotalNumberOfShares",
             "EncumberedSharesHeldAsPercentageOfTotalNumberOfShares",
@@ -429,14 +472,12 @@
             $("promoterPledge").value = (pledge <= 1 && pledge > 0 ? pledge * 100 : pledge).toFixed(2);
           }
 
-          // 4. Total Shares (Crores में)
           const sharesTags = ["NumberOfFullyPaidUpEquityShares", "NumberOfShares"];
           const totalShares = getContextVal(xml, sharesTags, ["totalshareholdingpattern", "grandtotal", "total"]);
           if (totalShares !== null && totalShares > 1000) {
             $("totalSharesCr").value = (totalShares / 10000000).toFixed(4);
           }
 
-          // 5. Financial Results (अगर रिजल्ट XML फ़ाइल हो)
           const eps = getTagValue(xml, [
             "BasicEarningsLossPerShareFromContinuingAndDiscontinuedOperations",
             "BasicEarningsPerShare",
@@ -466,6 +507,24 @@
         return v === "" ? null : parseFloat(v);
       };
 
+      const periodVal = $("period").value.trim();
+      const ecData = {
+        orderBook: $("orderBook").value.trim(),
+        marginCost: $("marginCost").value.trim(),
+        capexInvestments: $("capexInvestments").value.trim(),
+        keyCustomers: $("keyCustomers").value.trim(),
+        operationalHighlights: $("operationalHighlights").value.trim(),
+        managementGuidance: $("managementGuidance").value.trim(),
+        adminNotes: $("adminNotes").value.trim(),
+        pdfUrl: $("latestPdfUrl").value.trim(),
+        xbrlUrl: $("latestXbrlUrl").value.trim(),
+        revenueCr: numOrNull("revenueCr"),
+        netProfitCr: numOrNull("netProfitCr"),
+        ttmEps: numOrNull("ttmEps")
+      };
+
+      const hasAnyEc = Object.values(ecData).some((v) => v !== "" && v !== null);
+
       const payload = {
         symbol,
         companyName: $("companyName").value.trim(),
@@ -475,28 +534,40 @@
         diiHolding: numOrNull("diiHolding"),
         ttmEps: numOrNull("ttmEps"),
         totalSharesCr: numOrNull("totalSharesCr"),
-        period: $("period").value.trim(),
+        period: periodVal,
         revenueCr: numOrNull("revenueCr"),
         netProfitCr: numOrNull("netProfitCr"),
-        orderBook: $("orderBook").value.trim(),
-        keyCustomers: $("keyCustomers").value.trim(),
-        adminNotes: $("adminNotes").value.trim(),
-        latestPdfUrl: $("latestPdfUrl").value.trim(),
-        latestXbrlUrl: $("latestXbrlUrl").value.trim(),
+        orderBook: ecData.orderBook,
+        keyCustomers: ecData.keyCustomers,
+        adminNotes: ecData.adminNotes,
+        latestPdfUrl: ecData.pdfUrl,
+        latestXbrlUrl: ecData.xbrlUrl,
         updatedAt: serverTimestamp(),
         updatedBy: auth.currentUser ? auth.currentUser.email : ""
       };
 
+      if (periodVal && hasAnyEc) {
+        payload.earningsCalls = {
+          [periodVal]: ecData
+        };
+      }
+
       try {
         await setDoc(doc(db, "stock_overrides", symbol), payload, { merge: true });
-        showStatus("saveStatus", `✅ ${symbol} का डेटा Firebase (stock_overrides) में सफलतापूर्वक सेव हो गया!`, "ok");
+        showStatus("saveStatus", `✅ ${symbol} (${periodVal || "Latest"}) का डेटा और Earnings Call Summary सफलतापूर्वक सेव हो गया!`, "ok");
         loadStocks();
       } catch (e) {
         showStatus("saveStatus", "सेव करने में त्रुटि (Firestore Rules जाँचें): " + e.message, "err");
       }
     });
 
-    const allIds = ["symbol","companyName","promoterHolding","promoterPledge","fiiHolding","diiHolding","ttmEps","totalSharesCr","period","revenueCr","netProfitCr","orderBook","keyCustomers","adminNotes","latestPdfUrl","latestXbrlUrl"];
+    const allIds = [
+      "symbol","companyName","promoterHolding","promoterPledge","fiiHolding","diiHolding",
+      "ttmEps","totalSharesCr","period","revenueCr","netProfitCr",
+      "orderBook","marginCost","capexInvestments","keyCustomers",
+      "operationalHighlights","managementGuidance","adminNotes",
+      "latestPdfUrl","latestXbrlUrl"
+    ];
     $("clearBtn").addEventListener("click", () => {
       allIds.forEach((id) => $(id).value = "");
     });
@@ -513,13 +584,14 @@
         tbody.innerHTML = "";
         snap.forEach((docSnap) => {
           const d = docSnap.data();
+          const qCount = d.earningsCalls ? Object.keys(d.earningsCalls).length : 0;
           const tr = document.createElement("tr");
           tr.innerHTML = `
             <td><strong>${docSnap.id}</strong></td>
             <td>${d.promoterHolding ?? "-"}%</td>
             <td>${d.promoterPledge ?? "-"}%</td>
             <td>${d.ttmEps ?? "-"}</td>
-            <td>${d.orderBook || "-"}</td>
+            <td>${qCount > 0 ? `<span class="badge">${qCount} Qtr(s)</span>` : "-"}</td>
             <td>${d.period || "-"}</td>
             <td><button class="btn-secondary" style="padding:5px 10px; font-size:12px;">Edit</button></td>
           `;
@@ -543,11 +615,21 @@
       $("period").value = d.period || "";
       $("revenueCr").value = d.revenueCr ?? "";
       $("netProfitCr").value = d.netProfitCr ?? "";
-      $("orderBook").value = d.orderBook || "";
-      $("keyCustomers").value = d.keyCustomers || "";
-      $("adminNotes").value = d.adminNotes || "";
       $("latestPdfUrl").value = d.latestPdfUrl || "";
       $("latestXbrlUrl").value = d.latestXbrlUrl || "";
+
+      const ecMap = d.earningsCalls || {};
+      const ecKeys = Object.keys(ecMap).sort((a, b) => b.localeCompare(a));
+      const latestEc = (d.period && ecMap[d.period]) ? ecMap[d.period] : (ecKeys.length ? ecMap[ecKeys[0]] : {});
+
+      $("orderBook").value = latestEc.orderBook ?? d.orderBook ?? "";
+      $("marginCost").value = latestEc.marginCost ?? "";
+      $("capexInvestments").value = latestEc.capexInvestments ?? "";
+      $("keyCustomers").value = latestEc.keyCustomers ?? d.keyCustomers ?? "";
+      $("operationalHighlights").value = latestEc.operationalHighlights ?? "";
+      $("managementGuidance").value = latestEc.managementGuidance ?? "";
+      $("adminNotes").value = latestEc.adminNotes ?? d.adminNotes ?? "";
+
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
