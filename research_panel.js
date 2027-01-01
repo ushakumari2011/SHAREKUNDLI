@@ -274,24 +274,53 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
       }
     }
 
-    if (fbOverride.period && (fbOverride.revenueCr !== null || fbOverride.netProfitCr !== null || fbOverride.ttmEps !== null)) {
-      safeData.quarterlyResults = safeData.quarterlyResults || {};
-      const qKey = fbOverride.period.trim();
+   // सभी सेव किए गए क्वार्टर्स के पूरे P&L कॉलम ऑटो-मर्ज करें
+    safeData.quarterlyResults = safeData.quarterlyResults || {};
+    const applyQtrToTable = (qKey, qObj) => {
+      if (!qKey || !qObj) return;
       const existingQ = safeData.quarterlyResults[qKey] || {};
-      if (fbOverride.revenueCr !== null && fbOverride.revenueCr !== undefined) {
-        existingQ["Total Revenue"] = Number(fbOverride.revenueCr);
-        existingQ["Operating Revenue"] = Number(fbOverride.revenueCr);
+      if (qObj.revenueCr !== null && qObj.revenueCr !== undefined) {
+        existingQ["Total Revenue"] = Number(qObj.revenueCr);
+        existingQ["Operating Revenue"] = Number(qObj.revenueCr);
       }
-      if (fbOverride.netProfitCr !== null && fbOverride.netProfitCr !== undefined) {
-        existingQ["Net Income"] = Number(fbOverride.netProfitCr);
+      if (qObj.expensesCr !== null && qObj.expensesCr !== undefined) {
+        existingQ["Total Expenses"] = Number(qObj.expensesCr);
       }
-      if (fbOverride.ttmEps !== null && fbOverride.ttmEps !== undefined) {
-        existingQ["Basic EPS"] = Number(fbOverride.ttmEps);
+      if (qObj.ebitdaCr !== null && qObj.ebitdaCr !== undefined) {
+        existingQ["EBITDA"] = Number(qObj.ebitdaCr);
+        existingQ["Operating Income"] = Number(qObj.ebitdaCr);
       }
-      safeData.quarterlyResults[qKey] = existingQ;
-    }
-  }
+      if (qObj.interestCr !== null && qObj.interestCr !== undefined) {
+        existingQ["Interest Expense"] = Number(qObj.interestCr);
+      }
+      if (qObj.depreciationCr !== null && qObj.depreciationCr !== undefined) {
+        existingQ["Reconciled Depreciation"] = Number(qObj.depreciationCr);
+      }
+      if (qObj.pbtCr !== null && qObj.pbtCr !== undefined) {
+        existingQ["Pretax Income"] = Number(qObj.pbtCr);
+      }
+      if (qObj.taxCr !== null && qObj.taxCr !== undefined) {
+        existingQ["Tax Provision"] = Number(qObj.taxCr);
+      }
+      if (qObj.netProfitCr !== null && qObj.netProfitCr !== undefined) {
+        existingQ["Net Income"] = Number(qObj.netProfitCr);
+      }
+      if (qObj.ttmEps !== null && qObj.ttmEps !== undefined) {
+        existingQ["Basic EPS"] = Number(qObj.ttmEps);
+      }
+      if (Object.keys(existingQ).length) {
+        safeData.quarterlyResults[qKey] = existingQ;
+      }
+    };
 
+    if (fbOverride.earningsCalls && typeof fbOverride.earningsCalls === "object") {
+      Object.keys(fbOverride.earningsCalls).forEach(qKey => {
+        applyQtrToTable(qKey.trim(), fbOverride.earningsCalls[qKey]);
+      });
+    }
+    if (fbOverride.period) {
+      applyQtrToTable(fbOverride.period.trim(), fbOverride);
+    }
   window.__currentResearchData = safeData;
   window.__inAppNewsStore = {};
 
