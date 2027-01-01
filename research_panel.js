@@ -274,7 +274,7 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
       }
     }
 
-   // सभी सेव किए गए क्वार्टर्स के पूरे P&L कॉलम ऑटो-मर्ज करें
+    // सभी सेव किए गए क्वार्टर्स के पूरे P&L कॉलम ऑटो-मर्ज करें
     safeData.quarterlyResults = safeData.quarterlyResults || {};
     const applyQtrToTable = (qKey, qObj) => {
       if (!qKey || !qObj) return;
@@ -321,6 +321,8 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
     if (fbOverride.period) {
       applyQtrToTable(fbOverride.period.trim(), fbOverride);
     }
+  }
+
   window.__currentResearchData = safeData;
   window.__inAppNewsStore = {};
 
