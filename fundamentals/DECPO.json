@@ -51,9 +51,9 @@
   "futurePlans": [],
   "fundHouseCommentary": [],
   "ratios": {
-    "marketCap": 5.51,
-    "pe": 17.6,
-    "pb": -0.39,
+    "marketCap": 5.78,
+    "pe": 18.48,
+    "pb": -0.41,
     "peg": 1.52,
     "evEbitda": 0,
     "roe": 0.0,
@@ -64,7 +64,7 @@
     "fiftyTwoWeekHigh": 38.85,
     "fiftyTwoWeekLow": 19.5,
     "currentRatio": 2.37,
-    "enterpriseValue": 19.14
+    "enterpriseValue": 19.41
   },
   "quarterlyResults": {
     "Sep 2026": {

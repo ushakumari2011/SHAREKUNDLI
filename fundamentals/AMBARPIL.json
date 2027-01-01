@@ -77,9 +77,9 @@
   "fundHouseCommentary": [],
   "corporateNews": [],
   "ratios": {
-    "marketCap": 102.64,
+    "marketCap": 97.69,
     "pe": 0,
-    "pb": 2.15,
+    "pb": 2.04,
     "roe": 24.01,
     "roce": 0.0,
     "debtToEquity": 0.48,
@@ -88,12 +88,12 @@
     "eps": 0,
     "fiftyTwoWeekHigh": 283.7,
     "fiftyTwoWeekLow": 140.0,
-    "evEbitda": 7.32,
+    "evEbitda": 7.03,
     "opm": 3.1,
     "npm": 2.03,
     "currentRatio": 1.87,
-    "priceToSales": 0.2,
-    "enterpriseValue": 124.63
+    "priceToSales": 0.19,
+    "enterpriseValue": 119.69
   },
   "quarterlyResults": {},
   "profitLoss": {},

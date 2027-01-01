@@ -134,8 +134,8 @@
     "debtToEquity": 0.0,
     "bookValue": 0,
     "eps": 0,
-    "fiftyTwoWeekHigh": 119.06,
-    "fiftyTwoWeekLow": 118.49
+    "fiftyTwoWeekHigh": 120.0,
+    "fiftyTwoWeekLow": 118.87
   },
   "quarterlyResults": {},
   "profitLoss": {},

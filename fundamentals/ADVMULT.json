@@ -136,8 +136,8 @@
     }
   ],
   "ratios": {
-    "marketCap": 929.0,
-    "pe": 15.24,
+    "marketCap": 882.55,
+    "pe": 14.48,
     "pb": 0,
     "roe": 0.0,
     "roce": 12.07,
@@ -147,7 +147,7 @@
     "eps": 44.16,
     "fiftyTwoWeekHigh": 1007.7,
     "fiftyTwoWeekLow": 51.4,
-    "peg": 0.09,
+    "peg": 0.08,
     "interestCoverage": 313.13
   },
   "quarterlyResults": {
