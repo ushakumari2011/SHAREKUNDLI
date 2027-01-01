@@ -41,7 +41,7 @@
       color: var(--text);
       font-size: 14px;
     }
-    input:focus, textarea:focus { outline: none; border-color: var(--accent); }
+    input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); }
     textarea { resize: vertical; min-height: 82px; line-height: 1.45; }
     button {
       padding: 10px 16px;
@@ -98,6 +98,19 @@
       border-radius: 10px;
       padding: 14px;
     }
+    .news-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      border-radius: 8px;
+      background: #0b1220;
+      border: 1px solid #1e293b;
+      font-size: 13px;
+    }
+    .news-item a { color: var(--accent); text-decoration: none; font-size: 12px; }
     table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
     th, td { padding: 10px; border-bottom: 1px solid var(--border); text-align: left; }
     th { color: var(--muted); font-weight: 600; }
@@ -284,6 +297,46 @@
           </div>
         </div>
 
+        <!-- 8. IMPORTANT NEWS & CORPORATE ANNOUNCEMENTS (TIMELINE / HISTORY) -->
+        <div class="section-divider">
+          <h3 style="margin:0 0 6px; color:var(--accent);">📰 8. Important News &amp; Corporate Announcements (Timeline)</h3>
+          <p style="margin:0 0 12px; font-size:12.5px; color:var(--muted);">
+            हर नई ख़बर पुरानी ख़बरों को मिटाए बिना तारीख़ के साथ नीचे रिकॉर्ड में जुड़ती जाएगी। पहले <b>➕ News लिस्ट में जोड़ें</b> दबाएँ, फिर नीचे <b>Save to Firebase</b> दबाएँ।
+          </p>
+          <div class="ec-box">
+            <div class="grid">
+              <div>
+                <label>News Date</label>
+                <input type="date" id="newsDate" />
+              </div>
+              <div>
+                <label>Category</label>
+                <select id="newsCategory">
+                  <option value="Order / Contract">📦 Order / Contract</option>
+                  <option value="Dividend / Bonus / Split">💰 Dividend / Bonus / Split</option>
+                  <option value="Merger / Acquisition">🤝 Merger / Acquisition</option>
+                  <option value="Capex / Expansion">🏗️ Capex / Expansion</option>
+                  <option value="Management / Board">👤 Management / Board</option>
+                  <option value="Regulatory / Legal">⚖️ Regulatory / Legal</option>
+                  <option value="General Update">📰 General Update</option>
+                </select>
+              </div>
+              <div>
+                <label>Original PDF / Source Link (Optional)</label>
+                <input type="url" id="newsLink" placeholder="https://nsearchives.nseindia.com/..." />
+              </div>
+            </div>
+            <div style="margin-top:12px;">
+              <label>News Headline / Summary (अपने शब्दों में लिखें)</label>
+              <textarea id="newsText" style="min-height:70px;" placeholder="उदा: कंपनी को ₹450 करोड़ का नया रेलवे ऑर्डर मिला, जो 18 महीनों में पूरा होगा..."></textarea>
+            </div>
+            <div style="margin-top:10px;">
+              <button id="addNewsBtn" type="button">➕ News लिस्ट में जोड़ें</button>
+            </div>
+            <div id="newsListPreview" style="margin-top:10px;"></div>
+          </div>
+        </div>
+
         <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
           <button id="saveBtn" class="btn-success">💾 Save to Firebase (stock_overrides)</button>
           <button id="clearBtn" class="btn-secondary" type="button">फ़ॉर्म साफ़ करें</button>
@@ -306,12 +359,13 @@
                 <th>Pledge %</th>
                 <th>TTM EPS</th>
                 <th>Quarters Saved</th>
+                <th>News Count</th>
                 <th>Latest Period</th>
                 <th>Action</th>
               </tr>
             </thead>
             <tbody id="recordsBody">
-              <tr><td colspan="7" style="color:var(--muted);">लोड हो रहा है...</td></tr>
+              <tr><td colspan="8" style="color:var(--muted);">लोड हो रहा है...</td></tr>
             </tbody>
           </table>
         </div>
@@ -351,6 +405,61 @@
     const db = getFirestore(app);
 
     const $ = (id) => document.getElementById(id);
+    let currentNewsList = [];
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderNewsPreview() {
+      const box = $("newsListPreview");
+      if (!currentNewsList.length) {
+        box.innerHTML = `<div style="font-size:12.5px; color:var(--muted);">अभी कोई न्यूज़ नहीं जुड़ी है।</div>`;
+        return;
+      }
+      currentNewsList.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+      box.innerHTML = currentNewsList.map((n, idx) => `
+        <div class="news-item">
+          <div>
+            <span class="badge">${escapeHtml(n.date || "-")}</span>
+            <span class="badge" style="margin-left:4px; background:#0f2942; color:#7dd3fc;">${escapeHtml(n.category || "Update")}</span>
+            <div style="margin-top:6px; line-height:1.45;">${escapeHtml(n.text)}</div>
+            ${n.link ? `<a href="${escapeHtml(n.link)}" target="_blank" rel="noopener">📄 Source Link ↗</a>` : ""}
+          </div>
+          <button type="button" class="btn-danger" data-idx="${idx}" style="padding:4px 9px; font-size:12px;">✕</button>
+        </div>
+      `).join("");
+
+      box.querySelectorAll("button[data-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const i = Number(btn.getAttribute("data-idx"));
+          currentNewsList.splice(i, 1);
+          renderNewsPreview();
+        });
+      });
+    }
+
+    $("newsDate").value = new Date().toISOString().slice(0, 10);
+    renderNewsPreview();
+
+    $("addNewsBtn").addEventListener("click", () => {
+      const text = $("newsText").value.trim();
+      if (!text) return showStatus("saveStatus", "कृपया News Headline / Summary पहले लिखें।", "err");
+      currentNewsList.unshift({
+        date: $("newsDate").value || new Date().toISOString().slice(0, 10),
+        category: $("newsCategory").value,
+        text,
+        link: $("newsLink").value.trim()
+      });
+      $("newsText").value = "";
+      $("newsLink").value = "";
+      renderNewsPreview();
+      showStatus("saveStatus", "न्यूज़ नीचे लिस्ट में जुड़ गई है — अब 'Save to Firebase' दबाना न भूलें।", "ok");
+    });
 
     function showStatus(elId, msg, type = "ok") {
       const el = $(elId);
@@ -558,6 +667,19 @@
         return v === "" ? null : parseFloat(v);
       };
 
+      const pendingNews = $("newsText").value.trim();
+      if (pendingNews) {
+        currentNewsList.unshift({
+          date: $("newsDate").value || new Date().toISOString().slice(0, 10),
+          category: $("newsCategory").value,
+          text: pendingNews,
+          link: $("newsLink").value.trim()
+        });
+        $("newsText").value = "";
+        $("newsLink").value = "";
+        renderNewsPreview();
+      }
+
       const periodVal = $("period").value.trim();
       const ecData = {
         orderBook: $("orderBook").value.trim(),
@@ -605,6 +727,7 @@
         adminNotes: ecData.adminNotes,
         latestPdfUrl: ecData.pdfUrl,
         latestXbrlUrl: ecData.xbrlUrl,
+        importantNews: currentNewsList,
         updatedAt: serverTimestamp(),
         updatedBy: auth.currentUser ? auth.currentUser.email : ""
       };
@@ -617,7 +740,7 @@
 
       try {
         await setDoc(doc(db, "stock_overrides", symbol), payload, { merge: true });
-        showStatus("saveStatus", `✅ ${symbol} (${periodVal || "Latest"}) का पूरा डेटा सफलतापूर्वक सेव हो गया!`, "ok");
+        showStatus("saveStatus", `✅ ${symbol} (${periodVal || "Latest"}) का पूरा डेटा और ${currentNewsList.length} न्यूज़ सफलतापूर्वक सेव हो गईं!`, "ok");
         loadStocks();
       } catch (e) {
         showStatus("saveStatus", "सेव करने में त्रुटि (Firestore Rules जाँचें): " + e.message, "err");
@@ -630,25 +753,28 @@
       "expensesCr","ebitdaCr","interestCr","depreciationCr","pbtCr","taxCr",
       "orderBook","marginCost","capexInvestments","keyCustomers",
       "operationalHighlights","managementGuidance","adminNotes",
-      "latestPdfUrl","latestXbrlUrl"
+      "latestPdfUrl","latestXbrlUrl","newsText","newsLink"
     ];
     $("clearBtn").addEventListener("click", () => {
       allIds.forEach((id) => $(id).value = "");
+      currentNewsList = [];
+      renderNewsPreview();
     });
 
     async function loadStocks() {
       const tbody = $("recordsBody");
-      tbody.innerHTML = '<tr><td colspan="7" style="color:var(--muted);">लोड हो रहा है...</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="8" style="color:var(--muted);">लोड हो रहा है...</td></tr>';
       try {
         const snap = await getDocs(collection(db, "stock_overrides"));
         if (snap.empty) {
-          tbody.innerHTML = '<tr><td colspan="7" style="color:var(--muted);">अभी कोई स्टॉक सेव नहीं है।</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="8" style="color:var(--muted);">अभी कोई स्टॉक सेव नहीं है।</td></tr>';
           return;
         }
         tbody.innerHTML = "";
         snap.forEach((docSnap) => {
           const d = docSnap.data();
           const qCount = d.earningsCalls ? Object.keys(d.earningsCalls).length : 0;
+          const nCount = Array.isArray(d.importantNews) ? d.importantNews.length : 0;
           const tr = document.createElement("tr");
           tr.innerHTML = `
             <td><strong>${docSnap.id}</strong></td>
@@ -656,6 +782,7 @@
             <td>${d.promoterPledge ?? "-"}%</td>
             <td>${d.ttmEps ?? "-"}</td>
             <td>${qCount > 0 ? `<span class="badge">${qCount} Qtr(s)</span>` : "-"}</td>
+            <td>${nCount > 0 ? `<span class="badge">${nCount} News</span>` : "-"}</td>
             <td>${d.period || "-"}</td>
             <td><button class="btn-secondary" style="padding:5px 10px; font-size:12px;">Edit</button></td>
           `;
@@ -663,7 +790,7 @@
           tbody.appendChild(tr);
         });
       } catch (e) {
-        tbody.innerHTML = `<tr><td colspan="7" style="color:#fca5a5;">लोड त्रुटि: ${e.message}</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="8" style="color:#fca5a5;">लोड त्रुटि: ${e.message}</td></tr>`;
       }
     }
 
@@ -699,6 +826,9 @@
       $("operationalHighlights").value = latestEc.operationalHighlights ?? "";
       $("managementGuidance").value = latestEc.managementGuidance ?? "";
       $("adminNotes").value = latestEc.adminNotes ?? d.adminNotes ?? "";
+
+      currentNewsList = Array.isArray(d.importantNews) ? [...d.importantNews] : [];
+      renderNewsPreview();
 
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
