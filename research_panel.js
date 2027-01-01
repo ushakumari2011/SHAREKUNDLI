@@ -84,6 +84,39 @@ window.switchEcQuarterTab = function (symbol, qKey, btnEl) {
   if (btnEl) btnEl.className = "btn btn-primary btn-sm ec-q-btn";
 };
 
+function buildImportantNewsHTML(symbol, fbOverride) {
+  const list = Array.isArray(fbOverride?.importantNews) ? [...fbOverride.importantNews] : [];
+  if (!list.length) return "";
+
+  const escapeHtml = (str) => String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+
+  list.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+
+  return `
+    <div class="fin-block" style="border:1px solid rgba(56,189,248,0.4);background:var(--bg-card);border-radius:10px;padding:12px;">
+      <h3 style="margin-top:0;color:var(--accent);">📌 Important News &amp; Corporate Updates (${symbol})</h3>
+      <div style="font-size:11.5px;color:var(--text-muted);margin:-4px 0 10px 0;">
+        Verified timeline of key company announcements • <b>Source: NSE / BSE Corporate Filing</b>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        ${list.map(n => `
+          <div style="background:rgba(148,163,184,0.08);border-left:3px solid #10b981;border-radius:8px;padding:10px 12px;">
+            <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:5px;font-size:11px;">
+              <span style="background:rgba(56,189,248,0.16);color:#38bdf8;font-weight:700;padding:2px 8px;border-radius:12px;">📅 ${escapeHtml(n.date || "-")}</span>
+              <span style="background:rgba(16,185,129,0.16);color:#10b981;font-weight:700;padding:2px 8px;border-radius:12px;">${escapeHtml(n.category || "Update")}</span>
+            </div>
+            <div style="font-size:13px;line-height:1.55;color:var(--text-main);white-space:pre-line;">${escapeHtml(n.text || "")}</div>
+            ${n.link ? `<a href="${escapeHtml(n.link)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:6px;font-size:11.5px;color:#38bdf8;text-decoration:none;font-weight:600;">📄 View Source / Filing ↗</a>` : ""}
+          </div>
+        `).join("")}
+      </div>
+    </div>`;
+}
+
 function buildEarningsCallSummaryHTML(symbol, fbOverride, fallbackOutlook) {
   const ecMap = {};
   if (fbOverride && fbOverride.earningsCalls && typeof fbOverride.earningsCalls === "object") {
@@ -772,6 +805,8 @@ window.renderProResearch = async function (symbol, containerId, allStocksList = 
             ${fbOverride?.latestXbrlUrl ? `<a href="${fbOverride.latestXbrlUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-success btn-sm" style="text-decoration:none;">🧾 Download Saved XBRL ↗</a>` : ""}
           </div>
         </div>
+
+        ${buildImportantNewsHTML(symbol, fbOverride)}
 
         <div id="${symbol}_inapp_reader" style="display:none;background:rgba(14,165,233,0.12);border:1px solid #38bdf8;border-radius:10px;padding:14px;">
           <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
