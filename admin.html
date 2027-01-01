@@ -197,6 +197,37 @@
           </div>
         </div>
 
+        <!-- FULL QUARTERLY P&L BREAKDOWN -->
+        <div class="section-divider">
+          <h4 style="margin:0 0 8px; color:var(--accent);">📊 Full Quarterly Result Breakdown (Optional — ₹ Cr)</h4>
+          <div class="grid">
+            <div>
+              <label>Expenses (₹ Cr)</label>
+              <input type="number" step="0.01" id="expensesCr" placeholder="उदा: 340.2" />
+            </div>
+            <div>
+              <label>Operating Profit / EBITDA (₹ Cr)</label>
+              <input type="number" step="0.01" id="ebitdaCr" placeholder="उदा: 80.3" />
+            </div>
+            <div>
+              <label>Interest Expense (₹ Cr)</label>
+              <input type="number" step="0.01" id="interestCr" placeholder="उदा: 12.5" />
+            </div>
+            <div>
+              <label>Depreciation (₹ Cr)</label>
+              <input type="number" step="0.01" id="depreciationCr" placeholder="उदा: 9.8" />
+            </div>
+            <div>
+              <label>Profit Before Tax / PBT (₹ Cr)</label>
+              <input type="number" step="0.01" id="pbtCr" placeholder="उदा: 58.0" />
+            </div>
+            <div>
+              <label>Tax Provision (₹ Cr)</label>
+              <input type="number" step="0.01" id="taxCr" placeholder="उदा: 12.8" />
+            </div>
+          </div>
+        </div>
+
         <div class="grid" style="margin-top:14px;">
           <div>
             <label>📄 Latest Result / Concall PDF Link (Optional)</label>
@@ -478,17 +509,28 @@
             $("totalSharesCr").value = (totalShares / 10000000).toFixed(4);
           }
 
+          const toCr = (v) => v ? (parseFloat(v) / 10000000).toFixed(2) : "";
           const eps = getTagValue(xml, [
             "BasicEarningsLossPerShareFromContinuingAndDiscontinuedOperations",
             "BasicEarningsPerShare",
             "DilutedEarningsPerShare"
           ]);
           const revenue = getTagValue(xml, ["RevenueFromOperations", "IncomeFromOperations"]);
+          const expenses = getTagValue(xml, ["Expenses", "TotalExpenses"]);
+          const financeCost = getTagValue(xml, ["FinanceCosts", "InterestExpense"]);
+          const dep = getTagValue(xml, ["DepreciationDepletionAndAmortisationExpense", "DepreciationAndAmortisationExpense"]);
+          const pbt = getTagValue(xml, ["ProfitBeforeTax", "ProfitLossBeforeTax"]);
+          const tax = getTagValue(xml, ["TaxExpense", "TotalTaxExpense"]);
           const profit = getTagValue(xml, ["ProfitLossForPeriod", "NetProfitLossForPeriod"]);
 
           if (eps) $("ttmEps").value = parseFloat(eps);
-          if (revenue) $("revenueCr").value = (parseFloat(revenue) / 10000000).toFixed(2);
-          if (profit) $("netProfitCr").value = (parseFloat(profit) / 10000000).toFixed(2);
+          if (revenue) $("revenueCr").value = toCr(revenue);
+          if (expenses) $("expensesCr").value = toCr(expenses);
+          if (financeCost) $("interestCr").value = toCr(financeCost);
+          if (dep) $("depreciationCr").value = toCr(dep);
+          if (pbt) $("pbtCr").value = toCr(pbt);
+          if (tax) $("taxCr").value = toCr(tax);
+          if (profit) $("netProfitCr").value = toCr(profit);
 
           showStatus("parseStatus", `फ़ाइल "${file.name}" पढ़ ली गई! कृपया मान जाँचकर "Save to Firebase" दबाएँ।`, "ok");
         } catch (err) {
@@ -519,6 +561,12 @@
         pdfUrl: $("latestPdfUrl").value.trim(),
         xbrlUrl: $("latestXbrlUrl").value.trim(),
         revenueCr: numOrNull("revenueCr"),
+        expensesCr: numOrNull("expensesCr"),
+        ebitdaCr: numOrNull("ebitdaCr"),
+        interestCr: numOrNull("interestCr"),
+        depreciationCr: numOrNull("depreciationCr"),
+        pbtCr: numOrNull("pbtCr"),
+        taxCr: numOrNull("taxCr"),
         netProfitCr: numOrNull("netProfitCr"),
         ttmEps: numOrNull("ttmEps")
       };
@@ -536,6 +584,12 @@
         totalSharesCr: numOrNull("totalSharesCr"),
         period: periodVal,
         revenueCr: numOrNull("revenueCr"),
+        expensesCr: numOrNull("expensesCr"),
+        ebitdaCr: numOrNull("ebitdaCr"),
+        interestCr: numOrNull("interestCr"),
+        depreciationCr: numOrNull("depreciationCr"),
+        pbtCr: numOrNull("pbtCr"),
+        taxCr: numOrNull("taxCr"),
         netProfitCr: numOrNull("netProfitCr"),
         orderBook: ecData.orderBook,
         keyCustomers: ecData.keyCustomers,
@@ -554,7 +608,7 @@
 
       try {
         await setDoc(doc(db, "stock_overrides", symbol), payload, { merge: true });
-        showStatus("saveStatus", `✅ ${symbol} (${periodVal || "Latest"}) का डेटा और Earnings Call Summary सफलतापूर्वक सेव हो गया!`, "ok");
+        showStatus("saveStatus", `✅ ${symbol} (${periodVal || "Latest"}) का पूरा डेटा सफलतापूर्वक सेव हो गया!`, "ok");
         loadStocks();
       } catch (e) {
         showStatus("saveStatus", "सेव करने में त्रुटि (Firestore Rules जाँचें): " + e.message, "err");
@@ -564,6 +618,7 @@
     const allIds = [
       "symbol","companyName","promoterHolding","promoterPledge","fiiHolding","diiHolding",
       "ttmEps","totalSharesCr","period","revenueCr","netProfitCr",
+      "expensesCr","ebitdaCr","interestCr","depreciationCr","pbtCr","taxCr",
       "orderBook","marginCost","capexInvestments","keyCustomers",
       "operationalHighlights","managementGuidance","adminNotes",
       "latestPdfUrl","latestXbrlUrl"
@@ -614,6 +669,12 @@
       $("totalSharesCr").value = d.totalSharesCr ?? "";
       $("period").value = d.period || "";
       $("revenueCr").value = d.revenueCr ?? "";
+      $("expensesCr").value = d.expensesCr ?? "";
+      $("ebitdaCr").value = d.ebitdaCr ?? "";
+      $("interestCr").value = d.interestCr ?? "";
+      $("depreciationCr").value = d.depreciationCr ?? "";
+      $("pbtCr").value = d.pbtCr ?? "";
+      $("taxCr").value = d.taxCr ?? "";
       $("netProfitCr").value = d.netProfitCr ?? "";
       $("latestPdfUrl").value = d.latestPdfUrl || "";
       $("latestXbrlUrl").value = d.latestXbrlUrl || "";
