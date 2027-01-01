@@ -164,7 +164,7 @@ function buildEarningsCallSummaryHTML(symbol, fbOverride, fallbackOutlook) {
   }).join("");
 
   return `
-    <div id="${symbol}_ec_wrap" class="fin-block" style="border:1px solid rgba(56,189,248,0.35);background:linear-gradient(180deg,rgba(15,23,42,0.85),rgba(15,23,42,0.55));">
+    <div id="${symbol}_ec_wrap" class="fin-block" style="border:1px solid rgba(56,189,248,0.35);background:var(--bg-card);">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
         <h3 style="margin:0;color:var(--accent);">🎙️ Earnings Call Summary (Quarter-wise)</h3>
         <div style="display:flex;flex-wrap:wrap;gap:6px;">${tabsHtml}</div>
