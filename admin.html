@@ -470,6 +470,9 @@
             "promoter"
           ]);
           const fii = getContextVal(xml, pctTags, [
+            "institutionsforeign_contexti",
+            "institutionsforeign"
+          ]) ?? getContextVal(xml, pctTags, [
             "foreignportfolioinvestors",
             "foreigninstitutionalinvestors",
             "otherinstitutionsforeign",
@@ -499,8 +502,14 @@
             "promoterandpromotergroup",
             "promoter"
           ]);
+          const hasPledgeTag = getTagValue(xml, [
+            "WhetherAnySharesHeldByPromotersAreEncumberedUnderPledged",
+            "WhetherAnySharesHeldByPromotersAreEncumberedUnderPledgedForPromoterAndPromoterGroup"
+          ]);
           if (pledge !== null) {
             $("promoterPledge").value = (pledge <= 1 && pledge > 0 ? pledge * 100 : pledge).toFixed(2);
+          } else if (hasPledgeTag.toLowerCase() === "false") {
+            $("promoterPledge").value = "0.00";
           }
 
           const sharesTags = ["NumberOfFullyPaidUpEquityShares", "NumberOfShares"];
