@@ -51,23 +51,23 @@
   "futurePlans": [],
   "fundHouseCommentary": [],
   "ratios": {
-    "marketCap": 53.85,
-    "pe": 6.35,
-    "pb": 1.57,
-    "peg": 0.07,
-    "evEbitda": 12.34,
-    "roe": 69.56,
+    "marketCap": 48.48,
+    "pe": 5.71,
+    "pb": 1.41,
+    "peg": 0.04,
+    "evEbitda": 5.41,
+    "roe": 58.44,
     "roce": 0.0,
     "debtToEquity": 1.05,
     "bookValue": 18.82,
     "eps": 4.66,
     "fiftyTwoWeekHigh": 63.0,
-    "fiftyTwoWeekLow": 29.57,
-    "opm": 18.48,
-    "npm": 10.56,
-    "currentRatio": 1.2,
-    "priceToSales": 1.63,
-    "enterpriseValue": 78.36
+    "fiftyTwoWeekLow": 26.62,
+    "opm": 25.73,
+    "npm": 16.08,
+    "currentRatio": 1.45,
+    "priceToSales": 0.95,
+    "enterpriseValue": 72.99
   },
   "quarterlyResults": {
     "Jun 2026": {
@@ -551,5 +551,5 @@
       "Net Income From Continuing Operations": 0.95
     }
   },
-  "roe": 69.56
+  "roe": 58.44
 }

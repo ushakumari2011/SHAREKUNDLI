@@ -102,7 +102,7 @@
   ],
   "fundHouseCommentary": [],
   "ratios": {
-    "marketCap": 72.41,
+    "marketCap": 73.82,
     "pe": 0,
     "pb": -0.04,
     "peg": 0,
@@ -111,14 +111,14 @@
     "roce": 0.0,
     "debtToEquity": 0.0,
     "bookValue": -110.09,
-    "eps": -12.28,
-    "fiftyTwoWeekHigh": 4.6,
+    "eps": -12.52,
+    "fiftyTwoWeekHigh": 4.69,
     "fiftyTwoWeekLow": 2.82,
     "opm": -171.25,
     "npm": -159.15,
     "currentRatio": 0.61,
     "priceToSales": 0.1,
-    "enterpriseValue": 599.04,
+    "enterpriseValue": 600.45,
     "interestCoverage": -1.37
   },
   "quarterlyResults": {
